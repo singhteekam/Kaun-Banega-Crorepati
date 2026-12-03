@@ -1,0 +1,1198 @@
+{
+  "version": 1,
+  "createdAt": "2026-12-03T07:58:54.384Z",
+  "source": {
+    "projectId": 25,
+    "name": "BrainQuiz-web",
+    "path": "D:\\FLUTTER PROJECTS\\Brain Quiz\\brainquiz",
+    "commit": null,
+    "uncommittedChanges": false
+  },
+  "target": {
+    "frontend": "react-vite",
+    "backend": "none",
+    "database": "firebase",
+    "orm": "firebase-sdk",
+    "ui": [
+      "tailwind",
+      "shadcn"
+    ],
+    "state": "zustand",
+    "dataFetching": "none",
+    "forms": [
+      "zod",
+      "react-hook-form"
+    ],
+    "testing": [
+      "vitest",
+      "testing-library",
+      "playwright"
+    ],
+    "extras": [
+      "react-router",
+      "github-actions",
+      "eslint",
+      "motion",
+      "pwa"
+    ],
+    "deploy": "firebase-hosting",
+    "deployBackend": "none"
+  },
+  "targetPath": "D:\\TOOLSMITH_Apps\\brainquiz-react",
+  "decisions": [
+    {
+      "name": "audioplayers",
+      "role": "platform",
+      "action": "replace",
+      "to": [],
+      "note": "The browser's <video> and <audio> elements."
+    },
+    {
+      "name": "cloud_firestore",
+      "role": "db-driver",
+      "action": "replace",
+      "to": [
+        "firebase"
+      ],
+      "note": "Firebase has a JavaScript SDK with the same services."
+    },
+    {
+      "name": "cupertino_icons",
+      "role": "build",
+      "action": "drop",
+      "to": [],
+      "note": "Only exists to build or lint Flutter apps. The new stack has its own tooling."
+    },
+    {
+      "name": "firebase_auth",
+      "role": "db-driver",
+      "action": "replace",
+      "to": [
+        "firebase"
+      ],
+      "note": "Firebase has a JavaScript SDK with the same services."
+    },
+    {
+      "name": "firebase_core",
+      "role": "db-driver",
+      "action": "replace",
+      "to": [
+        "firebase"
+      ],
+      "note": "Firebase has a JavaScript SDK with the same services."
+    },
+    {
+      "name": "fl_chart",
+      "role": "charts",
+      "action": "replace",
+      "to": [
+        "recharts"
+      ],
+      "note": "Charts: Charts for React."
+    },
+    {
+      "name": "flutter",
+      "role": "build",
+      "action": "drop",
+      "to": [],
+      "note": "Only exists to build or lint Flutter apps. The new stack has its own tooling."
+    },
+    {
+      "name": "flutter_signin_button",
+      "role": "other",
+      "action": "decide",
+      "to": [],
+      "note": "A Dart / Flutter package with no known web equivalent. Decide what replaces it (or whether it is still needed)."
+    },
+    {
+      "name": "flutter_test",
+      "role": "testing",
+      "action": "replace",
+      "to": [
+        "vitest",
+        "@testing-library/react"
+      ],
+      "note": "Dart tests are rewritten as Vitest tests (Testing Library for React.)."
+    },
+    {
+      "name": "get",
+      "role": "state",
+      "action": "replace",
+      "to": [
+        "zustand"
+      ],
+      "note": "State management: Small store for React."
+    },
+    {
+      "name": "google_sign_in",
+      "role": "other",
+      "action": "decide",
+      "to": [],
+      "note": "A Dart / Flutter package with no known web equivalent. Decide what replaces it (or whether it is still needed)."
+    },
+    {
+      "name": "percent_indicator",
+      "role": "other",
+      "action": "decide",
+      "to": [],
+      "note": "A Dart / Flutter package with no known web equivalent. Decide what replaces it (or whether it is still needed)."
+    },
+    {
+      "name": "shared_preferences",
+      "role": "storage",
+      "action": "replace",
+      "to": [],
+      "note": "Settings go to localStorage. Secrets must not live in the browser: keep tokens in HttpOnly cookies set by the server."
+    },
+    {
+      "name": "simple_animations",
+      "role": "animation",
+      "action": "replace",
+      "to": [
+        "motion"
+      ],
+      "note": "Animations: Motion for React."
+    },
+    {
+      "name": "url_launcher",
+      "role": "platform",
+      "action": "replace",
+      "to": [],
+      "note": "A normal link (<a href>) or window.open."
+    }
+  ],
+  "units": [
+    {
+      "id": "env",
+      "kind": "env",
+      "title": "Environment variable names (0)",
+      "sourceFiles": [],
+      "covers": [],
+      "chars": 0,
+      "deterministic": true,
+      "note": "Written to .env.example as empty names. Values are never read or copied.",
+      "status": "applied",
+      "estTokens": 0,
+      "needs": []
+    },
+    {
+      "id": "assets",
+      "kind": "assets",
+      "title": "Images, fonts and static files (16)",
+      "sourceFiles": [
+        "assets/ab_img.jpg",
+        "assets/BRAINQUIZ.png",
+        "assets/guest_user.png",
+        "assets/KbcClock.mp3",
+        "assets/KbcNewQues.mp3",
+        "assets/KbcTheme.mp3",
+        "assets/lifelines/50fifty.png",
+        "assets/lifelines/50fifty_used.png",
+        "assets/lifelines/audPoll.png",
+        "assets/lifelines/AudPoll_used.png",
+        "assets/lifelines/flip.png",
+        "assets/lifelines/flip_used.png",
+        "assets/lifelines/PAF_LL.png",
+        "assets/lifelines/PAF_LL_used.png",
+        "assets/timer.mp3",
+        "windows/runner/resources/app_icon.ico"
+      ],
+      "covers": [
+        "assets:assets/ab_img.jpg",
+        "assets:assets/BRAINQUIZ.png",
+        "assets:assets/guest_user.png",
+        "assets:assets/KbcClock.mp3",
+        "assets:assets/KbcNewQues.mp3",
+        "assets:assets/KbcTheme.mp3",
+        "assets:assets/lifelines/50fifty.png",
+        "assets:assets/lifelines/50fifty_used.png",
+        "assets:assets/lifelines/audPoll.png",
+        "assets:assets/lifelines/AudPoll_used.png",
+        "assets:assets/lifelines/flip.png",
+        "assets:assets/lifelines/flip_used.png",
+        "assets:assets/lifelines/PAF_LL.png",
+        "assets:assets/lifelines/PAF_LL_used.png",
+        "assets:assets/timer.mp3",
+        "assets:windows/runner/resources/app_icon.ico"
+      ],
+      "chars": 0,
+      "deterministic": true,
+      "note": "Copied byte for byte and verified by content hash.",
+      "status": "applied",
+      "estTokens": 0,
+      "needs": []
+    },
+    {
+      "id": "docs",
+      "kind": "config",
+      "title": "README, license and editor settings (1)",
+      "sourceFiles": [
+        "README.md"
+      ],
+      "covers": [],
+      "chars": 0,
+      "deterministic": true,
+      "status": "applied",
+      "estTokens": 0,
+      "needs": []
+    },
+    {
+      "id": "shared-1-auth-controller",
+      "kind": "shared",
+      "title": "Shared code: auth_controller.dart, db_controller.dart, ad_helper.dart",
+      "sourceFiles": [
+        "lib/services/auth_controller.dart",
+        "lib/services/db_controller.dart",
+        "lib/utils/ad_helper.dart"
+      ],
+      "covers": [],
+      "chars": 8458,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 7633,
+      "needs": []
+    },
+    {
+      "id": "shared-2-data",
+      "kind": "shared",
+      "title": "Shared code: data.dart, methods.dart, privacy_policy_and _terms_and_conditions.dart",
+      "sourceFiles": [
+        "lib/utils/data.dart",
+        "lib/utils/methods.dart",
+        "lib/utils/privacy_policy_and _terms_and_conditions.dart"
+      ],
+      "covers": [],
+      "chars": 13429,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 10474,
+      "needs": []
+    },
+    {
+      "id": "shared-3-widgets",
+      "kind": "shared",
+      "title": "Shared code: widgets.dart",
+      "sourceFiles": [
+        "lib/utils/widgets.dart"
+      ],
+      "covers": [],
+      "chars": 0,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 2800,
+      "needs": []
+    },
+    {
+      "id": "comp-1-main",
+      "kind": "component",
+      "title": "Components: main.dart, about.dart, account.dart",
+      "sourceFiles": [
+        "lib/main.dart",
+        "lib/ui/Home/about.dart",
+        "lib/ui/Home/account.dart"
+      ],
+      "covers": [],
+      "chars": 6775,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 6671,
+      "needs": []
+    },
+    {
+      "id": "comp-2-choose-category",
+      "kind": "component",
+      "title": "Components: choose_category.dart, feedback.dart",
+      "sourceFiles": [
+        "lib/ui/Home/choose_category.dart",
+        "lib/ui/Home/feedback.dart"
+      ],
+      "covers": [],
+      "chars": 10556,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 8832,
+      "needs": [
+        "shared-1-auth-controller",
+        "comp-4-game-screen",
+        "comp-8-buttons"
+      ]
+    },
+    {
+      "id": "comp-3-finalpage",
+      "kind": "component",
+      "title": "Components: finalPage.dart",
+      "sourceFiles": [
+        "lib/ui/Home/finalPage.dart"
+      ],
+      "covers": [],
+      "chars": 10041,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 8538,
+      "needs": [
+        "shared-1-auth-controller",
+        "comp-7-homepage",
+        "comp-8-buttons"
+      ]
+    },
+    {
+      "id": "comp-4-game-screen",
+      "kind": "component",
+      "title": "Components: game_screen.dart",
+      "sourceFiles": [
+        "lib/ui/Home/game_screen.dart"
+      ],
+      "covers": [],
+      "chars": 28796,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 19255,
+      "needs": [
+        "shared-1-auth-controller",
+        "comp-5-audiencepoll",
+        "comp-3-finalpage",
+        "comp-7-homepage",
+        "comp-8-buttons",
+        "shared-2-data"
+      ]
+    },
+    {
+      "id": "comp-5-audiencepoll",
+      "kind": "component",
+      "title": "Components: audiencePoll.dart, PAF.dart, myResults.dart",
+      "sourceFiles": [
+        "lib/ui/Home/Lifelines/audiencePoll.dart",
+        "lib/ui/Home/Lifelines/PAF.dart",
+        "lib/ui/Home/myResults.dart"
+      ],
+      "covers": [],
+      "chars": 13061,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 10263,
+      "needs": []
+    },
+    {
+      "id": "comp-6-results",
+      "kind": "component",
+      "title": "Components: results.dart, sound_settings.dart",
+      "sourceFiles": [
+        "lib/ui/Home/results.dart",
+        "lib/ui/Home/sound_settings.dart"
+      ],
+      "covers": [],
+      "chars": 9661,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 8321,
+      "needs": [
+        "shared-1-auth-controller"
+      ]
+    },
+    {
+      "id": "comp-7-homepage",
+      "kind": "component",
+      "title": "Components: homepage.dart, sign_in_page.dart, amountDrawer.dart",
+      "sourceFiles": [
+        "lib/ui/homepage.dart",
+        "lib/ui/sign_in_page.dart",
+        "lib/utils/amountDrawer.dart"
+      ],
+      "covers": [],
+      "chars": 14806,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 11261,
+      "needs": [
+        "shared-1-auth-controller",
+        "comp-1-main",
+        "comp-2-choose-category",
+        "comp-4-game-screen",
+        "comp-5-audiencepoll",
+        "comp-6-results",
+        "comp-8-buttons",
+        "shared-2-data"
+      ]
+    },
+    {
+      "id": "comp-8-buttons",
+      "kind": "component",
+      "title": "Components: buttons.dart, custom_button.dart",
+      "sourceFiles": [
+        "lib/utils/buttons.dart",
+        "lib/utils/custom_button.dart"
+      ],
+      "covers": [],
+      "chars": 4695,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 5483,
+      "needs": []
+    },
+    {
+      "id": "page-1-splash-screen",
+      "kind": "page",
+      "title": "Pages: /",
+      "sourceFiles": [
+        "lib/ui/splash_screen.dart"
+      ],
+      "covers": [
+        "route:/"
+      ],
+      "chars": 1563,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 3693,
+      "needs": [
+        "comp-1-main",
+        "shared-1-auth-controller",
+        "comp-7-homepage"
+      ]
+    },
+    {
+      "id": "tests-1-widget-test",
+      "kind": "tests",
+      "title": "Tests: widget_test.dart",
+      "sourceFiles": [
+        "test/widget_test.dart"
+      ],
+      "covers": [],
+      "chars": 1078,
+      "deterministic": false,
+      "status": "pending",
+      "estTokens": 3416,
+      "needs": [
+        "comp-1-main"
+      ]
+    }
+  ],
+  "ledger": [
+    {
+      "path": ".flutter-plugins",
+      "fate": "retired",
+      "reason": "Generated by the Flutter tool."
+    },
+    {
+      "path": ".flutter-plugins-dependencies",
+      "fate": "retired",
+      "reason": "Generated by the Flutter tool."
+    },
+    {
+      "path": ".metadata",
+      "fate": "retired",
+      "reason": "Flutter project configuration. Libraries are listed in the plan; the new stack has its own configuration."
+    },
+    {
+      "path": ".packages",
+      "fate": "retired",
+      "reason": "Generated by the Flutter tool."
+    },
+    {
+      "path": "android/.gitignore",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/brainquiz.jks",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/build.gradle",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/google-services.json",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/debug/AndroidManifest.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/AndroidManifest.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/kotlin/com/singhteekam/brainquiz/MainActivity.kt",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/drawable/launch_background.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/drawable-v21/launch_background.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/values/styles.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/main/res/values-night/styles.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/app/src/profile/AndroidManifest.xml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/brainquiz_android.iml",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/build.gradle",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.jar",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/gradle/wrapper/gradle-wrapper.properties",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/gradle.properties",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/gradlew",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/gradlew.bat",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/key.properties",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/local.properties",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "android/settings.gradle",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/.gitignore",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Flutter/AppFrameworkInfo.plist",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Flutter/Debug.xcconfig",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Flutter/flutter_export_environment.sh",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Flutter/Generated.xcconfig",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Flutter/Release.xcconfig",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/AppDelegate.swift",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Base.lproj/Main.storyboard",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/GeneratedPluginRegistrant.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/GeneratedPluginRegistrant.m",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Info.plist",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner/Runner-Bridging-Header.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.pbxproj",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcworkspace/contents.xcworkspacedata",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "lib/generated_plugin_registrant.dart",
+      "fate": "retired",
+      "reason": "Generated code (json_serializable, freezed, build_runner). It is produced again from the data classes, which are ported."
+    },
+    {
+      "path": "pubspec.lock",
+      "fate": "retired",
+      "reason": "Flutter project configuration. Libraries are listed in the plan; the new stack has its own configuration."
+    },
+    {
+      "path": "pubspec.yaml",
+      "fate": "retired",
+      "reason": "Flutter project configuration. Libraries are listed in the plan; the new stack has its own configuration."
+    },
+    {
+      "path": "web/favicon.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "web/icons/Icon-192.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "web/icons/Icon-512.png",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "web/index.html",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "web/manifest.json",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/.gitignore",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/CMakeLists.txt",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/flutter/CMakeLists.txt",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/flutter/generated_plugins.cmake",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/flutter/generated_plugin_registrant.cc",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/flutter/generated_plugin_registrant.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/CMakeLists.txt",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/flutter_window.cpp",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/flutter_window.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/main.cpp",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/resource.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/resources/app_icon.ico",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/runner.exe.manifest",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/Runner.rc",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/run_loop.cpp",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/run_loop.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/utils.cpp",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/utils.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/win32_window.cpp",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "windows/runner/win32_window.h",
+      "fate": "retired",
+      "reason": "Platform runner of the Flutter app (Android, iOS, desktop or Flutter-web shell). The new stack has its own way to run."
+    },
+    {
+      "path": "assets/ab_img.jpg",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/BRAINQUIZ.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/guest_user.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/KbcClock.mp3",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/KbcNewQues.mp3",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/KbcTheme.mp3",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/50fifty.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/50fifty_used.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/audPoll.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/AudPoll_used.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/flip.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/flip_used.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/PAF_LL.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/lifelines/PAF_LL_used.png",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "assets/timer.mp3",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "windows/runner/resources/app_icon.ico",
+      "fate": "copy",
+      "unitId": "assets"
+    },
+    {
+      "path": "README.md",
+      "fate": "copy",
+      "unitId": "docs"
+    },
+    {
+      "path": "lib/services/auth_controller.dart",
+      "fate": "port",
+      "unitId": "shared-1-auth-controller"
+    },
+    {
+      "path": "lib/services/db_controller.dart",
+      "fate": "port",
+      "unitId": "shared-1-auth-controller"
+    },
+    {
+      "path": "lib/utils/ad_helper.dart",
+      "fate": "port",
+      "unitId": "shared-1-auth-controller"
+    },
+    {
+      "path": "lib/utils/data.dart",
+      "fate": "port",
+      "unitId": "shared-2-data"
+    },
+    {
+      "path": "lib/utils/methods.dart",
+      "fate": "port",
+      "unitId": "shared-2-data"
+    },
+    {
+      "path": "lib/utils/privacy_policy_and _terms_and_conditions.dart",
+      "fate": "port",
+      "unitId": "shared-2-data"
+    },
+    {
+      "path": "lib/utils/widgets.dart",
+      "fate": "port",
+      "unitId": "shared-3-widgets"
+    },
+    {
+      "path": "lib/main.dart",
+      "fate": "port",
+      "unitId": "comp-1-main"
+    },
+    {
+      "path": "lib/ui/Home/about.dart",
+      "fate": "port",
+      "unitId": "comp-1-main"
+    },
+    {
+      "path": "lib/ui/Home/account.dart",
+      "fate": "port",
+      "unitId": "comp-1-main"
+    },
+    {
+      "path": "lib/ui/Home/choose_category.dart",
+      "fate": "port",
+      "unitId": "comp-2-choose-category"
+    },
+    {
+      "path": "lib/ui/Home/feedback.dart",
+      "fate": "port",
+      "unitId": "comp-2-choose-category"
+    },
+    {
+      "path": "lib/ui/Home/finalPage.dart",
+      "fate": "port",
+      "unitId": "comp-3-finalpage"
+    },
+    {
+      "path": "lib/ui/Home/game_screen.dart",
+      "fate": "port",
+      "unitId": "comp-4-game-screen"
+    },
+    {
+      "path": "lib/ui/Home/Lifelines/audiencePoll.dart",
+      "fate": "port",
+      "unitId": "comp-5-audiencepoll"
+    },
+    {
+      "path": "lib/ui/Home/Lifelines/PAF.dart",
+      "fate": "port",
+      "unitId": "comp-5-audiencepoll"
+    },
+    {
+      "path": "lib/ui/Home/myResults.dart",
+      "fate": "port",
+      "unitId": "comp-5-audiencepoll"
+    },
+    {
+      "path": "lib/ui/Home/results.dart",
+      "fate": "port",
+      "unitId": "comp-6-results"
+    },
+    {
+      "path": "lib/ui/Home/sound_settings.dart",
+      "fate": "port",
+      "unitId": "comp-6-results"
+    },
+    {
+      "path": "lib/ui/homepage.dart",
+      "fate": "port",
+      "unitId": "comp-7-homepage"
+    },
+    {
+      "path": "lib/ui/sign_in_page.dart",
+      "fate": "port",
+      "unitId": "comp-7-homepage"
+    },
+    {
+      "path": "lib/utils/amountDrawer.dart",
+      "fate": "port",
+      "unitId": "comp-7-homepage"
+    },
+    {
+      "path": "lib/utils/buttons.dart",
+      "fate": "port",
+      "unitId": "comp-8-buttons"
+    },
+    {
+      "path": "lib/utils/custom_button.dart",
+      "fate": "port",
+      "unitId": "comp-8-buttons"
+    },
+    {
+      "path": "lib/ui/splash_screen.dart",
+      "fate": "port",
+      "unitId": "page-1-splash-screen"
+    },
+    {
+      "path": "test/widget_test.dart",
+      "fate": "port",
+      "unitId": "tests-1-widget-test"
+    }
+  ],
+  "waived": [],
+  "needsSkeleton": false
+}

@@ -1,0 +1,344 @@
+{
+  "generatedAt": "2026-12-03T07:58:52.811Z",
+  "root": "D:\\FLUTTER PROJECTS\\Brain Quiz\\brainquiz",
+  "commit": null,
+  "uncommittedChanges": false,
+  "stack": {
+    "frontend": "flutter",
+    "family": "flutter",
+    "language": "dart",
+    "backend": "none",
+    "database": [
+      "firebase"
+    ],
+    "orm": [],
+    "packageManager": "pub",
+    "ui": []
+  },
+  "routes": [
+    {
+      "path": "/",
+      "file": "lib/main.dart",
+      "component": "FirstScreen",
+      "pageFile": "lib/ui/splash_screen.dart"
+    }
+  ],
+  "endpoints": [],
+  "apiCalls": [],
+  "components": [
+    {
+      "name": "MyApp",
+      "file": "lib/main.dart",
+      "lines": 45
+    },
+    {
+      "name": "About",
+      "file": "lib/ui/Home/about.dart",
+      "lines": 77
+    },
+    {
+      "name": "MyAccount",
+      "file": "lib/ui/Home/account.dart",
+      "lines": 110
+    },
+    {
+      "name": "ChooseCategory",
+      "file": "lib/ui/Home/choose_category.dart",
+      "lines": 149
+    },
+    {
+      "name": "FeedBack",
+      "file": "lib/ui/Home/feedback.dart",
+      "lines": 145
+    },
+    {
+      "name": "FinalPage",
+      "file": "lib/ui/Home/finalPage.dart",
+      "lines": 273
+    },
+    {
+      "name": "PlayAgain",
+      "file": "lib/ui/Home/finalPage.dart",
+      "lines": 273
+    },
+    {
+      "name": "GameScreen",
+      "file": "lib/ui/Home/game_screen.dart",
+      "lines": 801
+    },
+    {
+      "name": "AudiencePoll",
+      "file": "lib/ui/Home/Lifelines/audiencePoll.dart",
+      "lines": 154
+    },
+    {
+      "name": "Bar",
+      "file": "lib/ui/Home/Lifelines/audiencePoll.dart",
+      "lines": 154
+    },
+    {
+      "name": "PhoneAFriend",
+      "file": "lib/ui/Home/Lifelines/PAF.dart",
+      "lines": 57
+    },
+    {
+      "name": "MyResults",
+      "file": "lib/ui/Home/myResults.dart",
+      "lines": 158
+    },
+    {
+      "name": "Results",
+      "file": "lib/ui/Home/results.dart",
+      "lines": 137
+    },
+    {
+      "name": "SoundSettings",
+      "file": "lib/ui/Home/sound_settings.dart",
+      "lines": 134
+    },
+    {
+      "name": "HomePage",
+      "file": "lib/ui/homepage.dart",
+      "lines": 287
+    },
+    {
+      "name": "SignInPage",
+      "file": "lib/ui/sign_in_page.dart",
+      "lines": 90
+    },
+    {
+      "name": "FirstScreen",
+      "file": "lib/ui/splash_screen.dart",
+      "lines": 54
+    },
+    {
+      "name": "AmountDrawer",
+      "file": "lib/utils/amountDrawer.dart",
+      "lines": 41
+    },
+    {
+      "name": "Buttons",
+      "file": "lib/utils/buttons.dart",
+      "lines": 72
+    },
+    {
+      "name": "CategoryType",
+      "file": "lib/utils/buttons.dart",
+      "lines": 72
+    },
+    {
+      "name": "CustomButton",
+      "file": "lib/utils/custom_button.dart",
+      "lines": 97
+    },
+    {
+      "name": "CustomButtonOpt",
+      "file": "lib/utils/custom_button.dart",
+      "lines": 97
+    },
+    {
+      "name": "OptionsButton",
+      "file": "lib/utils/custom_button.dart",
+      "lines": 97
+    }
+  ],
+  "models": [],
+  "env": [],
+  "dependencies": {
+    "flutter": "any",
+    "cupertino_icons": "^1.0.2",
+    "audioplayers": "^0.19.0",
+    "percent_indicator": "^3.0.1",
+    "simple_animations": "^3.1.1",
+    "firebase_core": "^1.1.1",
+    "cloud_firestore": "^2.1.0",
+    "firebase_auth": "^1.1.4",
+    "google_sign_in": "^5.0.3",
+    "flutter_signin_button": "^2.0.0",
+    "get": "^4.1.4",
+    "fl_chart": "any",
+    "url_launcher": "any",
+    "shared_preferences": "any"
+  },
+  "devDependencies": {
+    "flutter_test": "any"
+  },
+  "assets": [
+    {
+      "path": "assets/ab_img.jpg",
+      "bytes": 27193,
+      "sha1": "b4220dd0374617f3932d80a1df84224c94a27048"
+    },
+    {
+      "path": "assets/BRAINQUIZ.png",
+      "bytes": 139236,
+      "sha1": "e0f70c35820cae0d9dd68fd2f87d8fab12deb264"
+    },
+    {
+      "path": "assets/guest_user.png",
+      "bytes": 12241,
+      "sha1": "3ac8357c13155fee1ded286d139712c0f49a0a9d"
+    },
+    {
+      "path": "assets/KbcClock.mp3",
+      "bytes": 237746,
+      "sha1": "2b78761048c96c3a99b7160f02a90b1882e21b5b"
+    },
+    {
+      "path": "assets/KbcNewQues.mp3",
+      "bytes": 17160,
+      "sha1": "a9a7d29d95f5f8083c3422e7448ec467b9c153ac"
+    },
+    {
+      "path": "assets/KbcTheme.mp3",
+      "bytes": 240594,
+      "sha1": "be8a42f9f298054ad4ef48d3bdb3bc6c37ea8842"
+    },
+    {
+      "path": "assets/lifelines/50fifty.png",
+      "bytes": 6132,
+      "sha1": "490982b000ba77664de9ca3f401e5253ecdae93e"
+    },
+    {
+      "path": "assets/lifelines/50fifty_used.png",
+      "bytes": 6316,
+      "sha1": "4208ca8dda1dad4747e4503de043e74370aa4f92"
+    },
+    {
+      "path": "assets/lifelines/audPoll.png",
+      "bytes": 7813,
+      "sha1": "90ce31b5577c5e2fdf103961d8c3a6312e686d21"
+    },
+    {
+      "path": "assets/lifelines/AudPoll_used.png",
+      "bytes": 7504,
+      "sha1": "59909aeb3c662098dc00f5798812148d3eb2fea1"
+    },
+    {
+      "path": "assets/lifelines/flip.png",
+      "bytes": 10259,
+      "sha1": "2bb2116bf8f919b7bde81bc9c3e8f6650a3f7857"
+    },
+    {
+      "path": "assets/lifelines/flip_used.png",
+      "bytes": 9820,
+      "sha1": "04a3bce1d8e1cc72f9bf0128b817f85a5e8a7b57"
+    },
+    {
+      "path": "assets/lifelines/PAF_LL.png",
+      "bytes": 8359,
+      "sha1": "9183c0d21f070dcece79db979a1454c95c89c783"
+    },
+    {
+      "path": "assets/lifelines/PAF_LL_used.png",
+      "bytes": 7788,
+      "sha1": "2da27dd29521db34c6b5ce6c47b5a834c986b4b9"
+    },
+    {
+      "path": "assets/timer.mp3",
+      "bytes": 168711,
+      "sha1": "5b316b060b14a60a7286768481dc6096dbbced4f"
+    },
+    {
+      "path": "windows/runner/resources/app_icon.ico",
+      "bytes": 33772,
+      "sha1": "2c6031875648498a461842f54b999f632e6d4f0e"
+    }
+  ],
+  "strings": [
+    "About",
+    "Account",
+    "All Results",
+    "Any Recommendation?",
+    "Audience",
+    "Brain Quiz",
+    "Category:",
+    "Category: All Categories",
+    "Choose category",
+    "Close",
+    "Content",
+    "Copyright",
+    "Copyright © 2021 Teekam Singh All right reserved",
+    "Correct Answer may be:",
+    "Date:",
+    "Developer",
+    "Developer email",
+    "Do you really want to Quit?",
+    "Exit",
+    "Feedback",
+    "Game startup sound",
+    "Guest user",
+    "Home",
+    "Instructions",
+    "Kaun Banega Crorepati",
+    "Lifelines",
+    "My Results",
+    "New question sound",
+    "Note:",
+    "Phone Help",
+    "Play as Guest",
+    "Please login to view all results",
+    "Please login to view my results",
+    "Privacy Policy",
+    "Privacy policy",
+    "Quit",
+    "Selected Category:",
+    "Sign Out",
+    "Sound Settings",
+    "Submit",
+    "Terms and Conditions",
+    "Time:",
+    "Timer sound",
+    "To continue",
+    "To continue, Sign in is needed",
+    "Total winning",
+    "Total winning:",
+    "Total winning: 1979449444999979998784546545446544884",
+    "Total: ₹",
+    "Two incorrect options will be ommited.",
+    "Unknown",
+    "Yes",
+    "You can skip the current question.",
+    "You can take help of Audience.",
+    "You can take phone help.",
+    "i. Audience:",
+    "iii. Phone Help:",
+    "imteekam@gmail.com",
+    "iv. Skip question:",
+    "• Amount of each question can be seen by opening drawer.",
+    "• Amount will be given according to the stage cleared if given wrong answer.",
+    "• Each lifeline can be used only once.",
+    "• For first 4 questions, there is a timer of 45 seconds.",
+    "• Good internet connection is required for better performance.",
+    "• If user wants to quit then current winning amount will be given.",
+    "• There are 16 Questions",
+    "• There are 4 lifelines.",
+    "• There are two stages. First is at ₹ 10000 and second at ₹ 320000.",
+    "• This game is only for entertainment purpose. We do not promise to give real money.",
+    "• User can quit the game anytime.",
+    "₹ 1 Crore",
+    "₹ 10 Crores",
+    "₹ 50 Crores"
+  ],
+  "tests": {
+    "files": [
+      "test/widget_test.dart"
+    ],
+    "cases": 1
+  },
+  "scripts": {},
+  "configFiles": [
+    ".gitignore",
+    "android/.gitignore",
+    "ios/.gitignore",
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+    "README.md",
+    "windows/.gitignore"
+  ],
+  "stats": {
+    "files": 146,
+    "sourceFiles": 29,
+    "lines": 3866,
+    "truncated": false
+  }
+}

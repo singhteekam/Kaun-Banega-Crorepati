@@ -1,0 +1,12 @@
+node_modules
+dist
+build
+coverage
+.vite-cache
+.svelte-kit
+.nuxt
+.next
+.env
+.env.*
+!.env.example
+*.log
