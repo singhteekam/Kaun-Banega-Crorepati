@@ -3,7 +3,7 @@
     "id": "F-001",
     "title": "Build and integrate Feature F-002",
     "description": "I've finished F-002. Type-check, all 16 tests and the production build pass. Most of the mobile redesign was already in the code from an earlier run: the bottom nav, page transitions, correct/wrong answer feedback, animated scores and reduced-motion support. That run had left two missing pages, so the app didn't compile. **What I added:** - **Settings page** with the \"Enable notifications\" opt-in,",
-    "status": "in-progress",
+    "status": "done",
     "files": [
       ".gitignore",
       "firebase.json",
@@ -39,6 +39,7 @@
       "src/ui/admin/AdminPage.tsx",
       "src/ui/Home/settings.tsx",
       "src/ui/Home/sound_settings.tsx"
-    ]
+    ],
+    "completedAt": "2026-12-08T12:52:54.415Z"
   }
 ]
