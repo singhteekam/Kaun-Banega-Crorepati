@@ -1,1 +1,10 @@
-[]
+[
+  {
+    "id": "sug-1",
+    "title": "Remember data between visits",
+    "description": "The app keeps everything in memory, so a refresh loses it. Persist state in localStorage.",
+    "category": "performance",
+    "impact": "medium",
+    "patchPrompt": "[Surgical UI Fix on src/App.tsx]: Persist the app state in localStorage and restore it on load"
+  }
+]

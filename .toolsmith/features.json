@@ -3,7 +3,7 @@
     "id": "F-001",
     "title": "Build and integrate Feature F-002",
     "description": "I've built the admin panel at `/admin`. It has a sidebar and 13 sections: **Dashboard** (animated charts with a 7/14/30-day switch), **Activity log**, **Users** (search, view, edit role, ban/unban, adjust coins), **Rewards** (coin values, redeem threshold, approve or reject redemptions), **Questions** (filter by category, mode and difficulty, bulk delete), **Modes & unlocks**, **Content**, plus yo",
-    "status": "in-progress",
+    "status": "done",
     "files": [
       "firestore.rules",
       "functions/index.js",
@@ -44,6 +44,7 @@
       "src/tests/App.test.tsx",
       "src/ui/Home/about.tsx",
       "src/ui/Home/legal.tsx"
-    ]
+    ],
+    "completedAt": "2026-12-08T18:11:24.094Z"
   }
 ]
