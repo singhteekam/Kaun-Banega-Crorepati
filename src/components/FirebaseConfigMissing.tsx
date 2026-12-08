@@ -7,7 +7,7 @@ const code = 'rounded bg-black/30 px-1.5 py-0.5 font-mono';
 const FIX_STEPS = [
   <>
     Create <code className={code}>.env.local</code> in the project root, next to{' '}
-    <code className={code}>vite.config.ts</code>.
+    <code className={code}>vite.config.ts</code> (not inside <code className={code}>src/</code>).
   </>,
   <>
     Keep the <code className={code}>VITE_</code> prefix on every name and write values without quotes or spaces.

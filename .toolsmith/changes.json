@@ -232,5 +232,17 @@
       "src/style.css",
       "src/tests/env.test.ts"
     ]
+  },
+  {
+    "id": "CR-017",
+    "title": "Built: Build and integrate Feature F-001: Fix landing page error caused by mi",
+    "description": "I found the cause. Your `.env.local` is in `src/` (`src/.env.local`), but Vite only reads env files from the project root, next to `vite.config.ts`. That's why every `VITE_FIREBASE_*` value came through empty, even though the names were right. There's no `.env` file anywhere else in the project.\n\n**Fix:** `vite.config.ts` now also reads env files in `src/` and uses them for any value the root files don't set. When it does, it prints a warning in the terminal telling you to move the file. The build found all six Firebase variables this way. I didn't open or move your env files. The help screen ",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-08T11:19:24.445Z",
+    "affectedFiles": [
+      "src/components/FirebaseConfigMissing.tsx",
+      "vite.config.ts"
+    ]
   }
 ]

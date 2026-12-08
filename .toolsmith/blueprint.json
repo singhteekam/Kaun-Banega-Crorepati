@@ -1,6 +1,6 @@
 {
   "title": "BrainQuiz-React Task Flow Studio",
-  "vision": "Build and integrate Feature F-001: Fix landing page error caused by missing env values. Description: Problem:\n- When the app is run, the landing page shows an error (the person attached a screenshot, which is not visible here).\n- The person has already put values in .env.local and .env and still gets the error.\n\nLikely cause to check:\n- Vite only exposes variables that start with VITE_ to the browser, through import.meta.env, not process.env.\n- Check the variable names used in the Firebase config against the names in the .env files: spelling, the VITE_ prefix, and no quotes or spaces around values.\n- Check that the .env files sit in the project root next to vite.config.\n- Restart the dev server after any .env change.\n\nFix:\n- Read the Firebase config only from import.meta.env.VITE_FIREBASE_* values.\n- Before initialising Firebase, validate the config with zod and list any missing keys by name.\n- If keys are missing, show a clear message on the landing page that names the missing variables, instead of a blank or crashed page.\n- Add a .env.example file listing every required variable.\n\nDone when:\n- With valid values in .env.local, the landing page loads with no console errors.",
+  "vision": "Build and integrate Feature F-001: Fix landing page error caused by missing env values. Description: Problem:\n- When the app is run, the landing page shows an error (the person attached a screenshot, which is not visible here).\n- The person has already put values in .env.local and .env and still gets the error.\n\nLikely cause to check:\n- Vite only exposes variables that start with VITE_ to the browser, through import.meta.env, not process.env.\n- Check the variable names used in the Firebase config against the names in the .env files: spelling, the VITE_ prefix, and no quotes or spaces around values.\n- Check that the .env files sit in the project root next to vite.config.\n- Restart the dev server after any .env change.\n\nFix:\n- Read the Firebase config only from import.meta.env.VITE_FIREBASE_* values.\n- Before initialising Firebase, validate the config with zod and list any missing keys by name.\n- If keys are missing, show a clear message on the landing page that names the missing variables, instead of a blank or crashed page.\n- Add a .env.example file listing every required variable.\n\nDone when:\n- With valid values in .env.local, the landing page loads with no console errors.\n\nChange wanted after the first result (the app already has that result: keep what works and change only what is asked here):\nStill getting same issue\nBrain Quiz can't connect to Firebase\nThe Firebase web config is missing or invalid. Copy the values from Firebase console → Project settings → Your apps into .env.local in the project root, then restart the dev server.\n\nMissing variables:\nCopy names\nVITE_FIREBASE_API_KEY\nVITE_FIREBASE_AUTH_DOMAIN\nVITE_FIREBASE_PROJECT_ID\nVITE_FIREBASE_APP_ID\nAlready filled them in?\nCreate .env.local in the project root, next to vite.config.ts.\nKeep the VITE_ prefix on every name and write values without quotes or spaces.\nStop and restart the dev server so Vite picks up the change.",
   "architecture": {
     "frontend": "React + TypeScript + Tailwind CSS",
     "backend": "None (browser-only app)",
@@ -27,15 +27,11 @@
     {
       "id": "F-001",
       "title": "Build and integrate Feature F-001",
-      "description": "I found why you still get the error, and fixed the config handling so it's reliable. The type-check, build and all 8 tests pass. I couldn't check it in a real browser with your Firebase values, because I'm not allowed to read your `.env` files. **Why you still see the error:** the folder `D:\\TOOLSMITH_Apps\\brainquiz-react` has no `.env` or `.env.local` file. The only env file there is `.env.exampl",
+      "description": "I found the cause. Your `.env.local` is in `src/` (`src/.env.local`), but Vite only reads env files from the project root, next to `vite.config.ts`. That's why every `VITE_FIREBASE_*` value came through empty, even though the names were right. There's no `.env` file anywhere else in the project. **Fix:** `vite.config.ts` now also reads env files in `src/` and uses them for any value the root files",
       "status": "in-progress",
       "files": [
         "src/components/FirebaseConfigMissing.tsx",
-        "src/lib/env.ts",
-        "src/lib/firebase.ts",
-        "src/main.tsx",
-        "src/style.css",
-        "src/tests/env.test.ts"
+        "vite.config.ts"
       ]
     }
   ]

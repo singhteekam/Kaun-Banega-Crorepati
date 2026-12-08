@@ -2,16 +2,11 @@
   {
     "id": "F-001",
     "title": "Build and integrate Feature F-001",
-    "description": "I found why you still get the error, and fixed the config handling so it's reliable. The type-check, build and all 8 tests pass. I couldn't check it in a real browser with your Firebase values, because I'm not allowed to read your `.env` files. **Why you still see the error:** the folder `D:\\TOOLSMITH_Apps\\brainquiz-react` has no `.env` or `.env.local` file. The only env file there is `.env.exampl",
-    "status": "done",
+    "description": "I found the cause. Your `.env.local` is in `src/` (`src/.env.local`), but Vite only reads env files from the project root, next to `vite.config.ts`. That's why every `VITE_FIREBASE_*` value came through empty, even though the names were right. There's no `.env` file anywhere else in the project. **Fix:** `vite.config.ts` now also reads env files in `src/` and uses them for any value the root files",
+    "status": "in-progress",
     "files": [
       "src/components/FirebaseConfigMissing.tsx",
-      "src/lib/env.ts",
-      "src/lib/firebase.ts",
-      "src/main.tsx",
-      "src/style.css",
-      "src/tests/env.test.ts"
-    ],
-    "completedAt": "2026-12-08T10:27:34.823Z"
+      "vite.config.ts"
+    ]
   }
 ]
