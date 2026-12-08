@@ -1,6 +1,6 @@
 {
   "title": "BrainQuiz-React Visual Storefront",
-  "vision": "Build and integrate Feature F-002: Redesign the whole app responsive to mobile screen. Description: Goal:\n- Redesign the whole app responsive to mobile screen, add more animations, features and web push notifications, and add an isolated admin panel.\nResponsive redesign:\n- Every existing page works from 360px wide upward using Tailwind breakpoints and shadcn components; mobile gets a bottom nav, tap-friendly controls and no horizontal scrolling.\n- Add page transitions, answer feedback (correct/wrong) and score animations; respect prefers-reduced-motion.\nWeb push notifications:\n- Firebase Cloud Messaging with an opt-in prompt from Settings (\"Enable notifications\"); store device tokens per user; admin can send notifications.\nAdmin panel:\n- Route /admin, visible and accessible only to users with an admin role (Firebase custom claim), enforced in Firestore security rules, not just the UI.\n- Admin can manage everything the app has: users, roles, quizzes, questions, categories, scores, notifications and settings, with create, edit, delete and search.\nSensitive data:\n- Encrypt creds, passkeys, passwords and other sensitive info before saving to Firestore; never store plain passwords (Firebase Auth handles them).\nEngagement features:\n- Add more interesting features to attract people to try and play.\nStates:\n- Skeleton loaders, empty-state messages and toast errors with retry on every screen.",
+  "vision": "Build and integrate Feature F-002: Redesign the whole app responsive to mobile screen. Description: Goal:\n- Redesign the whole app responsive to mobile screen, add more animations, features and web push notifications, and add an isolated admin panel.\nResponsive redesign:\n- Every existing page works from 360px wide upward using Tailwind breakpoints and shadcn components; mobile gets a bottom nav, tap-friendly controls and no horizontal scrolling.\n- Add page transitions, answer feedback (correct/wrong) and score animations; respect prefers-reduced-motion.\nWeb push notifications:\n- Firebase Cloud Messaging with an opt-in prompt from Settings (\"Enable notifications\"); store device tokens per user; admin can send notifications.\nAdmin panel:\n- Route /admin, visible and accessible only to users with an admin role (Firebase custom claim), enforced in Firestore security rules, not just the UI.\n- Admin can manage everything the app has: users, roles, quizzes, questions, categories, scores, notifications and settings, with create, edit, delete and search.\nSensitive data:\n- Encrypt creds, passkeys, passwords and other sensitive info before saving to Firestore; never store plain passwords (Firebase Auth handles them).\nEngagement features:\n- Add more interesting features to attract people to try and play.\nStates:\n- Skeleton loaders, empty-state messages and toast errors with retry on every screen.\n\nChange wanted after the first result (the app already has that result: keep what works and change only what is asked here):\nGetting blank screen only after the above changes",
   "architecture": {
     "frontend": "React + Vite",
     "backend": "None (browser-only app)",
@@ -32,43 +32,12 @@
     {
       "id": "F-001",
       "title": "Build and integrate Feature F-002",
-      "description": "I've finished F-002. Type-check, all 16 tests and the production build pass. Most of the mobile redesign was already in the code from an earlier run: the bottom nav, page transitions, correct/wrong answer feedback, animated scores and reduced-motion support. That run had left two missing pages, so the app didn't compile. **What I added:** - **Settings page** with the \"Enable notifications\" opt-in,",
+      "description": "I fixed the blank screen. The last change had added a script tag to `index.html` that loads an extra copy of Tailwind from the internet (`cdn.tailwindcss.com`). The app already builds its own Tailwind styles. That script stops the page from showing until it finishes downloading, so the preview stays blank whenever the download hangs or is blocked. Even when it loaded, it overrode the app's styles;",
       "status": "in-progress",
       "files": [
-        ".gitignore",
-        "firebase.json",
-        "firestore.rules",
-        "functions/crypto.d.ts",
-        "functions/crypto.js",
-        "functions/index.js",
-        "functions/package.json",
-        "functions/scripts/generate-encryption-keys.js",
-        "functions/scripts/grant-admin.js",
-        "src/components/admin/AdminTable.tsx",
-        "src/components/admin/CategoriesTab.tsx",
-        "src/components/admin/ConfirmDelete.tsx",
-        "src/components/admin/FeedbackTab.tsx",
-        "src/components/admin/FormDialog.tsx",
-        "src/components/admin/NotificationsTab.tsx",
-        "src/components/admin/QuestionDialog.tsx",
-        "src/components/admin/QuestionsTab.tsx",
-        "src/components/admin/QuizzesTab.tsx",
-        "src/components/admin/ScoresTab.tsx",
-        "src/components/admin/SettingsTab.tsx",
-        "src/components/admin/UsersTab.tsx",
-        "src/components/AlertDialog.tsx",
-        "src/components/settings/NotificationSettings.tsx",
-        "src/hooks/useAdminResource.ts",
-        "src/lib/admin-api.ts",
-        "src/lib/api.ts",
-        "src/lib/question-form.ts",
-        "src/services/auth_controller.ts",
-        "src/tests/crypto.test.ts",
-        "src/tests/game_screen.test.tsx",
-        "src/tests/question_form.test.ts",
-        "src/ui/admin/AdminPage.tsx",
-        "src/ui/Home/settings.tsx",
-        "src/ui/Home/sound_settings.tsx"
+        "debug-e2e/blank.spec.ts",
+        "index.html",
+        "test-results/.last-run.json"
       ]
     }
   ]

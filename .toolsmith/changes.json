@@ -367,5 +367,18 @@
       "src/ui/Home/settings.tsx",
       "src/ui/Home/sound_settings.tsx"
     ]
+  },
+  {
+    "id": "CR-020",
+    "title": "Built: Build and integrate Feature F-002: Redesign the whole app responsive t",
+    "description": "I fixed the blank screen. The last change had added a script tag to `index.html` that loads an extra copy of Tailwind from the internet (`cdn.tailwindcss.com`). The app already builds its own Tailwind styles. That script stops the page from showing until it finishes downloading, so the preview stays blank whenever the download hangs or is blocked. Even when it loaded, it overrode the app's styles; for example, the Play button lost its gradient. I removed that one line and changed nothing else.\n\nThe type-check, build and all 16 unit tests pass. I also loaded the built app in a headless Edge bro",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-08T14:27:08.682Z",
+    "affectedFiles": [
+      "debug-e2e/blank.spec.ts",
+      "index.html",
+      "test-results/.last-run.json"
+    ]
   }
 ]
