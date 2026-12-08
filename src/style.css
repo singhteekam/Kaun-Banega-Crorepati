@@ -1,1 +1,18 @@
 @import "tailwindcss";
+
+/* Flutter theme: ThemeData(primarySwatch: Colors.teal, brightness: Brightness.dark) */
+@theme {
+  --color-md-teal: #009688; /* Colors.teal / colorScheme.primary */
+  --color-md-teal-accent: #64ffda; /* Colors.tealAccent[200] / colorScheme.secondary */
+  --color-md-indigo: #3f51b5; /* Colors.indigo */
+  --color-md-dialog: #424242; /* dark dialogBackgroundColor (Colors.grey[800]) */
+}
+
+/* Dark Material theme defaults: scaffoldBackgroundColor grey[850], white Roboto text. */
+@layer base {
+  body {
+    background-color: #303030;
+    color: #fff;
+    font-family: Roboto, sans-serif;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "frontend": "react-vite",
+  "backend": "unknown",
+  "database": "none",
+  "uiLibrary": "shadcn",
+  "runtime": "node",
+  "packageManager": "unknown",
+  "testFramework": "vitest",
+  "devCommand": "vite",
+  "buildCommand": "vite build"
+}

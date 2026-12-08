@@ -1,0 +1,220 @@
+[
+  {
+    "id": "CR-001",
+    "title": "Ported: Shared code: auth_controller.dart, db_controller.dart, ad_helper.dart",
+    "description": "I ported the three controllers to TypeScript. `AuthController` and `DBController` are now Zustand stores in `src/services/auth_controller.ts` and `src/services/db_controller.ts`, and `AdHelper` is in `src/utils/ad_helper.ts`. The type-check (`npx tsc --noEmit`) and `npm run build` both pass; I haven't written any tests for these yet.\n\nField names, collection names (`KBC`/category, `Users`), storage keys and all on-screen text are the same as before. `onInit`, the shared `shuffle` (same loop, starting at `length - 2`) and the `.to` accessors behave as they did.\n\nWhat changed and why:\n- **Google",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:04:54.421Z",
+    "affectedFiles": [
+      "src/lib/firebase.ts",
+      "src/services/auth_controller.ts",
+      "src/services/db_controller.ts",
+      "src/stores/snackbar.ts",
+      "src/utils/ad_helper.ts"
+    ]
+  },
+  {
+    "id": "CR-002",
+    "title": "Ported: Shared code: data.dart, methods.dart, privacy_policy_and _terms_and_conditions.dart",
+    "description": "I've ported the three shared files. Type-check and build both pass; I haven't checked them visually in a browser.\n\n- **`src/utils/data.ts`**: the 16 prize amounts. The question, option and lifeline lists were already commented out in the old file, so I didn't carry them over.\n- **`src/utils/methods.tsx`**: `showInstruction()` and the `BottomNavBar` footer, with every string copied exactly. That includes \"ommited\" and the trailing spaces.\n- **`src/utils/privacy_policy_and _terms_and_conditions.ts`**: the two dialogs, each showing \"Content\" and a \"Cancel\" button. The file name keeps its space.\n-",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:07:05.179Z",
+    "affectedFiles": [
+      "src/App.tsx",
+      "src/components/DefaultDialog.tsx",
+      "src/stores/dialog.ts",
+      "src/style.css",
+      "src/utils/data.ts",
+      "src/utils/methods.tsx",
+      "src/utils/privacy_policy_and _terms_and_conditions.ts"
+    ]
+  },
+  {
+    "id": "CR-003",
+    "title": "Ported: Shared code: widgets.dart",
+    "description": "I ported it as `src/utils/widgets.ts`, which is empty because the original `lib/utils/widgets.dart` is an empty file (0 bytes) and nothing in the old app imports it. So there was no behaviour, text or styling to carry over. The type-check (`npx tsc --noEmit`) passes.",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:07:27.313Z",
+    "affectedFiles": [
+      "src/utils/widgets.ts"
+    ]
+  },
+  {
+    "id": "CR-004",
+    "title": "Ported: Components: main.dart, about.dart, account.dart",
+    "description": "I ported the three Flutter files. `main.dart` became `src/main.tsx` with a `createBrowserRouter` router, `src/router.tsx` for the routes and `src/App.tsx` as the shared layout. The About and Account screens are now `src/ui/Home/about.tsx` and `src/ui/Home/account.tsx`, both using a new shared `src/components/AppBar.tsx`. Type-check, build and the 2 tests all pass.\n\nThings that differ from the original or still need doing:\n- **Routes:** About is at `/About` and Account at `/MyAccount`. Those are the names GetX gives pages opened with `Get.to(...)`, so other screens should link to those paths.\n-",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:10:00.433Z",
+    "affectedFiles": [
+      "index.html",
+      "src/App.tsx",
+      "src/components/AppBar.tsx",
+      "src/main.tsx",
+      "src/router.tsx",
+      "src/style.css",
+      "src/tests/App.test.tsx",
+      "src/ui/Home/about.tsx",
+      "src/ui/Home/account.tsx"
+    ]
+  },
+  {
+    "id": "CR-005",
+    "title": "Ported: Components: choose_category.dart, feedback.dart",
+    "description": "I ported both screens and added their routes at `/ChooseCategory` and `/FeedBack`. The type-check passes; I couldn't run lint because the project has no `eslint.config.js` yet.\n\n- **Choose category** (`src/ui/Home/choose_category.tsx`): the seven category buttons in the same colours (the chosen one turns green), the Firestore collection names, the reset to all categories when the page opens, and the \"Category: …\" / \"Loading questions...\" message before the game starts 3 seconds later.\n- **Feedback** (`src/ui/Home/feedback.tsx`): the outlined Feedback and \"Any Recommendation?\" fields, the \"Plea",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:46:04.682Z",
+    "affectedFiles": [
+      "src/router.tsx",
+      "src/ui/Home/choose_category.tsx",
+      "src/ui/Home/feedback.tsx",
+      "src/utils/buttons.tsx",
+      "src/utils/custom_button.tsx",
+      "tsconfig.tsbuildinfo"
+    ]
+  },
+  {
+    "id": "CR-006",
+    "title": "Ported: Components: finalPage.dart",
+    "description": "I ported `finalPage.dart` to `src/ui/Home/finalPage.tsx` as a new `/FinalPage` route, keeping the same text, colours, layout and amount rules. It saves each result to `KBCResults` with the same field names, and the \"Play Again\" button replaces the page with `/HomePage`. The type-check passes and the existing tests still pass; I didn't add a test for this page or view it in the browser.\n\nNotes:\n- **How the game passes its results:** the values the old page took as constructor arguments now come through router state, typed as `FinalPageState`. When the game screen is ported, it needs to open the",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:47:50.583Z",
+    "affectedFiles": [
+      "src/components/AppBar.tsx",
+      "src/router.tsx",
+      "src/ui/Home/finalPage.tsx"
+    ]
+  },
+  {
+    "id": "CR-007",
+    "title": "Ported: Components: game_screen.dart",
+    "description": "I ported `game_screen.dart` to `src/ui/Home/game_screen.tsx` and added it as the `/GameScreen` route. The type-check, the tests (4/4) and the build all pass, but **the images and sounds will be missing until the asset files are copied into `public/`** (step 1 below).\n\nIt keeps the original behaviour: the 45-second timer for the first 4 questions, the \"Lock Option X?\" confirmation, the correct/wrong/time-up messages with their delays, the four lifelines, Quit, the prize drawer, the help button, the loading state with a Home button, the sounds (muted per the existing sound settings), and the jum",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:55:56.692Z",
+    "affectedFiles": [
+      "src/components/AlertDialog.tsx",
+      "src/components/AppBar.tsx",
+      "src/components/Drawer.tsx",
+      "src/components/ElevatedButton.tsx",
+      "src/router.tsx",
+      "src/tests/game_screen.test.tsx",
+      "src/ui/Home/game_screen.tsx",
+      "src/ui/Home/Lifelines/audiencePoll.tsx",
+      "src/ui/Home/Lifelines/PAF.tsx",
+      "src/utils/amountDrawer.tsx"
+    ]
+  },
+  {
+    "id": "CR-008",
+    "title": "Ported: Components: audiencePoll.dart, PAF.dart, myResults.dart",
+    "description": "I ported `myResults.dart` to `src/ui/Home/myResults.tsx` and added its `/MyResults` route. `audiencePoll` and `PAF` had already been ported in an earlier step. I only fixed PAF so a missing value shows as `null`, the way Dart prints it, instead of `undefined`. The type-check passes and the existing tests pass (2 files, 4 tests); I wrote no new test for My Results and haven't checked it in the preview.\n\nThe page reads the `KBCResults` documents newest first (`Created`), keeps the ones whose `Email` matches the signed-in user, and adds up their `Amount`. The \"Total winning\" button opens a dialog",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:58:42.177Z",
+    "affectedFiles": [
+      "src/components/CircularProgressIndicator.tsx",
+      "src/components/DefaultDialog.tsx",
+      "src/components/ElevatedButton.tsx",
+      "src/router.tsx",
+      "src/stores/dialog.ts",
+      "src/ui/Home/game_screen.tsx",
+      "src/ui/Home/Lifelines/PAF.tsx",
+      "src/ui/Home/myResults.tsx"
+    ]
+  },
+  {
+    "id": "CR-009",
+    "title": "Ported: Components: results.dart, sound_settings.dart",
+    "description": "I ported `results.dart` to `src/ui/Home/results.tsx` and `sound_settings.dart` to `src/ui/Home/sound_settings.tsx`, and added their routes as `/Results` and `/SoundSettings`. The type-check passes; I didn't run the tests or check the pages in the preview.\n\n- **Results (\"All Results\")** reads every `KBCResults` document, newest first. It uses the same card layout as the My Results page and shows \"Please login to view all results\" when no one is signed in.\n- **Sound Settings** shows the three sound switches. Each one saves to localStorage through the auth controller.\n- **New switch:** there was ",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T08:59:51.622Z",
+    "affectedFiles": [
+      "src/components/Switch.tsx",
+      "src/router.tsx",
+      "src/ui/Home/results.tsx",
+      "src/ui/Home/sound_settings.tsx"
+    ]
+  },
+  {
+    "id": "CR-010",
+    "title": "Ported: Components: homepage.dart, sign_in_page.dart, amountDrawer.dart",
+    "description": "I ported `homepage.dart` to `src/ui/homepage.tsx` and `sign_in_page.dart` to `src/ui/sign_in_page.tsx`, and added routes for them at `/HomePage` and `/SignInPage`. `amountDrawer.dart` had already been ported in an earlier step (`src/utils/amountDrawer.tsx`), so I left it alone. The type-check and the build both pass; I didn't run the tests or view the pages in a browser.\n\nI also made a small fix in the shared `src/utils/custom_button.tsx`: a disabled button no longer shows the hover highlight or a pointer cursor, matching the original. This matters for the Play and Categories buttons, which ge",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T09:03:37.748Z",
+    "affectedFiles": [
+      "src/router.tsx",
+      "src/ui/homepage.tsx",
+      "src/ui/sign_in_page.tsx",
+      "src/utils/custom_button.tsx"
+    ]
+  },
+  {
+    "id": "CR-011",
+    "title": "Ported: Components: buttons.dart, custom_button.dart",
+    "description": "Both buttons files were already ported, to `src/utils/buttons.tsx` and `src/utils/custom_button.tsx`. I checked them against the Dart originals and fixed one difference: in Flutter, a `CategoryType` button with no callback is disabled and shows no highlight, so the React version now does the same (no hover or press highlight, normal cursor). The type-check passes.\n\nTwo things can't be matched exactly:\n- **Text size:** Flutter's `textScaleFactor` is now fixed pixel sizes (for example 14 × 1.2 = 16.8px), so text won't grow with the phone's text-size setting.\n- **Width of `CustomButtonOpt`:** \"85",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T09:04:08.550Z",
+    "affectedFiles": [
+      "src/utils/buttons.tsx"
+    ]
+  },
+  {
+    "id": "CR-012",
+    "title": "Ported: Pages: /",
+    "description": "I ported the original splash screen (`FirstScreen`) to `src/ui/splash_screen.tsx` and set it as the `/` route in `src/router.tsx`. The type-check passes and both tests in `src/tests/App.test.tsx` pass, after I changed the first one to look for the splash screen instead of the old placeholder heading.\n\nThe page works like the original. It shows the logo filling the dark screen, and plays the theme music if the startup-sound setting is on. After 4 seconds it switches to `/HomePage` if someone is signed in, or to `/SignInPage` if not. Your two screenshots are those next pages, which already exist",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T09:05:30.433Z",
+    "affectedFiles": [
+      "src/router.tsx",
+      "src/tests/App.test.tsx",
+      "src/ui/splash_screen.tsx"
+    ]
+  },
+  {
+    "id": "CR-013",
+    "title": "Ported: Tests: widget_test.dart",
+    "description": "I ported `widget_test.dart` to `src/tests/widget_test.test.tsx`: it loads the app at `/` and checks that the splash screen shows. The type-check passes and all 5 tests pass; the \"play() not implemented\" lines in the test output are just warnings because the test browser has no audio.\n\n**Note:** the counter checks weren't ported. The original file is Flutter's unchanged starter test: it expects a counter that goes from `0` to `1` when a `+` icon is tapped, and BrainQuiz's `MyApp` has neither, so that test failed in Flutter too. The new test keeps the original name and its \"build the app\" step o",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T09:06:25.795Z",
+    "affectedFiles": [
+      "src/tests/widget_test.test.tsx"
+    ]
+  },
+  {
+    "id": "CR-014",
+    "title": "Added what the check found missing",
+    "description": "I added all four texts, and the type-check (`npx tsc --noEmit`) passes. Only the copyright line is actually shown on screen. \"Selected Category:\", \"To continue, Sign in is needed\" and the \"Total winning: 1979…\" line are commented out in the original Flutter app, so I added them as comments in the same places in `choose_category.tsx`, `sign_in_page.tsx` and `myResults.tsx` rather than making them visible. For the About page, I changed how the copyright line is written in `about.tsx` so the exact words appear in the code; it looks the same as before.",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T09:09:22.130Z",
+    "affectedFiles": [
+      "src/ui/Home/about.tsx",
+      "src/ui/Home/choose_category.tsx",
+      "src/ui/Home/myResults.tsx",
+      "src/ui/sign_in_page.tsx"
+    ]
+  },
+  {
+    "id": "CR-015",
+    "title": "Show a Firebase setup screen instead of a blank page",
+    "description": "The page was blank because getAuth() throws auth/invalid-api-key while the modules load, which happens before React mounts. That error comes from a missing or invalid VITE_FIREBASE_* config. main.tsx now checks the required env variables first and loads the router and controllers with dynamic imports inside a try/catch. When the config is missing or Firebase fails to start, a clear setup screen is rendered instead of nothing.",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-03T09:10:19.566Z",
+    "affectedFiles": [
+      "src/components/FirebaseConfigMissing.tsx",
+      "src/main.tsx"
+    ]
+  }
+]

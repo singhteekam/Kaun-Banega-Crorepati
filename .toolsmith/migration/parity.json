@@ -1,0 +1,126 @@
+{
+  "checkedAt": "2026-12-03T09:06:26.002Z",
+  "checks": [
+    {
+      "id": "routes",
+      "label": "Pages and routes",
+      "threshold": 1,
+      "total": 1,
+      "found": 1,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "endpoints",
+      "label": "API endpoints",
+      "threshold": 1,
+      "total": 0,
+      "found": 0,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "apiCalls",
+      "label": "Server calls the app makes",
+      "threshold": 1,
+      "total": 0,
+      "found": 0,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "models",
+      "label": "Data models",
+      "threshold": 1,
+      "total": 0,
+      "found": 0,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "env",
+      "label": "Environment variables",
+      "threshold": 1,
+      "total": 0,
+      "found": 0,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "assets",
+      "label": "Images, fonts and other files",
+      "threshold": 1,
+      "total": 16,
+      "found": 16,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "strings",
+      "label": "Text on screen",
+      "threshold": 0.9,
+      "total": 73,
+      "found": 69,
+      "missing": [
+        "Copyright © 2021 Teekam Singh All right reserved",
+        "Selected Category:",
+        "To continue, Sign in is needed",
+        "Total winning: 1979449444999979998784546545446544884"
+      ],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "dependencies",
+      "label": "Libraries",
+      "threshold": 1,
+      "total": 13,
+      "found": 10,
+      "missing": [
+        "flutter_signin_button",
+        "google_sign_in",
+        "percent_indicator"
+      ],
+      "waived": [],
+      "ok": false
+    },
+    {
+      "id": "tests",
+      "label": "Test cases",
+      "threshold": 0.8,
+      "total": 1,
+      "found": 1,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "scripts",
+      "label": "Scripts (dev, build, test...)",
+      "threshold": 1,
+      "total": 0,
+      "found": 0,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    },
+    {
+      "id": "config",
+      "label": "Project files (README, license, Docker...)",
+      "threshold": 0,
+      "total": 2,
+      "found": 2,
+      "missing": [],
+      "waived": [],
+      "ok": true
+    }
+  ],
+  "complete": false,
+  "coveragePct": 95
+}

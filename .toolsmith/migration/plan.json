@@ -248,9 +248,10 @@
       "covers": [],
       "chars": 8458,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 7633,
-      "needs": []
+      "needs": [],
+      "changeId": "CR-001"
     },
     {
       "id": "shared-2-data",
@@ -264,9 +265,10 @@
       "covers": [],
       "chars": 13429,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 10474,
-      "needs": []
+      "needs": [],
+      "changeId": "CR-002"
     },
     {
       "id": "shared-3-widgets",
@@ -278,9 +280,10 @@
       "covers": [],
       "chars": 0,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 2800,
-      "needs": []
+      "needs": [],
+      "changeId": "CR-003"
     },
     {
       "id": "comp-1-main",
@@ -294,9 +297,10 @@
       "covers": [],
       "chars": 6775,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 6671,
-      "needs": []
+      "needs": [],
+      "changeId": "CR-004"
     },
     {
       "id": "comp-2-choose-category",
@@ -309,13 +313,14 @@
       "covers": [],
       "chars": 10556,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 8832,
       "needs": [
         "shared-1-auth-controller",
         "comp-4-game-screen",
         "comp-8-buttons"
-      ]
+      ],
+      "changeId": "CR-005"
     },
     {
       "id": "comp-3-finalpage",
@@ -327,13 +332,14 @@
       "covers": [],
       "chars": 10041,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 8538,
       "needs": [
         "shared-1-auth-controller",
         "comp-7-homepage",
         "comp-8-buttons"
-      ]
+      ],
+      "changeId": "CR-006"
     },
     {
       "id": "comp-4-game-screen",
@@ -345,7 +351,7 @@
       "covers": [],
       "chars": 28796,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 19255,
       "needs": [
         "shared-1-auth-controller",
@@ -354,7 +360,8 @@
         "comp-7-homepage",
         "comp-8-buttons",
         "shared-2-data"
-      ]
+      ],
+      "changeId": "CR-007"
     },
     {
       "id": "comp-5-audiencepoll",
@@ -368,9 +375,10 @@
       "covers": [],
       "chars": 13061,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 10263,
-      "needs": []
+      "needs": [],
+      "changeId": "CR-008"
     },
     {
       "id": "comp-6-results",
@@ -383,11 +391,12 @@
       "covers": [],
       "chars": 9661,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 8321,
       "needs": [
         "shared-1-auth-controller"
-      ]
+      ],
+      "changeId": "CR-009"
     },
     {
       "id": "comp-7-homepage",
@@ -401,7 +410,7 @@
       "covers": [],
       "chars": 14806,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 11261,
       "needs": [
         "shared-1-auth-controller",
@@ -412,7 +421,8 @@
         "comp-6-results",
         "comp-8-buttons",
         "shared-2-data"
-      ]
+      ],
+      "changeId": "CR-010"
     },
     {
       "id": "comp-8-buttons",
@@ -425,9 +435,10 @@
       "covers": [],
       "chars": 4695,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 5483,
-      "needs": []
+      "needs": [],
+      "changeId": "CR-011"
     },
     {
       "id": "page-1-splash-screen",
@@ -441,13 +452,14 @@
       ],
       "chars": 1563,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 3693,
       "needs": [
         "comp-1-main",
         "shared-1-auth-controller",
         "comp-7-homepage"
-      ]
+      ],
+      "changeId": "CR-012"
     },
     {
       "id": "tests-1-widget-test",
@@ -459,11 +471,12 @@
       "covers": [],
       "chars": 1078,
       "deterministic": false,
-      "status": "pending",
+      "status": "applied",
       "estTokens": 3416,
       "needs": [
         "comp-1-main"
-      ]
+      ],
+      "changeId": "CR-013"
     }
   ],
   "ledger": [

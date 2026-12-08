@@ -1,7 +1,24 @@
-import { renderToString } from 'react-dom/server';
-import { expect, it } from 'vitest';
-import App from '../App';
+import { render, screen } from '@testing-library/react';
+import { createMemoryRouter, RouterProvider } from 'react-router';
+import { expect, it, vi } from 'vitest';
+import { routes } from '../router';
 
-it('renders the app', () => {
-  expect(renderToString(<App />)).toContain("BrainQuiz-web");
+// No Firebase web config in tests.
+vi.mock('@/lib/firebase', () => ({ db: {}, auth: { currentUser: null } }));
+vi.mock('firebase/auth', () => ({ GoogleAuthProvider: class {}, onAuthStateChanged: () => () => {} }));
+
+it('renders the splash screen', () => {
+  const router = createMemoryRouter(routes, { initialEntries: ['/'] });
+  render(<RouterProvider router={router} />);
+  expect(screen.getByRole('img', { name: 'Brain Quiz' })).toBeTruthy();
+});
+
+it('renders the About page', () => {
+  const router = createMemoryRouter(routes, { initialEntries: ['/About'] });
+  render(<RouterProvider router={router} />);
+  expect(screen.getByRole('heading', { name: 'About' })).toBeTruthy();
+  expect(screen.getByText('imteekam@gmail.com')).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe(
+    'http://brainquiz.singhteekam.in/privacypolicy'
+  );
 });

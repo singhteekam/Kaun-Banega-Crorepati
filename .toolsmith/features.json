@@ -1,0 +1,9 @@
+[
+  {
+    "id": "F-001",
+    "title": "Fix landing page error caused by missing env values",
+    "description": "Problem:\n- When the app is run, the landing page shows an error (the person attached a screenshot, which is not visible here).\n- The person has already put values in .env.local and .env and still gets the error.\n\nLikely cause to check:\n- Vite only exposes variables that start with VITE_ to the browser, through import.meta.env, not process.env.\n- Check the variable names used in the Firebase config against the names in the .env files: spelling, the VITE_ prefix, and no quotes or spaces around values.\n- Check that the .env files sit in the project root next to vite.config.\n- Restart the dev server after any .env change.\n\nFix:\n- Read the Firebase config only from import.meta.env.VITE_FIREBASE_* values.\n- Before initialising Firebase, validate the config with zod and list any missing keys by name.\n- If keys are missing, show a clear message on the landing page that names the missing variables, instead of a blank or crashed page.\n- Add a .env.example file listing every required variable.\n\nDone when:\n- With valid values in .env.local, the landing page loads with no console errors.",
+    "status": "planned",
+    "createdAt": "2026-12-08T10:21:46.444Z"
+  }
+]

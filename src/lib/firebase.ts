@@ -1,4 +1,5 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
+import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 // The web config of your Firebase project (Project settings -> Your apps). Put the values in .env.local (see .env.example).
@@ -12,3 +13,4 @@ const app = getApps().length ? getApp() : initializeApp({
 });
 
 export const db = getFirestore(app);
+export const auth = getAuth(app);

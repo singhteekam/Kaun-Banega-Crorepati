@@ -1,0 +1,25 @@
+{
+  "id": "CR-013",
+  "title": "Ported: Tests: widget_test.dart",
+  "request": "Port this to React + Vite: Tests: widget_test.dart.",
+  "summary": "I ported `widget_test.dart` to `src/tests/widget_test.test.tsx`: it loads the app at `/` and checks that the splash screen shows. The type-check passes and all 5 tests pass; the \"play() not implemented\" lines in the test output are just warnings because the test browser has no audio.\n\n**Note:** the counter checks weren't ported. The original file is Flutter's unchanged starter test: it expects a counter that goes from `0` to `1` when a `+` icon is tapped, and BrainQuiz's `MyApp` has neither, so that test failed in Flutter too. The new test keeps the original name and its \"build the app\" step o",
+  "notes": [],
+  "status": "applied",
+  "createdAt": "2026-12-03T09:06:25.795Z",
+  "appliedAt": "2026-12-03T09:06:25.795Z",
+  "model": "claude-opus-5-5",
+  "tokens": 171825,
+  "costUsd": 0,
+  "contextFiles": [],
+  "files": [
+    {
+      "path": "src/tests/widget_test.test.tsx",
+      "action": "create",
+      "before": null,
+      "after": "import { render, screen } from '@testing-library/react';\nimport { createMemoryRouter, RouterProvider } from 'react-router';\nimport { expect, it, vi } from 'vitest';\nimport { routes } from '../router';\n\n// No Firebase web config in tests.\nvi.mock('@/lib/firebase', () => ({ db: {}, auth: { currentUser: null } }));\nvi.mock('firebase/auth', () => ({ GoogleAuthProvider: class {}, onAuthStateChanged: () => () => {} }));\n\n// Port of test/widget_test.dart. That file is Flutter's untouched template: it pumps MyApp and then\n// expects a counter ('0' -> '1' after tapping Icons.add), which MyApp never had, so it failed in Flutter too.\n// Only the part that matches the real app is kept: build the app and check that its first frame renders.\nit('Counter increments smoke test', () => {\n  // Build our app and trigger a frame.\n  const router = createMemoryRouter(routes, { initialEntries: ['/'] });\n  render(<RouterProvider router={router} />);\n\n  // home: FirstScreen()\n  expect(screen.getByRole('img', { name: 'Brain Quiz' })).toBeTruthy();\n});\n",
+      "diff": "--- /dev/null\n+++ b/src/tests/widget_test.test.tsx\n@@ -0,0 +1,20 @@\n+import { render, screen } from '@testing-library/react';\n+import { createMemoryRouter, RouterProvider } from 'react-router';\n+import { expect, it, vi } from 'vitest';\n+import { routes } from '../router';\n+\n+// No Firebase web config in tests.\n+vi.mock('@/lib/firebase', () => ({ db: {}, auth: { currentUser: null } }));\n+vi.mock('firebase/auth', () => ({ GoogleAuthProvider: class {}, onAuthStateChanged: () => () => {} }));\n+\n+// Port of test/widget_test.dart. That file is Flutter's untouched template: it pumps MyApp and then\n+// expects a counter ('0' -> '1' after tapping Icons.add), which MyApp never had, so it failed in Flutter too.\n+// Only the part that matches the real app is kept: build the app and check that its first frame renders.\n+it('Counter increments smoke test', () => {\n+  // Build our app and trigger a frame.\n+  const router = createMemoryRouter(routes, { initialEntries: ['/'] });\n+  render(<RouterProvider router={router} />);\n+\n+  // home: FirstScreen()\n+  expect(screen.getByRole('img', { name: 'Brain Quiz' })).toBeTruthy();\n+});",
+      "additions": 20,
+      "deletions": 0
+    }
+  ]
+}

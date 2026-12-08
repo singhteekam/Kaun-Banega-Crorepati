@@ -1,0 +1,157 @@
+[
+  {
+    "path": ".env.example",
+    "sha256": "5473baef4c01586ab739651a1cb555a84ce07cef02f27516773e6457ba4eed78",
+    "updatedAt": "2026-12-03T08:02:02.227Z"
+  },
+  {
+    "path": ".gitignore",
+    "sha256": "d434b8e358880a29ca99d028b0945c37c565e16fd4a24ea6ce2b3b5dd86d8bdb",
+    "updatedAt": "2026-12-03T08:02:02.230Z"
+  },
+  {
+    "path": "assets/ab_img.jpg",
+    "sha256": "cf429a2441c9ecdcf61cfa699e61ecdf74ccf78b88a756ab827b1d12bbbe4484",
+    "updatedAt": "2026-12-03T08:02:02.272Z"
+  },
+  {
+    "path": "assets/BRAINQUIZ.png",
+    "sha256": "336ba8de38edc8acdcc7c0b4f3363ec2ee847b38ca72f805068ac342380fca64",
+    "updatedAt": "2026-12-03T08:02:02.448Z"
+  },
+  {
+    "path": "assets/guest_user.png",
+    "sha256": "1711ac674bc10c6bb6e148bc614a3a82341fb780df052d150a94ae1db46b3445",
+    "updatedAt": "2026-12-03T08:02:02.515Z"
+  },
+  {
+    "path": "assets/KbcClock.mp3",
+    "sha256": "7b91b1f14bc71f2c74a822e0647c57143c2e76bc6af11d82d18305d988589ee0",
+    "updatedAt": "2026-12-03T08:02:02.811Z"
+  },
+  {
+    "path": "assets/KbcNewQues.mp3",
+    "sha256": "1390b459b626f46bf3323048aa5864215209a5d3696b0ec004fa427612abbd3d",
+    "updatedAt": "2026-12-03T08:02:02.814Z"
+  },
+  {
+    "path": "assets/KbcTheme.mp3",
+    "sha256": "09af1622361ba16d2f8cd766fa21fc09f0123fcd8e906f3916a73454aecea033",
+    "updatedAt": "2026-12-03T08:02:02.880Z"
+  },
+  {
+    "path": "assets/lifelines/50fifty.png",
+    "sha256": "73d3c7b50ac2bc7103207f6bece37b58737b52636410f8a04f5361176f9aa3c0",
+    "updatedAt": "2026-12-03T08:02:02.911Z"
+  },
+  {
+    "path": "assets/lifelines/50fifty_used.png",
+    "sha256": "cc3eb35bfefc7993c5e24f70c4f9cb4ac2c46023dec881acfdec269f58be7fa9",
+    "updatedAt": "2026-12-03T08:02:02.922Z"
+  },
+  {
+    "path": "assets/lifelines/audPoll.png",
+    "sha256": "ce990fcaf6b592b8859a0b78a123501f4c798a4b6641deb312e7256a6a37cd2a",
+    "updatedAt": "2026-12-03T08:02:02.944Z"
+  },
+  {
+    "path": "assets/lifelines/AudPoll_used.png",
+    "sha256": "bc0582e7feaec20112c9a7ba1c232ffbb50fd8bdb5605053fe70aac3c26bef67",
+    "updatedAt": "2026-12-03T08:02:02.956Z"
+  },
+  {
+    "path": "assets/lifelines/flip.png",
+    "sha256": "a56ad623582f0b51a9372f355314c056bf53aa9f9d818dddb14aa5dffc75dabf",
+    "updatedAt": "2026-12-03T08:02:02.960Z"
+  },
+  {
+    "path": "assets/lifelines/flip_used.png",
+    "sha256": "56f0e5cea5f77f0a50cdb5a4b2a146c008f1d6914098e66c14a29ba3e0e66bd5",
+    "updatedAt": "2026-12-03T08:02:02.965Z"
+  },
+  {
+    "path": "assets/lifelines/PAF_LL.png",
+    "sha256": "bfdf7e29673f2b3ac9064faa1f0f496ed62aa534ebecc456931ab9b7924d3c8b",
+    "updatedAt": "2026-12-03T08:02:02.968Z"
+  },
+  {
+    "path": "assets/lifelines/PAF_LL_used.png",
+    "sha256": "7ee3e825aa359eb90a249b4b1dd37c3f294f3e0fc7e151739f6884b43684d506",
+    "updatedAt": "2026-12-03T08:02:02.972Z"
+  },
+  {
+    "path": "assets/timer.mp3",
+    "sha256": "871a32c83ca323df5e8df06c170c190ce72aa5c0324f16be3fa0a8941e2cf84b",
+    "updatedAt": "2026-12-03T08:02:03.012Z"
+  },
+  {
+    "path": "components.json",
+    "sha256": "998ac01f9fb83bed37c404f6f61d767e2dfa86af16989eb47576d8707f48b593",
+    "updatedAt": "2026-12-03T08:02:03.016Z"
+  },
+  {
+    "path": "docs/MIGRATION.md",
+    "sha256": "419d686426f1a982273a39dc5e62ce25b7e74877e1e18f26425655e361c4e38d",
+    "updatedAt": "2026-12-03T08:02:03.060Z"
+  },
+  {
+    "path": "index.html",
+    "sha256": "3d4f7f21ae8edd50a0baa780ee918969cff6a2b9e412f9b31fc868973d5cb963",
+    "updatedAt": "2026-12-03T08:02:03.071Z"
+  },
+  {
+    "path": "package.json",
+    "sha256": "4cfd6f27b8a48b67501b6e30688358bb8b4deec2715092e695ab987965624aaa",
+    "updatedAt": "2026-12-03T08:02:03.077Z"
+  },
+  {
+    "path": "README.md",
+    "sha256": "9b6f17ab37e6079fcefa54d43ad245db53faa70d258dfbcd9cfd22f96cf33c48",
+    "updatedAt": "2026-12-03T08:02:03.080Z"
+  },
+  {
+    "path": "src/App.tsx",
+    "sha256": "b790b7ce6fd860b9ecd5964c1499d6e2889706cc4d402a4b10df16d03c64086a",
+    "updatedAt": "2026-12-03T08:02:03.082Z"
+  },
+  {
+    "path": "src/lib/firebase.ts",
+    "sha256": "5549e86043084ec06ca226f221a09b1a4c4e3a905abe9a085ec178c5c5c8536c",
+    "updatedAt": "2026-12-03T08:02:03.085Z"
+  },
+  {
+    "path": "src/lib/utils.ts",
+    "sha256": "9304a861c8673bee09e0f12de31773abbde503b02e59dfd74763ddec2e37cf05",
+    "updatedAt": "2026-12-03T08:02:03.088Z"
+  },
+  {
+    "path": "src/main.tsx",
+    "sha256": "066db52694739f3779db6b9446ccdd76e1b8911e9a3de572e0a8f6cd26839074",
+    "updatedAt": "2026-12-03T08:02:03.091Z"
+  },
+  {
+    "path": "src/style.css",
+    "sha256": "42070e0b45bb201b2b838a52aaaa6e965f964e0b542d97f1fe517fe59c4b75a8",
+    "updatedAt": "2026-12-03T08:02:03.093Z"
+  },
+  {
+    "path": "src/tests/App.test.tsx",
+    "sha256": "dd1f41b1093c18bdbb272c9d39d6886c66d1ce74d4b9cb1020ece66b3f8da5ce",
+    "updatedAt": "2026-12-03T08:02:03.096Z"
+  },
+  {
+    "path": "tsconfig.json",
+    "sha256": "a2d365c48865c159c8aa17d985ab8f011a76445622535c737d6fff3868a2e3ac",
+    "updatedAt": "2026-12-03T08:02:03.098Z"
+  },
+  {
+    "path": "vite.config.ts",
+    "sha256": "f336024f89aa051d7621ad15fddd9c965276bfd437dbea2cbef2c62a3c47f25c",
+    "updatedAt": "2026-12-03T08:02:03.100Z"
+  },
+  {
+    "path": "windows/runner/resources/app_icon.ico",
+    "sha256": "c098d3fc85cacff98b8e69811b48e9f0d852fcee278132d794411d978869cbf8",
+    "updatedAt": "2026-12-03T08:02:03.319Z"
+  }
+]

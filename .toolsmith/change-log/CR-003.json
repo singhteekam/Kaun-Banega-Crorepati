@@ -1,0 +1,25 @@
+{
+  "id": "CR-003",
+  "title": "Ported: Shared code: widgets.dart",
+  "request": "Port this to React + Vite: Shared code: widgets.dart.",
+  "summary": "I ported it as `src/utils/widgets.ts`, which is empty because the original `lib/utils/widgets.dart` is an empty file (0 bytes) and nothing in the old app imports it. So there was no behaviour, text or styling to carry over. The type-check (`npx tsc --noEmit`) passes.",
+  "notes": [],
+  "status": "applied",
+  "createdAt": "2026-12-03T08:07:27.313Z",
+  "appliedAt": "2026-12-03T08:07:27.313Z",
+  "model": "claude-opus-5-5",
+  "tokens": 138603,
+  "costUsd": 0,
+  "contextFiles": [],
+  "files": [
+    {
+      "path": "src/utils/widgets.ts",
+      "action": "create",
+      "before": null,
+      "after": "// Port of lib/utils/widgets.dart, which is empty in the original app (0 bytes, imported nowhere).\nexport {};\n",
+      "diff": "--- /dev/null\n+++ b/src/utils/widgets.ts\n@@ -0,0 +1,2 @@\n+// Port of lib/utils/widgets.dart, which is empty in the original app (0 bytes, imported nowhere).\n+export {};",
+      "additions": 2,
+      "deletions": 0
+    }
+  ]
+}

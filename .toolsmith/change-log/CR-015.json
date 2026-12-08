@@ -1,0 +1,98 @@
+{
+  "id": "CR-015",
+  "title": "Show a Firebase setup screen instead of a blank page",
+  "request": "Website is showing blank page only",
+  "summary": "The page was blank because getAuth() throws auth/invalid-api-key while the modules load, which happens before React mounts. That error comes from a missing or invalid VITE_FIREBASE_* config. main.tsx now checks the required env variables first and loads the router and controllers with dynamic imports inside a try/catch. When the config is missing or Firebase fails to start, a clear setup screen is rendered instead of nothing.",
+  "notes": [
+    "Create .env.local in the project root with VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_STORAGE_BUCKET, VITE_FIREBASE_MESSAGING_SENDER_ID and VITE_FIREBASE_APP_ID from Firebase console → Project settings → Your apps → Web app.",
+    "Restart the dev server after editing .env.local, because Vite reads env files only at startup."
+  ],
+  "status": "applied",
+  "createdAt": "2026-12-03T09:10:19.566Z",
+  "model": "claude-opus-5-5",
+  "tokens": 27625,
+  "costUsd": 0,
+  "contextFiles": [
+    {
+      "path": "src/ui/homepage.tsx",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/data.ts",
+      "reasons": []
+    },
+    {
+      "path": "src/utils/ad_helper.ts",
+      "reasons": []
+    },
+    {
+      "path": "src/lib/firebase.ts",
+      "reasons": [
+        "opened because the model asked for it"
+      ]
+    },
+    {
+      "path": "src/main.tsx",
+      "reasons": [
+        "opened because the model asked for it"
+      ]
+    },
+    {
+      "path": "src/services/auth_controller.ts",
+      "reasons": [
+        "opened because the model asked for it"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "src/components/FirebaseConfigMissing.tsx",
+      "action": "create",
+      "before": null,
+      "after": "// Shown instead of a blank page when Firebase cannot start (missing / invalid web config).\nexport default function FirebaseConfigMissing({ missing, error }: { missing: string[]; error?: string }) {\n  return (\n    <div className=\"flex min-h-dvh items-center justify-center bg-[#303030] p-6 text-white\">\n      <div className=\"w-full max-w-lg rounded-lg bg-[#424242] p-6 shadow-lg sm:p-8\">\n        <h1 className=\"text-xl font-bold\">Brain Quiz can't connect to Firebase</h1>\n        <p className=\"mt-3 text-sm leading-relaxed text-white/80\">\n          The Firebase web config is missing or invalid. Copy the values from Firebase console → Project settings →\n          Your apps into <code className=\"rounded bg-black/30 px-1.5 py-0.5\">.env.local</code> in the project root, then\n          restart the dev server.\n        </p>\n        {missing.length > 0 && (\n          <div className=\"mt-5\">\n            <p className=\"text-sm font-semibold\">Missing variables:</p>\n            <ul className=\"mt-2 space-y-1\">\n              {missing.map((key) => (\n                <li key={key}>\n                  <code className=\"rounded bg-black/30 px-1.5 py-0.5 text-sm text-[#80CBC4]\">{key}</code>\n                </li>\n              ))}\n            </ul>\n          </div>\n        )}\n        {error && (\n          <p className=\"mt-5 rounded bg-black/30 p-3 font-mono text-xs break-words text-[#EF9A9A]\">{error}</p>\n        )}\n      </div>\n    </div>\n  );\n}\n",
+      "diff": "--- /dev/null\n+++ b/src/components/FirebaseConfigMissing.tsx\n@@ -0,0 +1,30 @@\n+// Shown instead of a blank page when Firebase cannot start (missing / invalid web config).\n+export default function FirebaseConfigMissing({ missing, error }: { missing: string[]; error?: string }) {\n+  return (\n+    <div className=\"flex min-h-dvh items-center justify-center bg-[#303030] p-6 text-white\">\n+      <div className=\"w-full max-w-lg rounded-lg bg-[#424242] p-6 shadow-lg sm:p-8\">\n+        <h1 className=\"text-xl font-bold\">Brain Quiz can't connect to Firebase</h1>\n+        <p className=\"mt-3 text-sm leading-relaxed text-white/80\">\n+          The Firebase web config is missing or invalid. Copy the values from Firebase console → Project settings →\n+          Your apps into <code className=\"rounded bg-black/30 px-1.5 py-0.5\">.env.local</code> in the project root, then\n+          restart the dev server.\n+        </p>\n+        {missing.length > 0 && (\n+          <div className=\"mt-5\">\n+            <p className=\"text-sm font-semibold\">Missing variables:</p>\n+            <ul className=\"mt-2 space-y-1\">\n+              {missing.map((key) => (\n+                <li key={key}>\n+                  <code className=\"rounded bg-black/30 px-1.5 py-0.5 text-sm text-[#80CBC4]\">{key}</code>\n+                </li>\n+              ))}\n+            </ul>\n+          </div>\n+        )}\n+        {error && (\n+          <p className=\"mt-5 rounded bg-black/30 p-3 font-mono text-xs break-words text-[#EF9A9A]\">{error}</p>\n+        )}\n+      </div>\n+    </div>\n+  );\n+}",
+      "additions": 30,
+      "deletions": 0
+    },
+    {
+      "path": "src/main.tsx",
+      "action": "modify",
+      "before": "import './style.css';\nimport { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { createBrowserRouter, RouterProvider } from 'react-router';\nimport { routes } from './router';\nimport { useAuthController } from '@/services/auth_controller';\nimport { useDBController } from '@/services/db_controller';\n\n// Firebase.initializeApp() happens in src/lib/firebase.ts; Get.put(...) runs each controller's onInit.\nuseAuthController.getState().onInit();\nuseDBController.getState().onInit();\n\nconst router = createBrowserRouter(routes);\n\ncreateRoot(document.getElementById('root')!).render(\n  <StrictMode>\n    <RouterProvider router={router} />\n  </StrictMode>\n);\n",
+      "after": "import './style.css';\nimport { StrictMode } from 'react';\nimport { createRoot } from 'react-dom/client';\nimport { createBrowserRouter, RouterProvider } from 'react-router';\nimport FirebaseConfigMissing from '@/components/FirebaseConfigMissing';\n\nconst root = createRoot(document.getElementById('root')!);\n\n// getAuth() in src/lib/firebase.ts throws auth/invalid-api-key at import time when the web config is missing,\n// which used to leave a blank page. Check first, then load Firebase-dependent modules dynamically.\nconst REQUIRED_ENV = ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID'];\nconst missing = REQUIRED_ENV.filter((key) => !import.meta.env[key]);\n\nasync function start() {\n  if (missing.length) {\n    root.render(<FirebaseConfigMissing missing={missing} />);\n    return;\n  }\n  try {\n    const [{ routes }, { useAuthController }, { useDBController }] = await Promise.all([\n      import('./router'),\n      import('@/services/auth_controller'),\n      import('@/services/db_controller'),\n    ]);\n\n    // Firebase.initializeApp() happens in src/lib/firebase.ts; Get.put(...) runs each controller's onInit.\n    useAuthController.getState().onInit();\n    useDBController.getState().onInit();\n\n    const router = createBrowserRouter(routes);\n\n    root.render(\n      <StrictMode>\n        <RouterProvider router={router} />\n      </StrictMode>\n    );\n  } catch (e) {\n    console.error(e);\n    root.render(<FirebaseConfigMissing missing={[]} error={e instanceof Error ? e.message : String(e)} />);\n  }\n}\n\nvoid start();\n",
+      "diff": "--- a/src/main.tsx\n+++ b/src/main.tsx\n@@ -2,18 +2,42 @@\n import { StrictMode } from 'react';\n import { createRoot } from 'react-dom/client';\n import { createBrowserRouter, RouterProvider } from 'react-router';\n-import { routes } from './router';\n-import { useAuthController } from '@/services/auth_controller';\n-import { useDBController } from '@/services/db_controller';\n+import FirebaseConfigMissing from '@/components/FirebaseConfigMissing';\n \n-// Firebase.initializeApp() happens in src/lib/firebase.ts; Get.put(...) runs each controller's onInit.\n-useAuthController.getState().onInit();\n-useDBController.getState().onInit();\n+const root = createRoot(document.getElementById('root')!);\n \n-const router = createBrowserRouter(routes);\n+// getAuth() in src/lib/firebase.ts throws auth/invalid-api-key at import time when the web config is missing,\n+// which used to leave a blank page. Check first, then load Firebase-dependent modules dynamically.\n+const REQUIRED_ENV = ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID'];\n+const missing = REQUIRED_ENV.filter((key) => !import.meta.env[key]);\n \n-createRoot(document.getElementById('root')!).render(\n-  <StrictMode>\n-    <RouterProvider router={router} />\n-  </StrictMode>\n-);\n+async function start() {\n+  if (missing.length) {\n+    root.render(<FirebaseConfigMissing missing={missing} />);\n+    return;\n+  }\n+  try {\n+    const [{ routes }, { useAuthController }, { useDBController }] = await Promise.all([\n+      import('./router'),\n+      import('@/services/auth_controller'),\n+      import('@/services/db_controller'),\n+    ]);\n+\n+    // Firebase.initializeApp() happens in src/lib/firebase.ts; Get.put(...) runs each controller's onInit.\n+    useAuthController.getState().onInit();\n+    useDBController.getState().onInit();\n+\n+    const router = createBrowserRouter(routes);\n+\n+    root.render(\n+      <StrictMode>\n+        <RouterProvider router={router} />\n+      </StrictMode>\n+    );\n+  } catch (e) {\n+    console.error(e);\n+    root.render(<FirebaseConfigMissing missing={[]} error={e instanceof Error ? e.message : String(e)} />);\n+  }\n+}\n+\n+void start();",
+      "additions": 36,
+      "deletions": 12
+    }
+  ],
+  "plan": {
+    "steps": [
+      "Check the required Firebase env vars in main.tsx before importing Firebase-dependent modules",
+      "Dynamically import the router and controllers inside a try/catch",
+      "Render a FirebaseConfigMissing screen when vars are missing or init throws"
+    ],
+    "risks": [
+      "Startup is one async tick later because of the dynamic imports"
+    ],
+    "tests": [
+      "Without .env.local the app shows the setup screen listing the missing variables",
+      "With valid keys the home page renders as before",
+      "npm test still passes, since the tests import router directly"
+    ]
+  },
+  "impact": [],
+  "savings": {
+    "sentTokens": 6059,
+    "repoTokens": 85998,
+    "percent": 93,
+    "filesSent": 6
+  },
+  "taskSize": "medium",
+  "appliedAt": "2026-12-03T09:10:19.700Z",
+  "verification": {
+    "ran": true,
+    "ok": true,
+    "command": "npx tsc --noEmit",
+    "output": "No type errors.",
+    "durationMs": 2656
+  }
+}
