@@ -3,7 +3,7 @@ import { Link, NavLink } from 'react-router';
 import { Avatar } from '@/components/ui/avatar';
 import { ButtonLink } from '@/components/ui/button';
 import { ASSETS } from '@/lib/assets';
-import { visibleNavItems } from '@/lib/navigation';
+import { ROUTES, visibleNavItems } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { useAuthController } from '@/services/auth_controller';
 import { useTheme } from '@/stores/theme';
@@ -13,7 +13,7 @@ const iconButton =
 
 export function Brand() {
   return (
-    <Link to="/HomePage" className="flex min-h-11 items-center gap-2.5 rounded-xl pr-2 font-bold tracking-tight">
+    <Link to={ROUTES.home}className="flex min-h-11 items-center gap-2.5 rounded-xl pr-2 font-bold tracking-tight">
       <img src={ASSETS.logo} alt="" className="size-9 rounded-full shadow-soft" />
       <span className="text-lg">Brain Quiz</span>
     </Link>
@@ -66,14 +66,14 @@ export default function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-1">
           {isAdmin && (
-            <Link to="/admin" className={cn(iconButton, 'lg:hidden')} aria-label="Admin panel" title="Admin panel">
+            <Link to={ROUTES.admin}className={cn(iconButton, 'lg:hidden')} aria-label="Admin panel" title="Admin panel">
               <ShieldCheck aria-hidden />
             </Link>
           )}
           <ThemeToggle />
           {user ? (
             <Link
-              to="/MyAccount"
+              to={ROUTES.account}
               aria-label="Your account"
               title="Your account"
               className="ml-1 flex size-11 items-center justify-center rounded-full transition-transform hover:scale-105"
@@ -81,7 +81,7 @@ export default function SiteHeader() {
               <Avatar name={user.displayName ?? user.email ?? 'Player'} src={user.photoURL} className="size-9" />
             </Link>
           ) : (
-            <ButtonLink to="/SignInPage" variant="secondary" size="sm" className="ml-1">
+            <ButtonLink to={ROUTES.signIn}variant="secondary" size="sm" className="ml-1">
               <LogIn aria-hidden />
               Sign in
             </ButtonLink>

@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { ASSETS } from '@/lib/assets';
 import { auth } from '@/lib/firebase';
+import { ROUTES } from '@/lib/navigation';
 import { playSound } from '@/lib/sound';
 import { useAuthController } from '@/services/auth_controller';
 
@@ -22,7 +23,7 @@ export default function FirstScreen() {
       // The saved session is restored asynchronously on the web: wait for it first.
       void Promise.resolve(auth.authStateReady?.()).then(() => {
         const user = auth.currentUser ?? useAuthController.getState().user;
-        void navigate(user != null ? '/HomePage' : '/SignInPage', { replace: true });
+        void navigate(user != null ? ROUTES.home : ROUTES.signIn, { replace: true });
       });
     }, SPLASH_MS);
   }, [navigate]);

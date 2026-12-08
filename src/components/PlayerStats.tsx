@@ -58,7 +58,7 @@ export function Achievements({ stats }: { stats: Stats }) {
             <span
               className={cn(
                 'flex size-10 items-center justify-center rounded-xl',
-                a.unlocked ? 'bg-gold text-white' : 'bg-muted text-muted-foreground'
+                a.unlocked ? 'bg-gold text-gold-foreground' : 'bg-muted text-muted-foreground'
               )}
             >
               <Icon aria-hidden className="size-5" />

@@ -19,7 +19,7 @@ test('renders', async ({ page }) => {
     }
     return route.fulfill({ body: readFileSync(join(dist, 'index.html')), contentType: 'text/html' });
   });
-  for (const url of ['http://app.test/', 'http://app.test/HomePage']) {
+  for (const url of ['http://app.test/', 'http://app.test/home']) {
     await page.goto(url);
     await page.waitForTimeout(6000);
     console.log('URL', page.url());

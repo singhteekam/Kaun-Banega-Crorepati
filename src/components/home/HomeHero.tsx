@@ -2,6 +2,7 @@ import { motion } from 'motion/react';
 import { CircleQuestionMark, LayoutGrid, Play, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
+import { ROUTES } from '@/lib/navigation';
 import { formatPrize } from '@/lib/stats';
 import { amount } from '@/utils/data';
 import { showInstruction } from '@/utils/methods';
@@ -31,7 +32,7 @@ export function HomeHero({ name, playing, onPlay }: { name: string | null; playi
               {!playing && <Play aria-hidden />}
               Play
             </Button>
-            <ButtonLink to="/ChooseCategory" variant="outline" size="lg">
+            <ButtonLink to={ROUTES.chooseCategory} variant="outline" size="lg">
               <LayoutGrid aria-hidden />
               Categories
             </ButtonLink>

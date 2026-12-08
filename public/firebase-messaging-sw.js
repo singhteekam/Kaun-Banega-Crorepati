@@ -15,10 +15,10 @@ function readPayload(event) {
     return {
       title: data.title || notification.title || 'Brain Quiz',
       body: data.body || notification.body || '',
-      link: data.link || '/HomePage',
+      link: data.link || '/home',
     };
   } catch {
-    return { title: 'Brain Quiz', body: event.data.text(), link: '/HomePage' };
+    return { title: 'Brain Quiz', body: event.data.text(), link: '/home' };
   }
 }
 
@@ -42,7 +42,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const link = (event.notification.data && event.notification.data.link) || '/HomePage';
+  const link = (event.notification.data && event.notification.data.link) || '/home';
   const url = new URL(link, self.location.origin).href;
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {

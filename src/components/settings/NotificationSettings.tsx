@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAsync } from '@/hooks/useAsync';
 import { disablePush, enablePush, isPushEnabled, pushAvailability, type PushAvailability } from '@/lib/messaging';
+import { ROUTES } from '@/lib/navigation';
 import { useAuthController } from '@/services/auth_controller';
 import { describeError, showErrorToast, showSnackbar } from '@/stores/snackbar';
 
@@ -71,7 +72,7 @@ export function NotificationSettings() {
           </div>
         </div>
         {!user ? (
-          <ButtonLink to="/SignInPage" variant="secondary">
+          <ButtonLink to={ROUTES.signIn}variant="secondary">
             <LogIn aria-hidden />
             Sign in
           </ButtonLink>

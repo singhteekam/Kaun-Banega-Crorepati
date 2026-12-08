@@ -15,6 +15,7 @@ import { ButtonLink } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
 import { ListSkeleton, Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/state';
+import { ROUTES } from '@/lib/navigation';
 import { cn } from '@/lib/utils';
 import { useAuthController } from '@/services/auth_controller';
 
@@ -70,9 +71,9 @@ export default function AdminPage() {
           }
           action={
             user ? (
-              <ButtonLink to="/HomePage" variant="secondary">Back to home</ButtonLink>
+              <ButtonLink to={ROUTES.home}variant="secondary">Back to home</ButtonLink>
             ) : (
-              <ButtonLink to="/SignInPage"><LogIn aria-hidden />Sign in</ButtonLink>
+              <ButtonLink to={ROUTES.signIn}><LogIn aria-hidden />Sign in</ButtonLink>
             )
           }
         />

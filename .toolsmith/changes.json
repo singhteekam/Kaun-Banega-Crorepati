@@ -380,5 +380,44 @@
       "index.html",
       "test-results/.last-run.json"
     ]
+  },
+  {
+    "id": "CR-021",
+    "title": "Built: Build and integrate Feature F-002: Redesign the whole app responsive t",
+    "description": "Both fixes are in. Type-check, all 20 tests (including new ones for the URL redirects) and the production build pass. I haven't looked at the screens in a browser, so the new dark theme hasn't been checked by eye yet.\n\n**Lowercase URLs**\n- Every page address is now lowercase with hyphens:\n\n  | Old | New |\n  |---|---|\n  | `/HomePage` | `/home` |\n  | `/SignInPage` | `/sign-in` |\n  | `/MyAccount` | `/account` |\n  | `/ChooseCategory` | `/choose-category` |\n  | `/GameScreen` | `/game` |\n  | `/FinalPage` | `/final-result` |\n  | `/MyResults` | `/my-results` |\n  | `/Results` | `/leaderboard` |\n  | `/S",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-08T14:39:09.029Z",
+    "affectedFiles": [
+      "debug-e2e/blank.spec.ts",
+      "functions/index.js",
+      "index.html",
+      "public/firebase-messaging-sw.js",
+      "rewrite-routes.mjs",
+      "src/App.tsx",
+      "src/components/admin/NotificationsTab.tsx",
+      "src/components/game/OptionButton.tsx",
+      "src/components/home/HomeHero.tsx",
+      "src/components/layout/SiteHeader.tsx",
+      "src/components/PlayerStats.tsx",
+      "src/components/settings/NotificationSettings.tsx",
+      "src/components/ui/button.tsx",
+      "src/hooks/useGameEngine.ts",
+      "src/hooks/useStartGame.ts",
+      "src/lib/navigation.ts",
+      "src/router.tsx",
+      "src/styles/design.css",
+      "src/tests/App.test.tsx",
+      "src/tests/game_screen.test.tsx",
+      "src/ui/admin/AdminPage.tsx",
+      "src/ui/Home/account.tsx",
+      "src/ui/Home/finalPage.tsx",
+      "src/ui/Home/game_screen.tsx",
+      "src/ui/Home/myResults.tsx",
+      "src/ui/Home/results.tsx",
+      "src/ui/homepage.tsx",
+      "src/ui/sign_in_page.tsx",
+      "src/ui/splash_screen.tsx"
+    ]
   }
 ]

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useShallow } from 'zustand/react/shallow';
 import type { OptionState } from '@/components/game/OptionButton';
+import { ROUTES } from '@/lib/navigation';
 import { playSound, stopSound } from '@/lib/sound';
 import { useAuthController } from '@/services/auth_controller';
 import { useDBController, type QuestionLists } from '@/services/db_controller';
@@ -157,7 +158,7 @@ export function useGameEngine() {
       category: s.category,
     };
     stopSound(CHANNEL);
-    void navigate('/FinalPage', { replace: true, state: finalState });
+    void navigate(ROUTES.finalResult, { replace: true, state: finalState });
   };
 
   const addFinal = (s: GameState, i: number) => {

@@ -7,6 +7,7 @@ import { ListSkeleton } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/ui/state';
 import { useAsync } from '@/hooks/useAsync';
 import { fetchMyResults } from '@/lib/api';
+import { ROUTES } from '@/lib/navigation';
 import { computeStats } from '@/lib/stats';
 import { useAuthController } from '@/services/auth_controller';
 
@@ -27,7 +28,7 @@ export default function MyResults() {
           title="Please login to view my results"
           description="Guest games aren’t saved. Sign in and every game you finish will show up here."
           action={
-            <ButtonLink to="/SignInPage">
+            <ButtonLink to={ROUTES.signIn}>
               <LogIn aria-hidden />
               Sign in
             </ButtonLink>
@@ -43,7 +44,7 @@ export default function MyResults() {
         title="My Results"
         description="Your games, winnings and achievements in one place."
         action={
-          <ButtonLink to="/HomePage">
+          <ButtonLink to={ROUTES.home}>
             <Play aria-hidden />
             Play
           </ButtonLink>
@@ -67,7 +68,7 @@ export default function MyResults() {
                 icon={<Play aria-hidden />}
                 title="No games yet"
                 description="Finish your first game and it will appear here with the amount you won."
-                action={<ButtonLink to="/HomePage">Play your first game</ButtonLink>}
+                action={<ButtonLink to={ROUTES.home}>Play your first game</ButtonLink>}
               />
             ) : (
               <ol className="flex flex-col gap-2">

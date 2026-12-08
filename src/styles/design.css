@@ -26,6 +26,10 @@
   --danger-soft: oklch(0.96 0.03 25);
   --warning: oklch(0.58 0.13 70);
   --warning-soft: oklch(0.965 0.05 85);
+  /* Text and icons on solid success / danger / gold fills. */
+  --success-foreground: oklch(1 0 0);
+  --danger-foreground: oklch(1 0 0);
+  --gold-foreground: oklch(1 0 0);
   --ring: oklch(0.585 0.233 277);
   --overlay: oklch(0.15 0.02 270 / 0.5);
 
@@ -34,6 +38,10 @@
     radial-gradient(60% 80% at 10% 0%, oklch(0.9 0.07 277 / 0.85) 0%, transparent 70%),
     radial-gradient(50% 70% at 100% 20%, oklch(0.92 0.06 300 / 0.7) 0%, transparent 70%),
     linear-gradient(180deg, oklch(0.975 0.012 277) 0%, var(--card) 100%);
+  /* Ambient page background behind every screen (fixed, so it does not scroll). */
+  --gradient-page:
+    radial-gradient(70% 50% at 0% 0%, oklch(0.95 0.03 277 / 0.6) 0%, transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, oklch(0.96 0.025 305 / 0.5) 0%, transparent 70%);
 
   --shadow-soft: 0 1px 2px oklch(0.2 0.03 270 / 0.05), 0 2px 8px oklch(0.2 0.03 270 / 0.05);
   --shadow-lift: 0 4px 10px oklch(0.2 0.03 270 / 0.06), 0 14px 32px oklch(0.2 0.03 270 / 0.09);
@@ -42,40 +50,47 @@
   --radius: 1rem;
 }
 
+/* Dark: a deep indigo-slate (never pure black) with clearly stepped surfaces: background < card < muted < border. */
 [data-theme='dark'] {
   color-scheme: dark;
-  --background: oklch(0.165 0.018 275);
-  --foreground: oklch(0.96 0.006 270);
-  --card: oklch(0.21 0.022 275);
-  --muted: oklch(0.25 0.022 275);
-  --muted-foreground: oklch(0.74 0.02 270);
-  --border: oklch(0.3 0.024 275);
-  --input: oklch(0.36 0.026 275);
-  --primary: oklch(0.62 0.2 277);
-  --primary-strong: oklch(0.68 0.18 277);
+  --background: oklch(0.205 0.032 273);
+  --foreground: oklch(0.97 0.006 270);
+  --card: oklch(0.255 0.036 273);
+  --muted: oklch(0.295 0.036 273);
+  --muted-foreground: oklch(0.8 0.022 270);
+  --border: oklch(0.355 0.036 273);
+  --input: oklch(0.43 0.036 273);
+  --primary: oklch(0.68 0.17 277);
+  --primary-strong: oklch(0.75 0.14 277);
   --primary-foreground: oklch(1 0 0);
-  --primary-soft: oklch(0.29 0.07 277);
-  --primary-soft-foreground: oklch(0.86 0.08 277);
-  --gold: oklch(0.82 0.14 80);
-  --gold-soft: oklch(0.3 0.05 80);
-  --success: oklch(0.74 0.15 155);
-  --success-soft: oklch(0.29 0.05 155);
-  --danger: oklch(0.72 0.17 25);
-  --danger-soft: oklch(0.3 0.06 25);
-  --warning: oklch(0.82 0.13 80);
-  --warning-soft: oklch(0.3 0.05 80);
-  --ring: oklch(0.7 0.17 277);
-  --overlay: oklch(0.05 0.01 270 / 0.65);
+  --primary-soft: oklch(0.34 0.085 277);
+  --primary-soft-foreground: oklch(0.9 0.06 277);
+  --gold: oklch(0.84 0.14 82);
+  --gold-soft: oklch(0.34 0.06 80);
+  --success: oklch(0.78 0.15 155);
+  --success-soft: oklch(0.33 0.06 155);
+  --danger: oklch(0.75 0.16 25);
+  --danger-soft: oklch(0.34 0.07 25);
+  --warning: oklch(0.84 0.13 82);
+  --warning-soft: oklch(0.34 0.06 80);
+  --success-foreground: oklch(0.2 0.04 160);
+  --danger-foreground: oklch(0.2 0.04 25);
+  --gold-foreground: oklch(0.22 0.04 70);
+  --ring: oklch(0.74 0.15 277);
+  --overlay: oklch(0.12 0.03 273 / 0.7);
 
-  --gradient-primary: linear-gradient(135deg, oklch(0.56 0.22 277) 0%, oklch(0.52 0.24 292) 100%);
+  --gradient-primary: linear-gradient(135deg, oklch(0.58 0.21 277) 0%, oklch(0.54 0.23 295) 100%);
   --gradient-hero:
-    radial-gradient(60% 80% at 10% 0%, oklch(0.35 0.12 277 / 0.7) 0%, transparent 70%),
-    radial-gradient(50% 70% at 100% 20%, oklch(0.33 0.11 300 / 0.55) 0%, transparent 70%),
-    linear-gradient(180deg, oklch(0.23 0.03 277) 0%, var(--card) 100%);
+    radial-gradient(60% 80% at 10% 0%, oklch(0.42 0.14 277 / 0.6) 0%, transparent 70%),
+    radial-gradient(50% 70% at 100% 20%, oklch(0.4 0.13 305 / 0.45) 0%, transparent 70%),
+    linear-gradient(180deg, oklch(0.29 0.05 277) 0%, var(--card) 100%);
+  --gradient-page:
+    radial-gradient(70% 50% at 0% 0%, oklch(0.34 0.1 277 / 0.45) 0%, transparent 70%),
+    radial-gradient(60% 50% at 100% 100%, oklch(0.32 0.09 305 / 0.35) 0%, transparent 70%);
 
-  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 2px 8px oklch(0 0 0 / 0.25);
-  --shadow-lift: 0 4px 10px oklch(0 0 0 / 0.3), 0 14px 32px oklch(0 0 0 / 0.35);
-  --shadow-primary: 0 6px 18px oklch(0.4 0.2 277 / 0.45);
+  --shadow-soft: 0 1px 0 oklch(1 0 0 / 0.04) inset, 0 1px 2px oklch(0.1 0.03 273 / 0.4), 0 2px 8px oklch(0.1 0.03 273 / 0.3);
+  --shadow-lift: 0 1px 0 oklch(1 0 0 / 0.05) inset, 0 4px 10px oklch(0.1 0.03 273 / 0.4), 0 16px 36px oklch(0.1 0.03 273 / 0.45);
+  --shadow-primary: 0 6px 20px oklch(0.5 0.2 277 / 0.4);
 }
 
 @theme inline {
@@ -102,6 +117,9 @@
   --color-danger-soft: var(--danger-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
+  --color-success-foreground: var(--success-foreground);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-gold-foreground: var(--gold-foreground);
   --color-ring: var(--ring);
   --color-overlay: var(--overlay);
 
@@ -157,7 +175,10 @@
 
   body {
     background-color: var(--background);
+    background-image: var(--gradient-page);
+    background-attachment: fixed;
     color: var(--foreground);
+    transition: background-color 250ms ease, color 250ms ease;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;

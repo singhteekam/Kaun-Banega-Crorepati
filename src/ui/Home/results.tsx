@@ -10,6 +10,7 @@ import { ListSkeleton } from '@/components/ui/skeleton';
 import { EmptyState, ErrorState } from '@/components/ui/state';
 import { useAsync } from '@/hooks/useAsync';
 import { fetchRecentResults } from '@/lib/api';
+import { ROUTES } from '@/lib/navigation';
 import { leaderboard } from '@/lib/stats';
 import { cn } from '@/lib/utils';
 import { useAuthController } from '@/services/auth_controller';
@@ -44,7 +45,7 @@ export default function Results() {
           title="Please login to view all results"
           description="Sign in with Google to see the leaderboard and get your own name on it."
           action={
-            <ButtonLink to="/SignInPage">
+            <ButtonLink to={ROUTES.signIn}>
               <LogIn aria-hidden />
               Sign in
             </ButtonLink>
@@ -59,7 +60,7 @@ export default function Results() {
           icon={<Trophy aria-hidden />}
           title="No games played yet"
           description="Be the first name on the board. Finish a game and your score shows up here."
-          action={<ButtonLink to="/HomePage">Play now</ButtonLink>}
+          action={<ButtonLink to={ROUTES.home}>Play now</ButtonLink>}
         />
       ) : (
         <>

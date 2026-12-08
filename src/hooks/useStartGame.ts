@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { categoryLabel } from '@/lib/categories';
+import { ROUTES } from '@/lib/navigation';
 import { useDBController } from '@/services/db_controller';
 import { showErrorToast, showSnackbar } from '@/stores/snackbar';
 
@@ -19,7 +20,7 @@ export function useStartGame() {
     busy.current = false;
     setPending(null);
     if (ready) {
-      void navigate('/GameScreen', { replace: true });
+      void navigate(ROUTES.game, { replace: true });
     } else {
       showErrorToast('Could not start the game', useDBController.getState().error ?? 'Please try again.', () => void start(category, label));
     }

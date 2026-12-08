@@ -11,19 +11,20 @@ import { Button } from '@/components/ui/button';
 import { TextAreaField, TextField } from '@/components/ui/field';
 import { useAdminResource } from '@/hooks/useAdminResource';
 import { deleteNotification, listNotifications, queueNotification } from '@/lib/admin-api';
+import { ROUTES } from '@/lib/navigation';
 import type { PushNotification } from '@/lib/types';
 import { useAuthController } from '@/services/auth_controller';
 
 const notificationFormSchema = z.object({
   title: z.string().trim().min(3, 'Enter a short title').max(60, 'Keep it under 60 characters'),
   body: z.string().trim().min(5, 'Write the message').max(180, 'Keep it under 180 characters so it fits on a lock screen'),
-  link: z.string().trim().regex(/^\/[A-Za-z0-9/_-]*$/, 'Use an app path such as /HomePage'),
+  link: z.string().trim().toLowerCase().regex(/^\/[a-z0-9/_-]*$/, `Use an app path such as ${ROUTES.home}`),
   target: z.union([z.literal('all'), z.string().trim().toLowerCase().pipe(z.email('Enter “all” or one player’s e-mail'))]),
 });
 type NotificationForm = z.infer<typeof notificationFormSchema>;
 
 const STATUS_TONE = { queued: 'warning', sent: 'success', failed: 'danger' } as const;
-const BLANK: NotificationForm = { title: '', body: '', link: '/HomePage', target: 'all' };
+const BLANK: NotificationForm = { title: '', body: '', link: ROUTES.home, target: 'all' };
 
 export function NotificationsTab() {
   const me = useAuthController((s) => s.user);
@@ -82,7 +83,7 @@ export function NotificationsTab() {
         rowActions={(n) => (
           <EditDeleteActions
             label={n.title}
-            onEdit={() => setDraft({ title: n.title, body: n.body, link: n.link || '/HomePage', target: n.target })}
+            onEdit={() => setDraft({ title: n.title, body: n.body, link: (n.link || ROUTES.home).toLowerCase(), target: n.target })}
             onDelete={() =>
               setPendingDelete({
                 what: `the notification “${n.title}”`,
@@ -106,7 +107,7 @@ export function NotificationsTab() {
         <TextField label="Title" placeholder="Today’s challenge is live" error={errors.title?.message} {...register('title')} />
         <TextAreaField label="Message" rows={3} placeholder="Heritage and History is up today. Can you reach ₹ 3,20,000?" error={errors.body?.message} {...register('body')} />
         <div className="grid gap-4 sm:grid-cols-2">
-          <TextField label="Opens page" placeholder="/HomePage" error={errors.link?.message} {...register('link')} />
+          <TextField label="Opens page" placeholder={ROUTES.home} error={errors.link?.message} {...register('link')} />
           <TextField label="Send to" placeholder="all" hint="“all”, or one player’s e-mail." error={errors.target?.message} {...register('target')} />
         </div>
       </FormDialog>

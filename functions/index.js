@@ -106,7 +106,7 @@ export const sendNotification = onDocumentCreated(
         const batch = recipients.slice(i, i + BATCH_SIZE);
         const response = await getMessaging().sendEachForMulticast({
           tokens: batch.map((r) => r.token),
-          data: { title: String(title), body: String(body), link: String(link || '/HomePage') },
+          data: { title: String(title), body: String(body), link: String(link || '/home').toLowerCase() },
           webpush: { headers: { Urgency: 'high' } },
         });
         successCount += response.successCount;

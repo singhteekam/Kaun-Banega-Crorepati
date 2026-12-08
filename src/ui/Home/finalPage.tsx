@@ -13,6 +13,7 @@ import type { FinalPageState } from '@/hooks/useGameEngine';
 import { saveResult } from '@/lib/api';
 import { categoryLabel } from '@/lib/categories';
 import { auth } from '@/lib/firebase';
+import { ROUTES } from '@/lib/navigation';
 import { formatRupees } from '@/lib/stats';
 import { cn } from '@/lib/utils';
 import { describeError, showErrorToast } from '@/stores/snackbar';
@@ -34,7 +35,7 @@ type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 export default function FinalPage() {
   const state = useLocation().state as FinalPageState | null;
   // Only reachable from GameScreen; opened directly (reload / deep link) there is no game to show.
-  if (!state) return <Navigate to="/HomePage" replace />;
+  if (!state) return <Navigate to={ROUTES.home} replace />;
   return <FinalPageView {...state} />;
 }
 
@@ -121,12 +122,12 @@ function FinalPageView(props: FinalPageState) {
             )}
           </div>
           <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <ButtonLink to="/HomePage" replace size="lg">
+            <ButtonLink to={ROUTES.home} replace size="lg">
               <House aria-hidden />
               Play Again
             </ButtonLink>
             {!user && (
-              <ButtonLink to="/SignInPage" variant="outline" size="lg">
+              <ButtonLink to={ROUTES.signIn}variant="outline" size="lg">
                 <LogIn aria-hidden />
                 Sign in
               </ButtonLink>

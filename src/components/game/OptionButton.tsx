@@ -5,8 +5,8 @@ export type OptionState = 'idle' | 'correct' | 'wrong' | 'reveal';
 
 const STATE_CLASSES: Record<OptionState, string> = {
   idle: 'border-border bg-card hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-lift',
-  correct: 'animate-pop border-success bg-success text-white shadow-lift',
-  wrong: 'animate-shake border-danger bg-danger text-white shadow-lift',
+  correct: 'animate-pop border-success bg-success text-success-foreground shadow-lift',
+  wrong: 'animate-shake border-danger bg-danger text-danger-foreground shadow-lift',
   reveal: 'border-success bg-success-soft ring-4 ring-success/20',
 };
 
@@ -43,7 +43,7 @@ export function OptionButton({
         aria-hidden
         className={cn(
           'flex size-9 shrink-0 items-center justify-center rounded-xl text-sm font-bold',
-          solid ? 'bg-white/20 text-white' : state === 'reveal' ? 'bg-success text-white' : 'bg-primary-soft text-primary-soft-foreground'
+          solid ? 'bg-current/15' : state === 'reveal' ? 'bg-success text-success-foreground' : 'bg-primary-soft text-primary-soft-foreground'
         )}
       >
         {state === 'correct' || state === 'reveal' ? <Check className="size-4" /> : state === 'wrong' ? <X className="size-4" /> : letter}

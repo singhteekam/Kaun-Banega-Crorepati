@@ -16,6 +16,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { EmptyState } from '@/components/ui/state';
 import { useGameEngine } from '@/hooks/useGameEngine';
 import { categoryLabel } from '@/lib/categories';
+import { ROUTES } from '@/lib/navigation';
 import { formatPrize, formatRupees } from '@/lib/stats';
 import { useDBController } from '@/services/db_controller';
 import { PhoneAFriend } from '@/ui/Home/Lifelines/PAF';
@@ -50,7 +51,7 @@ export default function GameScreen() {
         icon={<House aria-hidden />}
         title="No game in progress"
         description="Pick a category or press Play on the home page to load a fresh set of 16 questions."
-        action={<Button onClick={() => void navigate('/HomePage', { replace: true })}>Home</Button>}
+        action={<Button onClick={() => void navigate(ROUTES.home, { replace: true })}>Home</Button>}
       />
     );
   }

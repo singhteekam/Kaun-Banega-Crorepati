@@ -1,11 +1,13 @@
-import { render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { expect, it, vi } from 'vitest';
+import { afterEach, expect, it, vi } from 'vitest';
 import { routes } from '../router';
 
 // No Firebase web config in tests.
 vi.mock('@/lib/firebase', () => ({ db: {}, auth: { currentUser: null } }));
 vi.mock('firebase/auth', () => ({ GoogleAuthProvider: class {}, onAuthStateChanged: () => () => {} }));
+
+afterEach(cleanup);
 
 it('renders the splash screen', () => {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] });
@@ -14,11 +16,22 @@ it('renders the splash screen', () => {
 });
 
 it('renders the About page', () => {
-  const router = createMemoryRouter(routes, { initialEntries: ['/About'] });
+  const router = createMemoryRouter(routes, { initialEntries: ['/about'] });
   render(<RouterProvider router={router} />);
   expect(screen.getByRole('heading', { name: 'About' })).toBeTruthy();
   expect(screen.getByText('imteekam@gmail.com')).toBeTruthy();
   expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe(
     'http://brainquiz.singhteekam.in/privacypolicy'
   );
+});
+
+it.each([
+  ['/MyResults', '/my-results'],
+  ['/About', '/about'],
+  ['/SignInPage', '/sign-in'],
+  ['/Results', '/leaderboard'],
+])('rewrites the mixed-case URL %s to %s', async (from, to) => {
+  const router = createMemoryRouter(routes, { initialEntries: [from] });
+  render(<RouterProvider router={router} />);
+  await waitFor(() => expect(router.state.location.pathname).toBe(to));
 });

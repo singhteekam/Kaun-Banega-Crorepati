@@ -10,6 +10,7 @@ import { PageHeader, Section } from '@/components/ui/page-header';
 import { EmptyState, ErrorState } from '@/components/ui/state';
 import { useAsync } from '@/hooks/useAsync';
 import { fetchMyResults } from '@/lib/api';
+import { ROUTES } from '@/lib/navigation';
 import { computeStats } from '@/lib/stats';
 import { useAuthController } from '@/services/auth_controller';
 import { describeError, showErrorToast, showSnackbar } from '@/stores/snackbar';
@@ -28,7 +29,7 @@ export default function MyAccount() {
     setSigningOut(true);
     try {
       await useAuthController.getState().signOutGoogle();
-      void navigate('/SignInPage', { replace: true });
+      void navigate(ROUTES.signIn, { replace: true });
       showSnackbar('Signed out', 'Signed out successfully');
     } catch (e) {
       showErrorToast('Could not sign out', describeError(e), () => void signOut());
@@ -46,7 +47,7 @@ export default function MyAccount() {
           title="Guest user"
           description="You’re playing as a guest. Sign in with Google to save games and build your profile."
           action={
-            <ButtonLink to="/SignInPage">
+            <ButtonLink to={ROUTES.signIn}>
               <LogIn aria-hidden />
               Sign in
             </ButtonLink>

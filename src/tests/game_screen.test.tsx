@@ -16,13 +16,13 @@ afterEach(() => {
 
 it('shows a skeleton while questions load', () => {
   useDBController.setState({ status: 'loading' });
-  const router = createMemoryRouter(routes, { initialEntries: ['/GameScreen'] });
+  const router = createMemoryRouter(routes, { initialEntries: ['/game'] });
   render(<RouterProvider router={router} />);
   expect(screen.getByRole('status', { name: 'Loading questions' })).toBeTruthy();
 });
 
 it('shows an empty state with a Home button when there is no game', () => {
-  const router = createMemoryRouter(routes, { initialEntries: ['/GameScreen'] });
+  const router = createMemoryRouter(routes, { initialEntries: ['/game'] });
   render(<RouterProvider router={router} />);
   expect(screen.getByRole('heading', { name: 'No game in progress' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Home' })).toBeTruthy();
@@ -45,7 +45,7 @@ it('shows the question, options, timer and asks before locking an option', () =>
     aOp3: one(15),
     aOp4: one(5),
   });
-  const router = createMemoryRouter(routes, { initialEntries: ['/GameScreen'] });
+  const router = createMemoryRouter(routes, { initialEntries: ['/game'] });
   render(<RouterProvider router={router} />);
 
   expect(screen.getByRole('heading', { name: 'Capital of India' })).toBeTruthy();

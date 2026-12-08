@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { ASSETS } from '@/lib/assets';
+import { ROUTES } from '@/lib/navigation';
 import { useAuthController } from '@/services/auth_controller';
 import { useDBController } from '@/services/db_controller';
 import { showSnackbar } from '@/stores/snackbar';
@@ -35,7 +36,7 @@ export default function SignInPage() {
     try {
       const result = await useAuthController.getState().signInWithGoogle();
       if (result == null) return;
-      void navigate('/HomePage', { replace: true });
+      void navigate(ROUTES.home, { replace: true });
       showSnackbar(`Hi, ${result.displayName ?? 'player'}`, `Signed in as ${result.email ?? ''}`, { variant: 'success' });
       await useDBController.getState().saveNewUserToDB();
     } catch {
@@ -66,7 +67,7 @@ export default function SignInPage() {
               or
               <span className="h-px flex-1 bg-border" />
             </div>
-            <Button variant="secondary" size="lg" block onClick={() => void navigate('/HomePage', { replace: true })}>
+            <Button variant="secondary" size="lg" block onClick={() => void navigate(ROUTES.home, { replace: true })}>
               <Gamepad2 aria-hidden />
               Play as Guest
             </Button>

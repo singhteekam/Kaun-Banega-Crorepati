@@ -12,6 +12,7 @@ import { useAsync } from '@/hooks/useAsync';
 import { useStartGame } from '@/hooks/useStartGame';
 import { fetchAppSettings, fetchCategories, fetchMyResults, fetchQuizzes } from '@/lib/api';
 import { ALL_CATEGORIES_ID } from '@/lib/categories';
+import { ROUTES } from '@/lib/navigation';
 import { computeStats } from '@/lib/stats';
 import { useAuthController } from '@/services/auth_controller';
 
@@ -61,7 +62,7 @@ export default function HomePage() {
               <h3 className="font-semibold">Playing as a guest</h3>
               <p className="mt-1 text-sm text-muted-foreground">Sign in to save your winnings, build streaks and join the leaderboard.</p>
             </div>
-            <ButtonLink to="/SignInPage" variant="secondary">
+            <ButtonLink to={ROUTES.signIn}variant="secondary">
               <LogIn aria-hidden />
               Sign in
             </ButtonLink>
@@ -93,7 +94,7 @@ export default function HomePage() {
                 title="No featured quizzes yet"
                 description="New quizzes appear here as they are published. Until then, pick any category and start playing."
                 action={
-                  <ButtonLink to="/ChooseCategory" variant="secondary">
+                  <ButtonLink to={ROUTES.chooseCategory}variant="secondary">
                     <LayoutGrid aria-hidden />
                     Browse categories
                   </ButtonLink>
