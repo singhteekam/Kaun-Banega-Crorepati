@@ -3,7 +3,7 @@
     "id": "F-001",
     "title": "Build and integrate Feature F-001",
     "description": "I found why you still get the error, and fixed the config handling so it's reliable. The type-check, build and all 8 tests pass. I couldn't check it in a real browser with your Firebase values, because I'm not allowed to read your `.env` files. **Why you still see the error:** the folder `D:\\TOOLSMITH_Apps\\brainquiz-react` has no `.env` or `.env.local` file. The only env file there is `.env.exampl",
-    "status": "in-progress",
+    "status": "done",
     "files": [
       "src/components/FirebaseConfigMissing.tsx",
       "src/lib/env.ts",
@@ -11,6 +11,7 @@
       "src/main.tsx",
       "src/style.css",
       "src/tests/env.test.ts"
-    ]
+    ],
+    "completedAt": "2026-12-08T10:27:34.823Z"
   }
 ]
