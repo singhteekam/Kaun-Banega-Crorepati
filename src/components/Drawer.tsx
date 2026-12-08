@@ -1,8 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { X } from 'lucide-react';
 
-// Scaffold drawer (Material 2, dark theme): 304px wide, canvasColor grey[850], elevation 16,
-// slides in from the left over a black54 scrim in 246ms (fastOutSlowIn). Scrim tap / Escape closes it.
+/** Side sheet that slides in from the right over a dimmed page. Backdrop tap / Escape closes it. */
 export default function Drawer({
   open,
   onClose,
@@ -14,7 +14,8 @@ export default function Drawer({
   label: string;
   children: ReactNode;
 }) {
-  const panelRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
 
   useEffect(() => {
     if (!open) return;
@@ -29,27 +30,42 @@ export default function Drawer({
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-40">
+        <div className="fixed inset-0 z-50">
           <motion.div
-            className="absolute inset-0 bg-black/54"
+            className="absolute inset-0 bg-overlay backdrop-blur-[2px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.246, ease: [0.4, 0, 0.2, 1] }}
+            transition={{ duration: 0.2 }}
             onClick={onClose}
           />
-          <motion.nav
+          <motion.div
             ref={panelRef}
-            aria-label={label}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
             tabIndex={-1}
-            className="absolute inset-y-0 left-0 w-[304px] overflow-y-auto bg-[#303030] text-white shadow-[0_8px_10px_-5px_rgba(0,0,0,0.2),0_16px_24px_2px_rgba(0,0,0,0.14),0_6px_30px_5px_rgba(0,0,0,0.12)] outline-none"
-            initial={{ x: '-100%' }}
+            className="absolute inset-y-0 right-0 flex w-[min(22rem,90vw)] flex-col border-l border-border bg-card text-card-foreground shadow-lift outline-none"
+            initial={{ x: '100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '-100%' }}
-            transition={{ duration: 0.246, ease: [0.4, 0, 0.2, 1] }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            {children}
-          </motion.nav>
+            <div className="flex items-center justify-between border-b border-border px-5 py-3">
+              <h2 id={titleId} className="font-semibold">
+                {label}
+              </h2>
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={onClose}
+                className="flex size-11 cursor-pointer items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              >
+                <X aria-hidden className="size-5" />
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">{children}</div>
+          </motion.div>
         </div>
       )}
     </AnimatePresence>

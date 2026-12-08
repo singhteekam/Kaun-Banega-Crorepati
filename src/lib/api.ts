@@ -1,0 +1,151 @@
+import type { User } from 'firebase/auth';
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  where,
+  type QueryDocumentSnapshot,
+} from 'firebase/firestore';
+import type { z } from 'zod';
+import { DEFAULT_CATEGORIES } from '@/lib/categories';
+import { db } from '@/lib/firebase';
+import { localDate, localTime } from '@/lib/stats';
+import {
+  appSettingsSchema,
+  categorySchema,
+  DEFAULT_APP_SETTINGS,
+  gameResultSchema,
+  questionDocSchema,
+  quizSchema,
+  type AppSettings,
+  type Category,
+  type GameResult,
+  type Question,
+  type Quiz,
+} from '@/lib/types';
+import type { EncryptedValue } from '@/lib/crypto';
+
+// Every Firestore read and write of the player-facing app goes through this module.
+// Admin-only writes live in src/lib/admin-api.ts (loaded with the admin panel).
+
+export const COLLECTIONS = {
+  results: 'KBCResults',
+  users: 'Users',
+  devices: 'devices',
+  feedback: 'Feedback',
+  categories: 'categories',
+  quizzes: 'quizzes',
+  notifications: 'notifications',
+  settings: 'settings',
+} as const;
+
+export const SETTINGS_DOC_ID = 'app';
+
+/** Parses each document with the schema and skips (instead of crashing on) malformed ones. */
+export function parseDocs<S extends z.ZodType>(docs: QueryDocumentSnapshot[], schema: S): (z.infer<S> & { id: string })[] {
+  const parsed: (z.infer<S> & { id: string })[] = [];
+  for (const snapshot of docs) {
+    const result = schema.safeParse(snapshot.data());
+    if (result.success) parsed.push({ ...(result.data as z.infer<S>), id: snapshot.id });
+  }
+  return parsed;
+}
+
+export async function fetchQuestions(collectionId: string): Promise<Question[]> {
+  const snapshot = await getDocs(collection(db, collectionId));
+  return parseDocs(snapshot.docs, questionDocSchema);
+}
+
+export async function fetchCategories(): Promise<Category[]> {
+  const snapshot = await getDocs(collection(db, COLLECTIONS.categories));
+  const categories = parseDocs(snapshot.docs, categorySchema).sort((a, b) => a.order - b.order);
+  return categories.length > 0 ? categories : DEFAULT_CATEGORIES;
+}
+
+export async function fetchQuizzes(): Promise<Quiz[]> {
+  const snapshot = await getDocs(collection(db, COLLECTIONS.quizzes));
+  return parseDocs(snapshot.docs, quizSchema).filter((q) => q.active);
+}
+
+export async function fetchAppSettings(): Promise<AppSettings> {
+  const snapshot = await getDoc(doc(db, COLLECTIONS.settings, SETTINGS_DOC_ID));
+  if (!snapshot.exists()) return DEFAULT_APP_SETTINGS;
+  const parsed = appSettingsSchema.safeParse(snapshot.data());
+  return parsed.success ? parsed.data : DEFAULT_APP_SETTINGS;
+}
+
+/** The latest games of every player (newest first). */
+export async function fetchRecentResults(max = 300): Promise<GameResult[]> {
+  const snapshot = await getDocs(query(collection(db, COLLECTIONS.results), orderBy('Created', 'desc'), limit(max)));
+  return parseDocs(snapshot.docs, gameResultSchema);
+}
+
+/** All games of one player (newest first). Sorted here so no composite index is needed. */
+export async function fetchMyResults(email: string): Promise<GameResult[]> {
+  const snapshot = await getDocs(query(collection(db, COLLECTIONS.results), where('Email', '==', email)));
+  return parseDocs(snapshot.docs, gameResultSchema).sort(
+    (a, b) => (b.Created?.getTime() ?? 0) - (a.Created?.getTime() ?? 0)
+  );
+}
+
+export async function saveResult(user: User, amount: number, category: string): Promise<void> {
+  const now = new Date();
+  await addDoc(collection(db, COLLECTIONS.results), {
+    Name: user.displayName,
+    Amount: amount,
+    Time: localTime(now),
+    Date: localDate(now),
+    Email: user.email,
+    PhotoURL: user.photoURL,
+    Created: now,
+    Category: category,
+  });
+}
+
+/** Creates or refreshes the player's profile. Never writes Role: only the setUserRole function may. */
+export async function saveUserProfile(user: User): Promise<void> {
+  if (!user.email) return;
+  await setDoc(
+    doc(db, COLLECTIONS.users, user.email),
+    {
+      Name: user.displayName,
+      Email: user.email,
+      PhotoURL: user.photoURL,
+      Uid: user.uid,
+      'SignIn time': new Date(),
+    },
+    { merge: true }
+  );
+}
+
+export async function sendFeedback(user: User | null, feedback: string, recommendation: string): Promise<void> {
+  await addDoc(collection(db, COLLECTIONS.feedback), {
+    Feedback: feedback,
+    'Any Recommendation': recommendation,
+    Created: new Date().toISOString(),
+    Name: user == null ? 'Guest user' : user.displayName,
+    Email: user == null ? 'Guest user' : user.email,
+    Status: 'new',
+  });
+}
+
+/** Stores an encrypted push token under Users/{email}/devices/{sha256(token)}. */
+export async function saveDevice(email: string, tokenHash: string, token: EncryptedValue): Promise<void> {
+  await setDoc(doc(db, COLLECTIONS.users, email, COLLECTIONS.devices, tokenHash), {
+    token,
+    userAgent: navigator.userAgent.slice(0, 200),
+    updatedAt: serverTimestamp(),
+  });
+}
+
+export async function deleteDevice(email: string, tokenHash: string): Promise<void> {
+  await deleteDoc(doc(db, COLLECTIONS.users, email, COLLECTIONS.devices, tokenHash));
+}

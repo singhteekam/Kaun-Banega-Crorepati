@@ -52,3 +52,21 @@ export function parseFirebaseConfig(env: Record<string, unknown>): FirebaseConfi
 }
 
 export const firebaseConfigResult = parseFirebaseConfig(import.meta.env);
+
+/**
+ * Web push needs the FCM web push certificate (Project settings -> Cloud Messaging -> Web Push certificates)
+ * and the public half of the key pair that encrypts device tokens (functions/scripts/generate-encryption-keys.js).
+ */
+export interface PushConfig {
+  vapidKey: string;
+  encryptionPublicKey: string;
+}
+
+export function parsePushConfig(env: Record<string, unknown>): PushConfig | null {
+  const result = z
+    .object({ vapidKey: envValue, encryptionPublicKey: envValue })
+    .safeParse({ vapidKey: env.VITE_FIREBASE_VAPID_KEY, encryptionPublicKey: env.VITE_ENCRYPTION_PUBLIC_KEY });
+  return result.success ? result.data : null;
+}
+
+export const pushConfig = parsePushConfig(import.meta.env);

@@ -1,24 +1,25 @@
-# Application Context: BrainQuiz-React Task Flow Studio
+# Application Context: BrainQuiz-React Visual Storefront
 
 ## 1. Product Vision
-Full-stack task and project management Kanban board with drag-and-drop, priority tags, and status columns.
+Full-stack visual e-commerce store with search, category filtering, shopping cart, and order summary.
 
 ## 2. Target Users
 Developers, teams, and end-users needing an intuitive, production-grade interface.
 
 ## 3. Core Features
-- **F-001**: Kanban Column Workflow (in-progress) - Todo, In Progress, and Completed task columns
-- **F-002**: Quick Task Creation & Inline Edit (in-progress) - Create task modal with priority chips and due dates
-- **F-003**: Priority Filtering & Search (planned) - Instant search filtering by keyword and priority tag
+- **F-001**: Product Catalog Grid & Search (in-progress) - Searchable grid with price badges and category chips
+- **F-002**: Interactive Slide-over Cart Drawer (in-progress) - Item quantity adjustments, subtotal tally, and remove actions
+- **F-003**: One-Click Checkout Modal (planned) - Shipping details form with order confirmation modal
+- **F-004**: MERN REST API Backend Sync (planned) - Express endpoints for product inventory and order creation
 
 ## 4. Architecture & Tech Stack
-- Frontend: React + TypeScript + Tailwind CSS
+- Frontend: React + Vite
 - Backend: None (browser-only app)
 - Database: Browser localStorage
-- UI & Styling: Tailwind CSS Dark Theme + Lucide Icons
+- UI & Styling: Tailwind CSS + Framer Motion Animations
 
 ## 5. File Structure
-- `src/App.tsx`: Main board state, columns (Todo, In Progress, Done), and modal
+- `src/App.tsx`: E-commerce store with catalog, filter tabs, and cart sidebar
 
 - `.toolsmith/`: Repository memory and specification tracking
 

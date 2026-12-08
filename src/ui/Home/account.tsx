@@ -1,68 +1,101 @@
-import { useEffect, useState } from 'react';
-import { collection, getDocs, type FirestoreDataConverter, type QueryDocumentSnapshot } from 'firebase/firestore';
-import { User as PersonIcon } from 'lucide-react';
-import { z } from 'zod';
-import AppBar from '@/components/AppBar';
-import { db } from '@/lib/firebase';
+import { useState } from 'react';
+import { LogIn, LogOut, Mail, ShieldCheck, User as PersonIcon } from 'lucide-react';
+import { useNavigate } from 'react-router';
+import { Achievements, PlayerStats } from '@/components/PlayerStats';
+import { Avatar } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Button, ButtonLink } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { PageHeader, Section } from '@/components/ui/page-header';
+import { EmptyState, ErrorState } from '@/components/ui/state';
+import { useAsync } from '@/hooks/useAsync';
+import { fetchMyResults } from '@/lib/api';
+import { computeStats } from '@/lib/stats';
 import { useAuthController } from '@/services/auth_controller';
-
-// Only the field this screen reads from a "KBCResults" document.
-const resultEmailSchema = z.object({ Email: z.string() });
-
-const resultEmailConverter: FirestoreDataConverter<string | null> = {
-  toFirestore: () => ({}),
-  fromFirestore: (snapshot: QueryDocumentSnapshot) => {
-    const parsed = resultEmailSchema.safeParse(snapshot.data());
-    return parsed.success ? parsed.data.Email : null;
-  },
-};
-
-const textClass = 'p-2 font-bold leading-[normal] min-h-[calc(1lh+16px)]';
+import { describeError, showErrorToast, showSnackbar } from '@/stores/snackbar';
 
 export default function MyAccount() {
+  const navigate = useNavigate();
   const user = useAuthController((s) => s.user);
-  const [count, setCount] = useState(0);
+  const isAdmin = useAuthController((s) => s.isAdmin);
+  const [signingOut, setSigningOut] = useState(false);
+  const { data, loading, error, reload } = useAsync(() => fetchMyResults(user?.email ?? ''), [user?.email], {
+    errorTitle: 'Could not load your stats',
+    enabled: Boolean(user?.email),
+  });
 
-  useEffect(() => {
-    if (!user) return;
-    let cancelled = false;
-    console.log(user.email);
-    setCount(0);
-    void getDocs(collection(db, 'KBCResults').withConverter(resultEmailConverter)).then((fetchData) => {
-      if (cancelled) return;
-      setCount(fetchData.docs.filter((d) => user.email === d.data()).length);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [user]);
+  const signOut = async () => {
+    setSigningOut(true);
+    try {
+      await useAuthController.getState().signOutGoogle();
+      void navigate('/SignInPage', { replace: true });
+      showSnackbar('Signed out', 'Signed out successfully');
+    } catch (e) {
+      showErrorToast('Could not sign out', describeError(e), () => void signOut());
+    } finally {
+      setSigningOut(false);
+    }
+  };
+
+  if (user == null) {
+    return (
+      <div>
+        <PageHeader title="Account" description="Your profile, stats and achievements." />
+        <EmptyState
+          icon={<PersonIcon aria-hidden />}
+          title="Guest user"
+          description="You’re playing as a guest. Sign in with Google to save games and build your profile."
+          action={
+            <ButtonLink to="/SignInPage">
+              <LogIn aria-hidden />
+              Sign in
+            </ButtonLink>
+          }
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#303030] text-white">
-      <AppBar title="Account" />
-
-      <div className="flex flex-1 flex-col items-center justify-center px-2 pt-2 pb-10">
-        {user != null ? (
-          <div className="flex justify-center">
-            <img
-              src={user == null ? 'https://www.computerhope.com/jargon/g/guest-user.jpg' : String(user.photoURL)}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="block max-w-full rounded-[50%] object-fill"
-            />
+    <div>
+      <PageHeader
+        title="Account"
+        description="Your profile, stats and achievements."
+        action={
+          <Button variant="outline" loading={signingOut} onClick={() => void signOut()}>
+            {!signingOut && <LogOut aria-hidden />}
+            Sign Out
+          </Button>
+        }
+      />
+      <Card className="flex flex-col items-center gap-5 bg-gradient-hero p-6 text-center sm:flex-row sm:p-8 sm:text-left">
+        <Avatar name={user.displayName ?? 'Player'} src={user.photoURL} className="size-20 text-xl ring-4" />
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+            <h2 className="text-2xl font-bold tracking-tight">{user.displayName ?? 'Player'}</h2>
+            {isAdmin && (
+              <Badge tone="primary">
+                <ShieldCheck aria-hidden />
+                Admin
+              </Badge>
+            )}
           </div>
-        ) : (
-          <div className="flex justify-center">
-            <PersonIcon size={70} fill="currentColor" strokeWidth={0} aria-hidden="true" />
-          </div>
-        )}
-        <p className={`${textClass} text-[28px]`}>{user == null ? 'Guest user' : String(user.displayName)}</p>
-        <p className={`${textClass} text-[18.2px]`}>{user == null ? '' : 'Email: ' + String(user.email)}</p>
+          <p className="mt-1 flex items-center justify-center gap-2 break-all text-muted-foreground sm:justify-start">
+            <Mail aria-hidden className="size-4 shrink-0" />
+            {user.email}
+          </p>
+          <p className="mt-1 text-sm break-all text-muted-foreground">User ID: {user.uid}</p>
+        </div>
+      </Card>
 
-        <p className={`${textClass} text-[18.2px]`}>{user == null ? '' : 'User ID: ' + user.uid}</p>
-
-        <p className={`${textClass} text-[14px]`}>{user == null ? '' : 'Total game played: ' + count.toString()}</p>
-      </div>
+      <Section title="Stats">
+        {error ? <ErrorState title="Your stats didn’t load" message={error} onRetry={reload} /> : <PlayerStats stats={data ? computeStats(data, new Date()) : undefined} loading={loading} />}
+      </Section>
+      {data && (
+        <Section title="Achievements">
+          <Achievements stats={computeStats(data, new Date())} />
+        </Section>
+      )}
     </div>
   );
 }

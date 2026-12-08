@@ -1,86 +1,104 @@
-import { useEffect, useState } from 'react';
-import { collection, getDocs, orderBy, query } from 'firebase/firestore';
-import { z } from 'zod';
-import AppBar from '@/components/AppBar';
-import CircularProgressIndicator from '@/components/CircularProgressIndicator';
-import { db } from '@/lib/firebase';
+import { useMemo, useState } from 'react';
+import { History, LogIn, Search, Trophy } from 'lucide-react';
+import { Podium } from '@/components/Podium';
+import { ResultRow } from '@/components/ResultRow';
+import { ButtonLink } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { SearchInput } from '@/components/ui/field';
+import { PageHeader } from '@/components/ui/page-header';
+import { ListSkeleton } from '@/components/ui/skeleton';
+import { EmptyState, ErrorState } from '@/components/ui/state';
+import { useAsync } from '@/hooks/useAsync';
+import { fetchRecentResults } from '@/lib/api';
+import { leaderboard } from '@/lib/stats';
+import { cn } from '@/lib/utils';
 import { useAuthController } from '@/services/auth_controller';
 
-// Fields of a "KBCResults" document this screen reads.
-const resultSchema = z.object({
-  Amount: z.number().int(),
-  Name: z.string(),
-  Date: z.string(),
-  Time: z.string(),
-  Category: z.string(),
-});
-
-type Result = z.infer<typeof resultSchema>;
-
-const boldText = 'font-bold leading-[normal]';
+const TABS = [
+  { id: 'top', label: 'Top players', icon: Trophy },
+  { id: 'recent', label: 'Recent games', icon: History },
+] as const;
+type Tab = (typeof TABS)[number]['id'];
 
 export default function Results() {
   const user = useAuthController((s) => s.user);
-  const [results, setResults] = useState<Result[]>([]);
+  const [tab, setTab] = useState<Tab>('top');
+  const [search, setSearch] = useState('');
+  const { data, loading, error, reload } = useAsync(() => fetchRecentResults(), [], {
+    errorTitle: 'Could not load the leaderboard',
+    enabled: user != null,
+  });
 
-  // getResults() runs once on open, whether or not a user is signed in.
-  useEffect(() => {
-    let cancelled = false;
-    void getDocs(query(collection(db, 'KBCResults'), orderBy('Created', 'desc'))).then((fetchData) => {
-      if (cancelled) return;
-      const fetched: Result[] = [];
-      for (const doc of fetchData.docs) {
-        // A missing field throws in Dart and ends the loop; keep what was collected so far.
-        const parsed = resultSchema.safeParse(doc.data());
-        if (!parsed.success) break;
-        fetched.push(parsed.data);
-      }
-      console.log(fetched.map((r) => r.Amount));
-      setResults(fetched);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const ranked = useMemo(() => leaderboard(data ?? []), [data]);
+  const list = tab === 'top' ? ranked : (data ?? []);
+  const term = search.trim().toLowerCase();
+  const filtered = term ? list.filter((r) => (r.Name ?? '').toLowerCase().includes(term)) : list;
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#303030] text-white">
-      <AppBar title="All Results" />
+    <div>
+      <PageHeader title="Leaderboard" description="The best single-game winnings of every player, and the latest games played." />
 
       {user == null ? (
-        <div className="flex flex-1 items-center justify-center">
-          <p className="text-[21px] leading-[normal]">Please login to view all results</p>
-        </div>
-      ) : results.length == 0 ? (
-        <div className="flex flex-1 items-center justify-center">
-          <CircularProgressIndicator />
-        </div>
+        <EmptyState
+          icon={<Trophy aria-hidden />}
+          title="Please login to view all results"
+          description="Sign in with Google to see the leaderboard and get your own name on it."
+          action={
+            <ButtonLink to="/SignInPage">
+              <LogIn aria-hidden />
+              Sign in
+            </ButtonLink>
+          }
+        />
+      ) : loading ? (
+        <ListSkeleton rows={6} label="Loading results" />
+      ) : error ? (
+        <ErrorState title="The leaderboard didn’t load" message={error} onRetry={reload} />
+      ) : list.length === 0 ? (
+        <EmptyState
+          icon={<Trophy aria-hidden />}
+          title="No games played yet"
+          description="Be the first name on the board. Finish a game and your score shows up here."
+          action={<ButtonLink to="/HomePage">Play now</ButtonLink>}
+        />
       ) : (
-        <ul>
-          {results.map((result, index) => (
-            <li key={index} className="p-2">
-              {/* Card(color: teal): margin 4, radius 4, elevation 1. */}
-              <div className="m-1 rounded-[4px] bg-[#009688] shadow-[0_2px_1px_-1px_rgba(0,0,0,0.2),0_1px_1px_0_rgba(0,0,0,0.14),0_1px_3px_0_rgba(0,0,0,0.12)]">
-                {/* ListTile taller than 72: title + subtitle stacked with 4px vertical padding, trailing 16px from the top. */}
-                <div className="flex min-h-[72px] gap-4 px-4 py-1">
-                  <div className="min-w-0 flex-1 break-words">
-                    <p className={`text-[19.2px] text-white ${boldText}`}>{result.Name}</p>
-                    <div className="flex flex-col items-start text-[14px] text-white/70">
-                      <p className={boldText}>{'Time: ' + result.Time}</p>
-                      <p className={boldText}>{'Date: ' + result.Date}</p>
-                      {result.Category == 'KBC' ? (
-                        <p className={boldText}>Category: All Categories</p>
-                      ) : (
-                        <p className={boldText}>{'Category: ' + result.Category.substring(13)}</p>
-                      )}
-                    </div>
-                  </div>
-                  <p className={`mt-3 shrink-0 text-[21px] text-white ${boldText}`}>{'₹ ' + result.Amount.toString()}</p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+        <>
+          {tab === 'top' && !term && ranked.length >= 3 && (
+            <Card className="mb-6 px-4 pt-6 pb-0 sm:px-10">
+              <Podium top={ranked.slice(0, 3)} />
+            </Card>
+          )}
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div role="tablist" aria-label="Results view" className="inline-flex rounded-xl bg-muted p-1">
+              {TABS.map(({ id, label, icon: Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === id}
+                  onClick={() => setTab(id)}
+                  className={cn(
+                    'flex min-h-10 flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors',
+                    tab === id ? 'bg-card text-foreground shadow-soft' : 'text-muted-foreground hover:text-foreground'
+                  )}
+                >
+                  <Icon aria-hidden className="size-4" />
+                  {label}
+                </button>
+              ))}
+            </div>
+            <SearchInput label="Search players" icon={<Search aria-hidden />} value={search} onChange={(e) => setSearch(e.target.value)} className="sm:w-64" />
+          </div>
+          {filtered.length === 0 ? (
+            <EmptyState icon={<Search aria-hidden />} title="No players match" description={`Nobody called “${search}” has played yet. Check the spelling or clear the search.`} />
+          ) : (
+            <ol className="flex flex-col gap-2">
+              {filtered.map((result, index) => (
+                <ResultRow key={result.id} result={result} index={index} rank={tab === 'top' ? ranked.indexOf(result) + 1 : undefined} />
+              ))}
+            </ol>
+          )}
+        </>
       )}
     </div>
   );

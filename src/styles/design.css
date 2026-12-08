@@ -1,0 +1,187 @@
+/* Brain Quiz design tokens. Every colour, radius, shadow and gradient used by the app comes from here.
+   Light is the default; [data-theme="dark"] on <html> switches to the dark palette (see src/stores/theme.ts). */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.004 270);
+  --foreground: oklch(0.22 0.03 270);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --muted: oklch(0.962 0.007 270);
+  --muted-foreground: oklch(0.47 0.03 270);
+  --border: oklch(0.915 0.01 270);
+  --input: oklch(0.87 0.014 270);
+  --primary: oklch(0.511 0.23 277);
+  --primary-strong: oklch(0.457 0.24 277);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.955 0.025 275);
+  --primary-soft-foreground: oklch(0.43 0.21 277);
+  --gold: oklch(0.6 0.14 70);
+  --gold-soft: oklch(0.96 0.05 85);
+  --success: oklch(0.52 0.13 155);
+  --success-soft: oklch(0.955 0.04 155);
+  --danger: oklch(0.55 0.2 27);
+  --danger-soft: oklch(0.96 0.03 25);
+  --warning: oklch(0.58 0.13 70);
+  --warning-soft: oklch(0.965 0.05 85);
+  --ring: oklch(0.585 0.233 277);
+  --overlay: oklch(0.15 0.02 270 / 0.5);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.23 277) 0%, oklch(0.5 0.25 292) 100%);
+  --gradient-hero:
+    radial-gradient(60% 80% at 10% 0%, oklch(0.9 0.07 277 / 0.85) 0%, transparent 70%),
+    radial-gradient(50% 70% at 100% 20%, oklch(0.92 0.06 300 / 0.7) 0%, transparent 70%),
+    linear-gradient(180deg, oklch(0.975 0.012 277) 0%, var(--card) 100%);
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.03 270 / 0.05), 0 2px 8px oklch(0.2 0.03 270 / 0.05);
+  --shadow-lift: 0 4px 10px oklch(0.2 0.03 270 / 0.06), 0 14px 32px oklch(0.2 0.03 270 / 0.09);
+  --shadow-primary: 0 6px 18px oklch(0.511 0.23 277 / 0.3);
+
+  --radius: 1rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: oklch(0.165 0.018 275);
+  --foreground: oklch(0.96 0.006 270);
+  --card: oklch(0.21 0.022 275);
+  --muted: oklch(0.25 0.022 275);
+  --muted-foreground: oklch(0.74 0.02 270);
+  --border: oklch(0.3 0.024 275);
+  --input: oklch(0.36 0.026 275);
+  --primary: oklch(0.62 0.2 277);
+  --primary-strong: oklch(0.68 0.18 277);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.29 0.07 277);
+  --primary-soft-foreground: oklch(0.86 0.08 277);
+  --gold: oklch(0.82 0.14 80);
+  --gold-soft: oklch(0.3 0.05 80);
+  --success: oklch(0.74 0.15 155);
+  --success-soft: oklch(0.29 0.05 155);
+  --danger: oklch(0.72 0.17 25);
+  --danger-soft: oklch(0.3 0.06 25);
+  --warning: oklch(0.82 0.13 80);
+  --warning-soft: oklch(0.3 0.05 80);
+  --ring: oklch(0.7 0.17 277);
+  --overlay: oklch(0.05 0.01 270 / 0.65);
+
+  --gradient-primary: linear-gradient(135deg, oklch(0.56 0.22 277) 0%, oklch(0.52 0.24 292) 100%);
+  --gradient-hero:
+    radial-gradient(60% 80% at 10% 0%, oklch(0.35 0.12 277 / 0.7) 0%, transparent 70%),
+    radial-gradient(50% 70% at 100% 20%, oklch(0.33 0.11 300 / 0.55) 0%, transparent 70%),
+    linear-gradient(180deg, oklch(0.23 0.03 277) 0%, var(--card) 100%);
+
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 2px 8px oklch(0 0 0 / 0.25);
+  --shadow-lift: 0 4px 10px oklch(0 0 0 / 0.3), 0 14px 32px oklch(0 0 0 / 0.35);
+  --shadow-primary: 0 6px 18px oklch(0.4 0.2 277 / 0.45);
+}
+
+@theme inline {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.375rem);
+  --radius-lg: calc(var(--radius) - 0.25rem);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 0.5rem);
+
+  --shadow-soft: var(--shadow-soft);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-primary: var(--shadow-primary);
+
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
+  --animate-shake: shake 0.45s ease-in-out;
+  --animate-pop: pop 0.4s ease-out;
+}
+
+@utility bg-gradient-primary {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-gradient-hero {
+  background-image: var(--gradient-hero);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

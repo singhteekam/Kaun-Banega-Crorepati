@@ -4,32 +4,31 @@ import { create } from 'zustand';
 import { auth } from '@/lib/firebase';
 import { showSnackbar } from '@/stores/snackbar';
 
-// shared_preferences -> localStorage (same keys).
+// Sound preferences live in localStorage (same keys as the original app).
 const getBool = (key: string): boolean | null => {
   const value = localStorage.getItem(key);
   return value === null ? null : value === 'true';
 };
 const setBool = (key: string, value: boolean) => localStorage.setItem(key, String(value));
 
-// google_sign_in -> Firebase Auth popup with the Google provider.
 const googleProvider = new GoogleAuthProvider();
 
-// Popup errors that mean "the user closed / cancelled the account picker" (googleSignIn.signIn() returned null).
+// Popup errors that mean "the user closed / cancelled the account picker".
 const CANCELLED = new Set(['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled']);
-// Errors thrown before a Google account was picked (the outer try in Dart: silently returns null).
 const PICKER_FAILED = new Set(['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment']);
 
 interface AuthControllerState {
   user: User | null;
+  /** True once Firebase has restored (or ruled out) a saved session. */
+  authReady: boolean;
+  /** The "admin" custom claim of the signed-in user. Firestore rules check the same claim. */
+  isAdmin: boolean;
   isStartupSound: boolean;
   isTimerSound: boolean;
   isNewQuesSound: boolean;
 
   onInit: () => void;
-  checkValues: () => void;
-  getStartupSoundValue: () => boolean | null;
-  getTimerSoundValue: () => boolean | null;
-  getNewQuesSoundValue: () => boolean | null;
+  refreshClaims: () => Promise<void>;
   setStartupSoundValue: (value: boolean) => void;
   setTimerSoundValue: (value: boolean) => void;
   setNewQuesSoundValue: (value: boolean) => void;
@@ -39,25 +38,33 @@ interface AuthControllerState {
 
 export const useAuthController = create<AuthControllerState>((set, get) => ({
   user: auth.currentUser,
+  authReady: false,
+  isAdmin: false,
   isStartupSound: getBool('isStartupSound') ?? true,
   isTimerSound: getBool('isTimerSound') ?? true,
   isNewQuesSound: getBool('isNewQuesSound') ?? true,
 
   onInit: () => {
-    get().checkValues();
-  },
-
-  checkValues: () => {
     set({
-      isStartupSound: get().getStartupSoundValue() ?? true,
-      isTimerSound: get().getTimerSoundValue() ?? true,
-      isNewQuesSound: get().getNewQuesSoundValue() ?? true,
+      isStartupSound: getBool('isStartupSound') ?? true,
+      isTimerSound: getBool('isTimerSound') ?? true,
+      isNewQuesSound: getBool('isNewQuesSound') ?? true,
     });
   },
 
-  getStartupSoundValue: () => getBool('isStartupSound'),
-  getTimerSoundValue: () => getBool('isTimerSound'),
-  getNewQuesSoundValue: () => getBool('isNewQuesSound'),
+  refreshClaims: async () => {
+    const user = auth.currentUser;
+    if (!user) {
+      set({ isAdmin: false });
+      return;
+    }
+    try {
+      const token = await user.getIdTokenResult(true);
+      set({ isAdmin: token.claims.admin === true });
+    } catch {
+      set({ isAdmin: false });
+    }
+  },
 
   setStartupSoundValue: (value) => {
     setBool('isStartupSound', value);
@@ -76,21 +83,21 @@ export const useAuthController = create<AuthControllerState>((set, get) => ({
     try {
       const userCredential = await signInWithPopup(auth, googleProvider);
       set({ user: userCredential.user });
+      await get().refreshClaims();
     } catch (e) {
       if (e instanceof FirebaseError) {
         if (CANCELLED.has(e.code)) return get().user;
-        if (PICKER_FAILED.has(e.code)) return undefined;
+        if (PICKER_FAILED.has(e.code)) {
+          showSnackbar('Sign-in window blocked', 'Allow pop-ups for this site, then try again.', { variant: 'error' });
+          return undefined;
+        }
         if (e.code === 'auth/account-exists-with-different-credential') {
-          showSnackbar('An error occured', 'Account already exists with different credentials.', {
-            snackPosition: 'BOTTOM',
-          });
+          showSnackbar('Sign-in failed', 'Account already exists with different credentials.', { variant: 'error' });
         } else if (e.code === 'auth/invalid-credential') {
-          showSnackbar('An error occured', 'Error occurred while accessing credentials.', {
-            snackPosition: 'BOTTOM',
-          });
+          showSnackbar('Sign-in failed', 'Error occurred while accessing credentials.', { variant: 'error' });
         }
       } else {
-        showSnackbar('An error occured', 'Error occurred using Google sign in.', { snackPosition: 'BOTTOM' });
+        showSnackbar('Sign-in failed', 'Error occurred using Google sign in.', { variant: 'error' });
       }
     }
     return get().user;
@@ -98,13 +105,15 @@ export const useAuthController = create<AuthControllerState>((set, get) => ({
 
   signOutGoogle: async () => {
     await signOut(auth);
-    console.log('User signed out');
-    set({ user: auth.currentUser });
+    set({ user: auth.currentUser, isAdmin: false });
   },
 }));
 
-// Keep `user` in sync with Firebase Auth (FirebaseAuth.instance.currentUser is restored asynchronously on the web).
-onAuthStateChanged(auth, (user) => useAuthController.setState({ user }));
+// Keep `user` and the admin claim in sync with Firebase Auth (the web restores the session asynchronously).
+onAuthStateChanged(auth, (user) => {
+  useAuthController.setState({ user, authReady: true });
+  void useAuthController.getState().refreshClaims();
+});
 
 /** Equivalent of `AuthController.to`. */
 export const AuthController = { get to() { return useAuthController.getState(); } };

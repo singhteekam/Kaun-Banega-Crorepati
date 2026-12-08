@@ -1,5 +1,6 @@
+import { Phone } from 'lucide-react';
 import AlertDialog from '@/components/AlertDialog';
-import ElevatedButton from '@/components/ElevatedButton';
+import { Button } from '@/components/ui/button';
 
 interface PhoneAFriendProps {
   open: boolean;
@@ -12,34 +13,34 @@ interface PhoneAFriendProps {
   answ?: string;
 }
 
-// "Phone Help" lifeline dialog: the question, its options and the (probably) correct answer.
-// Content: Container(width 100 -> stretched to the dialog, height 400) with a scrolling ListView.
+/** "Phone Help" lifeline: a friend reads the question back and names the answer they think is right. */
 export function PhoneAFriend({ open, onClose, ques, opt1, opt2, opt3, opt4, answ }: PhoneAFriendProps) {
+  const options = [opt1, opt2, opt3, opt4];
   return (
     <AlertDialog
       open={open}
       onDismiss={onClose}
-      backgroundColor="#001718"
-      width={280}
+      icon={<Phone aria-hidden />}
       title="Phone Help"
+      description="Your friend picked up on the first ring."
       content={
-        <div className="h-[400px] max-h-full w-full overflow-y-auto whitespace-pre-wrap">
-          {/* Dart interpolates a null String? as "null". */}
-          <div>{`Q : ${ques ?? null}`}</div>
-          <div>{`\nA : ${opt1 ?? null}`}</div>
-          <div>{`B : ${opt2 ?? null}`}</div>
-          <div>{`C : ${opt3 ?? null}`}</div>
-          <div>{`D : ${opt4 ?? null}`}</div>
-          {/* Divider: 16px tall, 1px dark-theme divider line (white12). */}
-          <div className="flex h-4 items-center" role="separator">
-            <div className="h-px w-full bg-white/12" />
+        <div className="flex flex-col gap-4">
+          <div className="rounded-2xl bg-muted p-4">
+            <p className="font-medium">{ques}</p>
+            <ul className="mt-3 grid gap-1 text-muted-foreground sm:grid-cols-2">
+              {options.map((o, i) => (
+                <li key={i}>
+                  <span className="font-semibold text-foreground">{'ABCD'[i]}:</span> {o}
+                </li>
+              ))}
+            </ul>
           </div>
-          <div className="rounded-[5px] border-[2.5px] border-[#4CAF50]">
-            <div className="p-[3px] text-[19.2px] font-bold text-[#4CAF50]">{'Correct Answer may be: ' + `${answ ?? null}`}</div>
-          </div>
+          <p className="rounded-2xl border border-success/30 bg-success-soft p-4 font-semibold text-success">
+            “I’m fairly sure it’s {answ}.”
+          </p>
         </div>
       }
-      actions={<ElevatedButton onClick={onClose}>Ok</ElevatedButton>}
+      actions={<Button onClick={onClose}>Ok</Button>}
     />
   );
 }

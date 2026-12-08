@@ -2,10 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kaun Banega Crorepati</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Brain Quiz: answer 16 questions, use four lifelines and climb the prize ladder to ₹50 crore." />
+    <meta name="theme-color" content="#4f46e5" />
+    <link rel="icon" href="/assets/BRAINQUIZ.png" />
+    <title>Brain Quiz</title>
+    <script>
+      // Apply the saved theme before the first paint (see src/stores/theme.ts).
+      (function () {
+        var saved = localStorage.getItem('theme');
+        var dark = saved === 'dark' || ((saved === null || saved === 'system') && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      })();
+    </script>
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

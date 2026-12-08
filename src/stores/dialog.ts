@@ -1,20 +1,17 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { create } from 'zustand';
 
-// Web equivalent of Get.defaultDialog(...) / Get.back().
-// The app shell renders the current dialog with <DefaultDialog />.
+// Web equivalent of Get.defaultDialog(...) / Get.back(). The app root renders it with <DefaultDialog />.
 export interface DefaultDialogOptions {
-  title?: string;
-  titleStyle?: CSSProperties;
+  title: string;
+  icon?: ReactNode;
   content?: ReactNode;
   middleText?: string;
+  size?: 'sm' | 'md' | 'lg';
   onCancel?: () => void;
   textCancel?: string;
   onConfirm?: () => void;
   textConfirm?: string;
-  buttonColor?: string;
-  confirmTextColor?: string;
-  actions?: ReactNode[];
   barrierDismissible?: boolean;
 }
 

@@ -1,56 +1,68 @@
+import { motion } from 'motion/react';
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
+import { ASSETS } from '@/lib/assets';
 import { auth } from '@/lib/firebase';
+import { playSound } from '@/lib/sound';
 import { useAuthController } from '@/services/auth_controller';
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
+const SPLASH_MS = 4000;
 
-// `static AudioPlayer audioPlayer` + AudioCache(fixedPlayer): one shared <audio> element. It is never stopped,
-// so the theme keeps playing after the splash screen is replaced.
-let audioPlayer: HTMLAudioElement | null = null;
-function audioCachePlay(file: string, volume: number) {
-  if (typeof Audio === 'undefined') return;
-  audioPlayer ??= new Audio();
-  try {
-    audioPlayer.src = asset(`assets/${file}`);
-    audioPlayer.volume = volume;
-    // Browsers may block autoplay before the first user gesture; the splash then stays silent.
-    void Promise.resolve(audioPlayer.play()).catch(() => {});
-  } catch {
-    // Playback not available (e.g. no media support).
-  }
-}
-
-// FirstScreen: the app's `home` (route "/").
+// The app's first screen ("/"): plays the theme, then opens Home (signed in) or Sign in (guest).
 export default function FirstScreen() {
   const navigate = useNavigate();
   const started = useRef(false);
 
-  // initState: play the theme, then after 4 seconds Get.off(HomePage()) or Get.off(SignInPage()).
-  // The Dart Timer is never cancelled, so neither is this one (the ref only stops StrictMode from running it twice).
   useEffect(() => {
     if (started.current) return;
     started.current = true;
 
-    audioCachePlay('KbcTheme.mp3', useAuthController.getState().isStartupSound ? 1 : 0);
+    playSound('theme', 'theme', useAuthController.getState().isStartupSound);
     setTimeout(() => {
-      // FirebaseAuth.instance.currentUser is restored asynchronously on the web: wait for it first.
+      // The saved session is restored asynchronously on the web: wait for it first.
       void Promise.resolve(auth.authStateReady?.()).then(() => {
         const user = auth.currentUser ?? useAuthController.getState().user;
         void navigate(user != null ? '/HomePage' : '/SignInPage', { replace: true });
       });
-    }, 4000);
+    }, SPLASH_MS);
   }, [navigate]);
 
   return (
-    // Scaffold > Center > Container(DecorationImage(BoxFit.contain, "assets/BRAINQUIZ.png")) filling the screen.
-    <div className="flex min-h-dvh items-center justify-center bg-[#303030]">
-      <div
-        role="img"
-        aria-label="Brain Quiz"
-        className="h-dvh w-full bg-contain bg-center bg-no-repeat"
-        style={{ backgroundImage: `url("${asset('assets/BRAINQUIZ.png')}")` }}
+    <main className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-gradient-hero px-6 text-center">
+      <div aria-hidden className="absolute -top-24 -left-24 size-72 rounded-full bg-primary/15 blur-3xl" />
+      <div aria-hidden className="absolute -right-16 -bottom-24 size-80 rounded-full bg-gold/15 blur-3xl" />
+      <motion.img
+        src={ASSETS.logo}
+        alt="Brain Quiz"
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        className="relative size-40 rounded-full shadow-lift sm:size-52"
       />
-    </div>
+      <motion.h1
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.25, duration: 0.4 }}
+        className="relative mt-8 text-4xl font-bold tracking-tight sm:text-5xl"
+      >
+        Brain Quiz
+      </motion.h1>
+      <motion.p
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.45, duration: 0.4 }}
+        className="relative mt-3 text-muted-foreground"
+      >
+        16 questions. 4 lifelines. One shot at ₹50 crore.
+      </motion.p>
+      <div className="relative mt-10 h-1.5 w-48 overflow-hidden rounded-full bg-border" role="progressbar" aria-label="Starting Brain Quiz">
+        <motion.div
+          className="h-full rounded-full bg-gradient-primary"
+          initial={{ width: '0%' }}
+          animate={{ width: '100%' }}
+          transition={{ duration: SPLASH_MS / 1000, ease: 'linear' }}
+        />
+      </div>
+    </main>
   );
 }
