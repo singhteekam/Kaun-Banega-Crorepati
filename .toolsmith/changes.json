@@ -216,5 +216,21 @@
       "src/components/FirebaseConfigMissing.tsx",
       "src/main.tsx"
     ]
+  },
+  {
+    "id": "CR-016",
+    "title": "Built: Build and integrate Feature F-001: Fix landing page error caused by mi",
+    "description": "I found why you still get the error, and fixed the config handling so it's reliable. The type-check, build and all 8 tests pass. I couldn't check it in a real browser with your Firebase values, because I'm not allowed to read your `.env` files.\n\n**Why you still see the error:** the folder `D:\\TOOLSMITH_Apps\\brainquiz-react` has no `.env` or `.env.local` file. The only env file there is `.env.example`. Your files are probably in another folder, such as `src/` or the parent folder. Vite only reads them from the project root, next to `vite.config.ts`. The code was already reading the right names ",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-08T10:26:03.478Z",
+    "affectedFiles": [
+      "src/components/FirebaseConfigMissing.tsx",
+      "src/lib/env.ts",
+      "src/lib/firebase.ts",
+      "src/main.tsx",
+      "src/style.css",
+      "src/tests/env.test.ts"
+    ]
   }
 ]

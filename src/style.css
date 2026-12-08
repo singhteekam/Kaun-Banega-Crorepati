@@ -6,12 +6,15 @@
   --color-md-teal-accent: #64ffda; /* Colors.tealAccent[200] / colorScheme.secondary */
   --color-md-indigo: #3f51b5; /* Colors.indigo */
   --color-md-dialog: #424242; /* dark dialogBackgroundColor (Colors.grey[800]) */
+  --color-md-scaffold: #303030; /* dark scaffoldBackgroundColor (Colors.grey[850]) */
+  --color-md-code: #80cbc4; /* Colors.teal[200] */
+  --color-md-error: #ef9a9a; /* Colors.red[200] */
 }
 
 /* Dark Material theme defaults: scaffoldBackgroundColor grey[850], white Roboto text. */
 @layer base {
   body {
-    background-color: #303030;
+    background-color: var(--color-md-scaffold);
     color: #fff;
     font-family: Roboto, sans-serif;
   }

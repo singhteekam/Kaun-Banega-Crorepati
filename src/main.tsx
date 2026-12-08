@@ -3,17 +3,15 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import FirebaseConfigMissing from '@/components/FirebaseConfigMissing';
+import { firebaseConfigResult } from '@/lib/env';
 
 const root = createRoot(document.getElementById('root')!);
 
 // getAuth() in src/lib/firebase.ts throws auth/invalid-api-key at import time when the web config is missing,
-// which used to leave a blank page. Check first, then load Firebase-dependent modules dynamically.
-const REQUIRED_ENV = ['VITE_FIREBASE_API_KEY', 'VITE_FIREBASE_PROJECT_ID', 'VITE_FIREBASE_APP_ID'];
-const missing = REQUIRED_ENV.filter((key) => !import.meta.env[key]);
-
+// which used to leave a blank page. Validate first (src/lib/env.ts), then load Firebase-dependent modules dynamically.
 async function start() {
-  if (missing.length) {
-    root.render(<FirebaseConfigMissing missing={missing} />);
+  if (!firebaseConfigResult.success) {
+    root.render(<FirebaseConfigMissing missing={firebaseConfigResult.missing} />);
     return;
   }
   try {

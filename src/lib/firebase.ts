@@ -1,16 +1,15 @@
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { firebaseConfigResult } from '@/lib/env';
 
 // The web config of your Firebase project (Project settings -> Your apps). Put the values in .env.local (see .env.example).
-const app = getApps().length ? getApp() : initializeApp({
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
-});
+// main.tsx checks firebaseConfigResult before this module is loaded, so this only throws if that check is bypassed.
+if (!firebaseConfigResult.success) {
+  throw new Error(`Missing Firebase config: ${firebaseConfigResult.missing.join(', ')}`);
+}
+
+const app = getApps().length ? getApp() : initializeApp(firebaseConfigResult.config);
 
 export const db = getFirestore(app);
 export const auth = getAuth(app);
