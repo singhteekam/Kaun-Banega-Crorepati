@@ -3,10 +3,18 @@
     "id": "F-001",
     "title": "Build and integrate Feature F-001",
     "description": "I found the cause. Your `.env.local` is in `src/` (`src/.env.local`), but Vite only reads env files from the project root, next to `vite.config.ts`. That's why every `VITE_FIREBASE_*` value came through empty, even though the names were right. There's no `.env` file anywhere else in the project. **Fix:** `vite.config.ts` now also reads env files in `src/` and uses them for any value the root files",
-    "status": "in-progress",
+    "status": "done",
     "files": [
       "src/components/FirebaseConfigMissing.tsx",
       "vite.config.ts"
-    ]
+    ],
+    "completedAt": "2026-12-08T11:19:41.944Z"
+  },
+  {
+    "id": "F-002",
+    "title": "Redesign the whole app responsive to mobile screen",
+    "description": "Goal:\n- Redesign the whole app responsive to mobile screen, add more animations, features and web push notifications, and add an isolated admin panel.\nResponsive redesign:\n- Every existing page works from 360px wide upward using Tailwind breakpoints and shadcn components; mobile gets a bottom nav, tap-friendly controls and no horizontal scrolling.\n- Add page transitions, answer feedback (correct/wrong) and score animations; respect prefers-reduced-motion.\nWeb push notifications:\n- Firebase Cloud Messaging with an opt-in prompt from Settings (\"Enable notifications\"); store device tokens per user; admin can send notifications.\nAdmin panel:\n- Route /admin, visible and accessible only to users with an admin role (Firebase custom claim), enforced in Firestore security rules, not just the UI.\n- Admin can manage everything the app has: users, roles, quizzes, questions, categories, scores, notifications and settings, with create, edit, delete and search.\nSensitive data:\n- Encrypt creds, passkeys, passwords and other sensitive info before saving to Firestore; never store plain passwords (Firebase Auth handles them).\nEngagement features:\n- Add more interesting features to attract people to try and play.\nStates:\n- Skeleton loaders, empty-state messages and toast errors with retry on every screen.",
+    "status": "planned",
+    "createdAt": "2026-12-08T12:15:43.932Z"
   }
 ]
