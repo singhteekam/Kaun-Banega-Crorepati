@@ -23,16 +23,22 @@ import {
   appSettingsSchema,
   categorySchema,
   DEFAULT_APP_SETTINGS,
+  DEFAULT_REWARD_SETTINGS,
   gameResultSchema,
   legalContentSchema,
   questionDocSchema,
   quizSchema,
+  redemptionSchema,
+  rewardSettingsSchema,
+  userProfileSchema,
   type AppSettings,
   type Category,
   type GameResult,
   type LegalContent,
   type Question,
   type Quiz,
+  type Redemption,
+  type RewardSettings,
 } from '@/lib/types';
 import type { EncryptedValue } from '@/lib/crypto';
 
@@ -164,4 +170,52 @@ export async function saveDevice(email: string, tokenHash: string, token: Encryp
 
 export async function deleteDevice(email: string, tokenHash: string): Promise<void> {
   await deleteDoc(doc(db, COLLECTIONS.users, email, COLLECTIONS.devices, tokenHash));
+}
+
+/* Coins and payouts */
+
+/** The "settings/rewards" document (coin values and the redeem threshold), or the defaults until an admin saves it. */
+export async function fetchRewardSettings(): Promise<RewardSettings> {
+  const snapshot = await getDoc(doc(db, COLLECTIONS.settings, REWARDS_DOC_ID));
+  return snapshot.exists() ? rewardSettingsSchema.parse(snapshot.data()) : DEFAULT_REWARD_SETTINGS;
+}
+
+export interface Wallet {
+  coins: number;
+  earned: number;
+  redeemed: number;
+  settings: RewardSettings;
+  /** The player's payout requests, newest first. */
+  redemptions: Redemption[];
+}
+
+/** Balance, totals, the redeem threshold and the player's payout requests (sorted here, so no composite index is needed). */
+export async function fetchMyWallet(email: string): Promise<Wallet> {
+  const [profile, settings, requests] = await Promise.all([
+    getDoc(doc(db, COLLECTIONS.users, email)),
+    fetchRewardSettings(),
+    getDocs(query(collection(db, COLLECTIONS.redemptions), where('email', '==', email))),
+  ]);
+  const parsed = profile.exists() ? userProfileSchema.safeParse(profile.data()) : null;
+  const data = parsed?.success ? parsed.data : null;
+  return {
+    coins: data?.Coins ?? 0,
+    earned: data?.CoinsEarned ?? 0,
+    redeemed: data?.CoinsRedeemed ?? 0,
+    settings,
+    redemptions: parseDocs(requests.docs, redemptionSchema).sort((a, b) => (b.createdAt?.getTime() ?? 0) - (a.createdAt?.getTime() ?? 0)),
+  };
+}
+
+/** Asks an admin to pay out coins. The coins leave the balance only when the request is approved. */
+export async function requestRedemption(user: User, coins: number, reward: string): Promise<void> {
+  if (!user.email) throw new Error('Sign in with an account that has an e-mail address to request a payout.');
+  await addDoc(collection(db, COLLECTIONS.redemptions), {
+    email: user.email,
+    name: user.displayName,
+    coins,
+    reward,
+    status: 'pending',
+    createdAt: serverTimestamp(),
+  });
 }

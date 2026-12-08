@@ -7,6 +7,7 @@ import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
 import { ListSkeleton, Skeleton } from '@/components/ui/skeleton';
 import { AdminSidebar } from '@/features/admin/components/AdminSidebar';
+import { AdminSignIn } from '@/features/admin/components/AdminSignIn';
 import { sectionForPath } from '@/features/admin/sections';
 import { ROUTES } from '@/lib/navigation';
 import { useAuthController } from '@/services/auth_controller';
@@ -14,15 +15,11 @@ import { showSnackbar } from '@/stores/snackbar';
 
 const GRID = 'lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8';
 
-/** Non-admins are sent home with a short explanation. */
-function RedirectHome({ signedIn }: { signedIn: boolean }) {
+/** Signed-in players without the admin role are sent home with a short explanation. */
+function RedirectHome() {
   useEffect(() => {
-    showSnackbar(
-      'Admins only',
-      signedIn ? 'Your account doesn’t have the admin role. Ask an existing admin to give it to you.' : 'Sign in with an admin account to open the admin panel.',
-      { variant: 'error' }
-    );
-  }, [signedIn]);
+    showSnackbar('Admins only', 'Your account doesn’t have the admin role. Ask an existing admin to give it to you.', { variant: 'error' });
+  }, []);
   return <Navigate to={ROUTES.home} replace />;
 }
 
@@ -41,7 +38,7 @@ function AdminSkeleton() {
   );
 }
 
-/** /admin: checks the admin claim, then renders the sidebar and the current section with its page header. */
+/** /admin: asks signed-out visitors to sign in, checks the admin claim, then renders the sidebar and the current section with its page header. */
 export default function AdminLayout() {
   const user = useAuthController((s) => s.user);
   const isAdmin = useAuthController((s) => s.isAdmin);
@@ -49,7 +46,8 @@ export default function AdminLayout() {
   const { pathname } = useLocation();
 
   if (!authReady) return <AdminSkeleton />;
-  if (!user || !isAdmin) return <RedirectHome signedIn={user != null} />;
+  if (!user) return <AdminSignIn />;
+  if (!isAdmin) return <RedirectHome />;
 
   const section = sectionForPath(pathname);
 

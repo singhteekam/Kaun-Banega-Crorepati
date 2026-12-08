@@ -66,7 +66,7 @@ export default function ContentPage() {
             <CardTitle className="flex items-center gap-2"><ShieldCheck aria-hidden className="size-5 text-primary" />Privacy Policy</CardTitle>
             <CardDescription>What Brain Quiz collects and why.</CardDescription>
           </div>
-          <ButtonLink to={ROUTES.privacy} target="_blank" variant="ghost" size="sm">View in app<ExternalLink aria-hidden /></ButtonLink>
+          <ButtonLink to={ROUTES.privacy} target="_blank" variant="outline" size="sm">View in app<ExternalLink aria-hidden /></ButtonLink>
         </CardHeader>
         <CardContent>
           <TextAreaField label="Privacy Policy text" rows={14} hint={FORMAT_HINT} error={errors.privacyPolicy?.message} {...register('privacyPolicy')} />
@@ -78,7 +78,7 @@ export default function ContentPage() {
             <CardTitle className="flex items-center gap-2"><FileText aria-hidden className="size-5 text-primary" />Terms and Conditions</CardTitle>
             <CardDescription>The rules for playing, coins and rewards.</CardDescription>
           </div>
-          <ButtonLink to={ROUTES.terms} target="_blank" variant="ghost" size="sm">View in app<ExternalLink aria-hidden /></ButtonLink>
+          <ButtonLink to={ROUTES.terms} target="_blank" variant="outline" size="sm">View in app<ExternalLink aria-hidden /></ButtonLink>
         </CardHeader>
         <CardContent>
           <TextAreaField label="Terms text" rows={14} hint={FORMAT_HINT} error={errors.terms?.message} {...register('terms')} />

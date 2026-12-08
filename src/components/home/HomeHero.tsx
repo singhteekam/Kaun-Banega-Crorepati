@@ -36,7 +36,7 @@ export function HomeHero({ name, playing, onPlay }: { name: string | null; playi
               <LayoutGrid aria-hidden />
               Categories
             </ButtonLink>
-            <Button variant="ghost" size="lg" onClick={() => void showInstruction()}>
+            <Button variant="outline" size="lg" onClick={() => void showInstruction()}>
               <CircleQuestionMark aria-hidden />
               Instructions
             </Button>

@@ -10,12 +10,7 @@ import { useAdminResource } from '@/hooks/useAdminResource';
 import { listRedemptions, reviewRedemption } from '@/lib/admin-api';
 import { formatCoins } from '@/lib/admin-stats';
 import { REDEMPTION_STATUSES, type Redemption, type RedemptionStatus } from '@/lib/types';
-
-const STATUS_BADGES: Record<RedemptionStatus, { tone: 'warning' | 'success' | 'danger'; label: string }> = {
-  pending: { tone: 'warning', label: 'Pending' },
-  approved: { tone: 'success', label: 'Approved' },
-  rejected: { tone: 'danger', label: 'Rejected' },
-};
+import { REDEMPTION_BADGES as STATUS_BADGES } from '@/components/rewards/redemption-status';
 
 function Redemptions() {
   const redemptions = useAdminResource(listRedemptions, [], 'Could not load redemption requests');
@@ -80,7 +75,7 @@ function Redemptions() {
       rowActions={(r) =>
         r.status === 'pending' ? (
           <>
-            <Button variant="ghost" size="sm" disabled={busyId != null} onClick={() => void review(r, 'rejected')} className="text-danger hover:bg-danger-soft">
+            <Button variant="danger-outline" size="sm" disabled={busyId != null} onClick={() => void review(r, 'rejected')}>
               <X aria-hidden />
               Reject
             </Button>

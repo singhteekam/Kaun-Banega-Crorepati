@@ -168,6 +168,9 @@ export const rewardSettingsSchema = z.object({
 export type RewardSettings = z.infer<typeof rewardSettingsSchema>;
 export const DEFAULT_REWARD_SETTINGS: RewardSettings = { coinsPerGame: 10, coinsPerCorrectAnswer: 5, redeemThreshold: 500 };
 
+/** How a player can ask to receive a payout; stored as the request's "reward". */
+export const REWARD_OPTIONS = ['UPI transfer', 'Amazon gift card', 'Google Play gift card'] as const;
+
 export const REDEMPTION_STATUSES = ['pending', 'approved', 'rejected'] as const;
 export type RedemptionStatus = (typeof REDEMPTION_STATUSES)[number];
 export const redemptionSchema = z.object({

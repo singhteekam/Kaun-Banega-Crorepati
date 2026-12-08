@@ -142,7 +142,7 @@ export function UsersTab() {
         ]}
         rowActions={(u) => (
           <>
-            <Button variant="ghost" size="icon" aria-label={`View ${u.Name ?? u.Email}`} title="View" onClick={() => setViewingEmail(u.Email)}>
+            <Button variant="outline" size="icon" aria-label={`View ${u.Name ?? u.Email}`} title="View" onClick={() => setViewingEmail(u.Email)}>
               <Eye aria-hidden />
             </Button>
             <EditDeleteActions

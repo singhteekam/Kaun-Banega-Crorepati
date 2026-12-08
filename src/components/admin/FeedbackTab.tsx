@@ -57,7 +57,7 @@ export function FeedbackTab() {
         rowActions={(f) => (
           <>
             <Button
-              variant="ghost"
+              variant="outline"
               size="icon"
               loading={updating === f.id}
               aria-label={f.Status === 'resolved' ? 'Mark as new' : 'Mark as resolved'}

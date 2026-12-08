@@ -77,7 +77,7 @@ export default function GameScreen() {
               Playing for <span className="text-gold">{formatPrize(amount[Math.min(s.qNo, 16) - 1])}</span>
             </p>
           </div>
-          <Button variant="ghost" size="icon" aria-label="Help" title="Help" onClick={() => void showInstruction()}>
+          <Button variant="outline" size="icon" aria-label="Help" title="Help" onClick={() => void showInstruction()}>
             <CircleQuestionMark aria-hidden />
           </Button>
           <Button variant="outline" size="icon" className="lg:hidden" aria-label="Prize ladder" title="Prize ladder" onClick={() => setLadderOpen(true)}>

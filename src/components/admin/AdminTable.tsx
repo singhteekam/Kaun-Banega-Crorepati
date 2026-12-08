@@ -134,7 +134,7 @@ export function AdminTable<T>({ noun, items, loading, error, onRetry, columns, g
                     ))}
                     {rowActions && (
                       <td className="px-4 py-2 text-right">
-                        <div className="flex justify-end gap-1">{rowActions(item)}</div>
+                        <div className="flex justify-end gap-2">{rowActions(item)}</div>
                       </td>
                     )}
                   </tr>
@@ -160,7 +160,7 @@ export function AdminTable<T>({ noun, items, loading, error, onRetry, columns, g
                       </div>
                     ))}
                   </dl>
-                  {rowActions && <div className="flex justify-end gap-1 border-t border-border pt-2">{rowActions(item)}</div>}
+                  {rowActions && <div className="flex flex-wrap justify-end gap-2 border-t border-border pt-3">{rowActions(item)}</div>}
                 </Card>
               </motion.li>
             ))}
@@ -176,12 +176,12 @@ export function EditDeleteActions({ label, onEdit, onDelete }: { label: string; 
   return (
     <>
       {onEdit && (
-        <Button variant="ghost" size="icon" aria-label={`Edit ${label}`} title="Edit" onClick={onEdit}>
+        <Button variant="outline" size="icon" aria-label={`Edit ${label}`} title="Edit" onClick={onEdit}>
           <Pencil aria-hidden />
         </Button>
       )}
       {onDelete && (
-        <Button variant="ghost" size="icon" aria-label={`Delete ${label}`} title="Delete" onClick={onDelete} className="text-danger hover:bg-danger-soft">
+        <Button variant="danger-outline" size="icon" aria-label={`Delete ${label}`} title="Delete" onClick={onDelete}>
           <Trash2 aria-hidden />
         </Button>
       )}

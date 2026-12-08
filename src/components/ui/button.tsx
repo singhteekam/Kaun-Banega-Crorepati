@@ -13,9 +13,8 @@ export const buttonVariants = cva(
           'bg-gradient-primary text-primary-foreground shadow-primary hover:-translate-y-0.5 hover:brightness-110 hover:shadow-lift',
         secondary: 'bg-primary-soft text-primary-soft-foreground hover:-translate-y-0.5 hover:shadow-soft',
         outline: 'border border-input bg-card text-foreground shadow-soft hover:-translate-y-0.5 hover:bg-muted',
-        ghost: 'text-foreground hover:bg-muted',
         danger: 'bg-danger text-danger-foreground shadow-soft hover:-translate-y-0.5 hover:brightness-110',
-        'danger-outline': 'border border-danger/40 bg-card text-danger hover:bg-danger-soft',
+        'danger-outline': 'border border-danger/40 bg-card text-danger shadow-soft hover:-translate-y-0.5 hover:bg-danger-soft',
       },
       size: {
         sm: 'min-h-9 px-3 text-sm',

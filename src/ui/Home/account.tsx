@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button, ButtonLink } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { PageHeader, Section } from '@/components/ui/page-header';
+import { CoinWallet } from '@/components/rewards/CoinWallet';
 import { EmptyState, ErrorState } from '@/components/ui/state';
 import { useAsync } from '@/hooks/useAsync';
 import { fetchMyResults } from '@/lib/api';
@@ -88,6 +89,10 @@ export default function MyAccount() {
           <p className="mt-1 text-sm break-all text-muted-foreground">User ID: {user.uid}</p>
         </div>
       </Card>
+
+      <Section title="Coins & rewards" description="Win coins in every game you finish and cash them in once you reach the payout threshold.">
+        <CoinWallet user={user} />
+      </Section>
 
       <Section title="Stats">
         {error ? <ErrorState title="Your stats didn’t load" message={error} onRetry={reload} /> : <PlayerStats stats={data ? computeStats(data, new Date()) : undefined} loading={loading} />}

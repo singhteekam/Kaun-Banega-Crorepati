@@ -4,7 +4,6 @@ import {
   deleteDoc,
   doc,
   getCountFromServer,
-  getDoc,
   getDocs,
   limit,
   orderBy,
@@ -25,7 +24,6 @@ import { localDate, localTime } from '@/lib/stats';
 import {
   adminActivitySchema,
   categorySchema,
-  DEFAULT_REWARD_SETTINGS,
   feedbackSchema,
   gameResultSchema,
   modeSchema,
@@ -33,7 +31,6 @@ import {
   questionDocSchema,
   quizSchema,
   redemptionSchema,
-  rewardSettingsSchema,
   userProfileSchema,
   type AdminActivity,
   type AppSettings,
@@ -258,6 +255,19 @@ export async function deleteQuestions(collectionId: string, ids: string[]): Prom
   }
 }
 
+/** Adds many questions at once. With `replaceExisting`, the bank's current questions are deleted first. */
+export async function importQuestions(collectionId: string, questions: QuestionDoc[], replaceExisting: boolean): Promise<void> {
+  if (replaceExisting) {
+    const existing = await getDocs(collection(db, collectionId));
+    await deleteQuestions(collectionId, existing.docs.map((d) => d.id));
+  }
+  for (let i = 0; i < questions.length; i += BATCH_LIMIT) {
+    const batch = writeBatch(db);
+    for (const question of questions.slice(i, i + BATCH_LIMIT)) batch.set(doc(collection(db, collectionId)), question);
+    await batch.commit();
+  }
+}
+
 /* Modes, levels and unlocks */
 
 export async function listModes(): Promise<Mode[]> {
@@ -282,10 +292,7 @@ export async function addStarterModes(): Promise<void> {
 
 /* Rewards and redemptions */
 
-export async function fetchRewardSettings(): Promise<RewardSettings> {
-  const snapshot = await getDoc(doc(db, COLLECTIONS.settings, REWARDS_DOC_ID));
-  return snapshot.exists() ? rewardSettingsSchema.parse(snapshot.data()) : DEFAULT_REWARD_SETTINGS;
-}
+export { fetchRewardSettings } from '@/lib/api';
 
 export async function saveRewardSettings(settings: RewardSettings): Promise<void> {
   await setDoc(doc(db, COLLECTIONS.settings, REWARDS_DOC_ID), settings);

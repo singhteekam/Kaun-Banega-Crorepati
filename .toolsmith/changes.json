@@ -468,5 +468,43 @@
       "src/ui/Home/about.tsx",
       "src/ui/Home/legal.tsx"
     ]
+  },
+  {
+    "id": "CR-023",
+    "title": "Built: Build and integrate Feature F-002: Add Admin Panel. Description: Where",
+    "description": "I added a way to sign in to the admin panel and replaced the README, which still had the old Flutter starter text, with full documentation. Type-check, build and all 24 tests pass. I haven't tried the sign-in in a browser.\n\n**Signing in to the admin panel**\n- Admins sign in with Google like any player. What makes an account an admin is the `admin` role on it, not a separate password.\n- If you're signed out, opening `/admin` now shows a \"Sign in to the admin panel\" screen with a Google button. Before, it just sent you to the home page. The screen also explains how admin access is given.\n- Accou",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-08T19:10:58.410Z",
+    "affectedFiles": [
+      "README.md",
+      "src/components/admin/AdminTable.tsx",
+      "src/components/admin/FeedbackTab.tsx",
+      "src/components/admin/ImportQuestionsDialog.tsx",
+      "src/components/admin/QuestionsTab.tsx",
+      "src/components/admin/UsersTab.tsx",
+      "src/components/home/HomeHero.tsx",
+      "src/components/rewards/CoinWallet.tsx",
+      "src/components/rewards/RedeemDialog.tsx",
+      "src/components/rewards/redemption-status.ts",
+      "src/components/ui/button.tsx",
+      "src/components/ui/google-logo.tsx",
+      "src/features/admin/components/AdminSidebar.tsx",
+      "src/features/admin/components/AdminSignIn.tsx",
+      "src/features/admin/components/ModeDialog.tsx",
+      "src/features/admin/pages/AdminLayout.tsx",
+      "src/features/admin/pages/ContentPage.tsx",
+      "src/features/admin/pages/RewardsPage.tsx",
+      "src/hooks/useGoogleSignIn.ts",
+      "src/lib/admin-api.ts",
+      "src/lib/api.ts",
+      "src/lib/question-import.ts",
+      "src/lib/starter-questions.ts",
+      "src/lib/types.ts",
+      "src/tests/question_import.test.ts",
+      "src/ui/Home/account.tsx",
+      "src/ui/Home/game_screen.tsx",
+      "src/ui/sign_in_page.tsx"
+    ]
   }
 ]

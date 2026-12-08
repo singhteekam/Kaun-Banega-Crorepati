@@ -129,13 +129,13 @@ export function ModeDialog({ open, editing, nextOrder, onClose, onSave }: {
             <TextField label={`Level ${i + 1}`} placeholder="Hot seat" error={errors.levels?.[i]?.name?.message} {...register(`levels.${i}.name`)} />
             <UnlockFields index={i} control={control} register={register} errors={errors.levels?.[i]} />
             <Button
-              variant="ghost"
+              variant="danger-outline"
               size="icon"
               aria-label={`Remove level ${i + 1}`}
               title="Remove level"
               disabled={levels.fields.length === 1}
               onClick={() => levels.remove(i)}
-              className="justify-self-end text-danger hover:bg-danger-soft sm:mt-6"
+              className="justify-self-end sm:mt-6"
             >
               <Trash2 aria-hidden />
             </Button>

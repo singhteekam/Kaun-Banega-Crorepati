@@ -1,10 +1,8 @@
-import { useEffect } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, ShieldCheck } from 'lucide-react';
+import { useEffect, useRef } from 'react';
+import { ShieldCheck } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router';
 import { Card } from '@/components/ui/card';
-import { ADMIN_GROUPS, ADMIN_SECTIONS, adminHref, sectionForPath } from '@/features/admin/sections';
-import { useAdminNav } from '@/features/admin/stores/adminNav';
+import { ADMIN_GROUPS, ADMIN_SECTIONS, adminHref } from '@/features/admin/sections';
 import { cn } from '@/lib/utils';
 
 function SectionLinks() {
@@ -38,50 +36,55 @@ function SectionLinks() {
   );
 }
 
-/** Admin navigation: a sticky sidebar from 1024px, a collapsible section menu below that. */
-export function AdminSidebar() {
+/** Phones and tablets: every section as an outlined button in one swipeable row; the current one stays in view. */
+function SectionChips() {
   const { pathname } = useLocation();
-  const open = useAdminNav((s) => s.open);
-  const toggle = useAdminNav((s) => s.toggle);
-  const setOpen = useAdminNav((s) => s.setOpen);
-  const current = sectionForPath(pathname);
-  const CurrentIcon = current.icon;
+  const row = useRef<HTMLUListElement>(null);
 
-  useEffect(() => setOpen(false), [pathname, setOpen]);
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  }, [pathname]);
 
   return (
+    <ul ref={row} className="-mx-4 flex snap-x scroll-px-4 gap-2 overflow-x-auto px-4 pt-1 pb-3 [scrollbar-width:thin] sm:-mx-6 sm:scroll-px-6 sm:px-6">
+      {ADMIN_SECTIONS.map(({ path, label, icon: Icon }) => (
+        <li key={path} className="snap-start">
+          <NavLink
+            to={adminHref(path)}
+            end
+            className={({ isActive }) =>
+              cn(
+                'flex min-h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold whitespace-nowrap shadow-soft transition-[transform,background-color,border-color,color] duration-200 active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0',
+                isActive
+                  ? 'border-primary/40 bg-primary-soft text-primary-soft-foreground'
+                  : 'border-input bg-card text-foreground hover:-translate-y-0.5 hover:bg-muted'
+              )
+            }
+          >
+            <Icon aria-hidden />
+            {label}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Admin navigation: a sticky sidebar from 1024px, a row of section buttons below that. */
+export function AdminSidebar() {
+  return (
     <aside className="mb-6 lg:sticky lg:top-24 lg:mb-0 lg:self-start">
-      <Card className="p-2 lg:p-3">
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls="admin-section-links"
-          onClick={toggle}
-          className="flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 text-left text-sm font-semibold transition-colors hover:bg-muted lg:hidden"
-        >
-          <CurrentIcon aria-hidden className="size-[1.1rem] text-primary" />
-          <span className="flex-1">{current.label}</span>
-          <span className="text-xs font-medium text-muted-foreground">All sections</span>
-          <ChevronDown aria-hidden className={cn('size-4 text-muted-foreground transition-transform duration-200', open && 'rotate-180')} />
-        </button>
-        <AnimatePresence initial={false}>
-          {open && (
-            <motion.nav
-              id="admin-section-links"
-              aria-label="Admin sections"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.2, ease: 'easeOut' }}
-              className="overflow-hidden lg:hidden"
-            >
-              <div className="px-1 pt-4 pb-2">
-                <SectionLinks />
-              </div>
-            </motion.nav>
-          )}
-        </AnimatePresence>
-        <nav aria-label="Admin sections" className="hidden lg:block">
+      <nav aria-label="Admin sections" className="lg:hidden">
+        <p className="mb-2 flex items-center gap-2 text-sm font-semibold">
+          <ShieldCheck aria-hidden className="size-4 text-primary" />
+          Admin sections
+          <span className="font-normal text-muted-foreground">· swipe for more</span>
+        </p>
+        <SectionChips />
+      </nav>
+      <Card className="hidden p-3 lg:block">
+        <nav aria-label="Admin sections">
           <p className="mb-4 flex items-center gap-2 px-3 pt-1 text-sm font-semibold">
             <ShieldCheck aria-hidden className="size-4 text-primary" />
             Admin panel

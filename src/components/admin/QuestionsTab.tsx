@@ -1,18 +1,19 @@
 import { useState } from 'react';
-import { CircleHelp, FilterX, Plus, Trash2 } from 'lucide-react';
+import { CircleHelp, FilterX, Plus, Trash2, Upload } from 'lucide-react';
 import { AdminTable, EditDeleteActions } from '@/components/admin/AdminTable';
 import { ConfirmDelete, type PendingDelete } from '@/components/admin/ConfirmDelete';
+import { ImportQuestionsDialog } from '@/components/admin/ImportQuestionsDialog';
 import { QuestionDialog } from '@/components/admin/QuestionDialog';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { SelectField } from '@/components/ui/field';
 import { useAdminResource } from '@/hooks/useAdminResource';
 import { useAsync } from '@/hooks/useAsync';
-import { deleteQuestion, deleteQuestions, listModes, listQuestions, saveQuestion } from '@/lib/admin-api';
+import { deleteQuestion, deleteQuestions, importQuestions, listModes, listQuestions, saveQuestion } from '@/lib/admin-api';
 import { fetchCategories } from '@/lib/api';
 import { ALL_CATEGORIES_ID, categoryLabel } from '@/lib/categories';
 import { formToQuestion, type QuestionForm } from '@/lib/question-form';
-import { DIFFICULTIES, type Difficulty, type Mode, type Question } from '@/lib/types';
+import { DIFFICULTIES, type Difficulty, type Mode, type Question, type QuestionDoc } from '@/lib/types';
 
 const ANY = 'any';
 const UNSET = 'unset';
@@ -40,6 +41,8 @@ function QuestionBank({ collectionId, categoryName, modes, filters, onClearFilte
   const [dialog, setDialog] = useState<{ editing: Question | null } | null>(null);
   const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [importing, setImporting] = useState(false);
+  const existingCount = questions.data?.length ?? 0;
   const filtered = questions.data?.filter((q) => matches(q, filters));
   const selectedShown = (filtered ?? []).filter((q) => selected.has(q.id));
   const filtering = filters.mode !== ANY || filters.difficulty !== ANY;
@@ -67,6 +70,27 @@ function QuestionBank({ collectionId, categoryName, modes, filters, onClearFilte
     });
   };
 
+  const runImport = (docs: QuestionDoc[], replaceExisting: boolean) =>
+    questions.mutate(
+      () => importQuestions(collectionId, docs, replaceExisting),
+      `${docs.length} ${docs.length === 1 ? 'question' : 'questions'} imported`,
+      'Could not import the questions',
+      replaceExisting ? `${categoryName}: replaced ${existingCount} old questions` : categoryName
+    );
+
+  const handleImport = async (docs: QuestionDoc[], replaceExisting: boolean) => {
+    if (!replaceExisting) return runImport(docs, false);
+    setSelected(new Set());
+    setPendingDelete({
+      what: `the ${existingCount} questions in ${categoryName}`,
+      consequence: `They are deleted for good and the ${docs.length} imported questions take their place.`,
+      verb: 'Replace',
+      run: async () => { await runImport(docs, true); },
+    });
+    return true;
+  };
+
+  const importButton = <Button variant="outline" onClick={() => setImporting(true)}><Upload aria-hidden />Import</Button>;
   const newButton = <Button onClick={() => setDialog({ editing: null })}><Plus aria-hidden />New question</Button>;
 
   return (
@@ -85,6 +109,7 @@ function QuestionBank({ collectionId, categoryName, modes, filters, onClearFilte
             {selectedShown.length > 0 && (
               <Button variant="danger-outline" onClick={confirmBulkDelete}><Trash2 aria-hidden />Delete {selectedShown.length} selected</Button>
             )}
+            {importButton}
             {newButton}
           </>
         }
@@ -99,8 +124,13 @@ function QuestionBank({ collectionId, categoryName, modes, filters, onClearFilte
             : {
                 icon: <CircleHelp aria-hidden />,
                 title: `No questions in ${categoryName} yet`,
-                description: 'Players can’t play a category without questions. Add at least 16 for a full game.',
-                action: <Button variant="secondary" onClick={() => setDialog({ editing: null })}><Plus aria-hidden />Add the first question</Button>,
+                description: 'Players can’t play a category without questions. Import a list (or the starter questions), or add them one by one. A full game needs 16.',
+                action: (
+                  <div className="flex flex-wrap justify-center gap-2">
+                    <Button onClick={() => setImporting(true)}><Upload aria-hidden />Import questions</Button>
+                    <Button variant="outline" onClick={() => setDialog({ editing: null })}><Plus aria-hidden />Add one question</Button>
+                  </div>
+                ),
               }
         }
         columns={[
@@ -125,6 +155,15 @@ function QuestionBank({ collectionId, categoryName, modes, filters, onClearFilte
         )}
       />
       <QuestionDialog open={dialog != null} editing={dialog?.editing ?? null} categoryName={categoryName} modes={modes} onClose={() => setDialog(null)} onSave={save} />
+      <ImportQuestionsDialog
+        open={importing}
+        collectionId={collectionId}
+        categoryName={categoryName}
+        existingCount={existingCount}
+        modes={modes}
+        onClose={() => setImporting(false)}
+        onImport={handleImport}
+      />
       <ConfirmDelete pending={pendingDelete} onClose={() => setPendingDelete(null)} />
     </>
   );
