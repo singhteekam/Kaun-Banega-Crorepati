@@ -110,9 +110,13 @@ export const useAuthController = create<AuthControllerState>((set, get) => ({
 }));
 
 // Keep `user` and the admin claim in sync with Firebase Auth (the web restores the session asynchronously).
+// authReady turns true only once the claim is known, so the admin panel never flashes "admins only" to an admin.
 onAuthStateChanged(auth, (user) => {
-  useAuthController.setState({ user, authReady: true });
-  void useAuthController.getState().refreshClaims();
+  useAuthController.setState({ user });
+  void useAuthController
+    .getState()
+    .refreshClaims()
+    .finally(() => useAuthController.setState({ authReady: true }));
 });
 
 /** Equivalent of `AuthController.to`. */

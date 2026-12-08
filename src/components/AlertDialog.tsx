@@ -22,20 +22,23 @@ const WIDTHS = { sm: 'sm:max-w-sm', md: 'sm:max-w-md', lg: 'sm:max-w-2xl' } as c
 export default function AlertDialog({ open, title, description, content, actions, icon, size = 'sm', onDismiss }: AlertDialogProps) {
   const titleId = useId();
   const boxRef = useRef<HTMLDivElement>(null);
+  // Read through a ref so a new onDismiss on every render doesn't re-run the effect and pull focus out of a field.
+  const dismissRef = useRef(onDismiss);
+  dismissRef.current = onDismiss;
 
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     boxRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onDismiss();
+      if (e.key === 'Escape') dismissRef.current();
     };
     window.addEventListener('keydown', onKey);
     return () => {
       window.removeEventListener('keydown', onKey);
       previous?.focus();
     };
-  }, [open, onDismiss]);
+  }, [open]);
 
   return (
     <AnimatePresence>

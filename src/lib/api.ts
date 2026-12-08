@@ -54,7 +54,7 @@ export function parseDocs<S extends z.ZodType>(docs: QueryDocumentSnapshot[], sc
   const parsed: (z.infer<S> & { id: string })[] = [];
   for (const snapshot of docs) {
     const result = schema.safeParse(snapshot.data());
-    if (result.success) parsed.push({ ...(result.data as z.infer<S>), id: snapshot.id });
+    if (result.success) parsed.push({ ...(result.data as object), id: snapshot.id } as z.infer<S> & { id: string });
   }
   return parsed;
 }

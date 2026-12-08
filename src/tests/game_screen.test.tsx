@@ -14,10 +14,17 @@ afterEach(() => {
   useDBController.getState().initializeList();
 });
 
-it('shows the loading state with a Home button when there are no questions', () => {
+it('shows a skeleton while questions load', () => {
+  useDBController.setState({ status: 'loading' });
   const router = createMemoryRouter(routes, { initialEntries: ['/GameScreen'] });
   render(<RouterProvider router={router} />);
-  expect(screen.getByRole('progressbar', { name: 'Loading' })).toBeTruthy();
+  expect(screen.getByRole('status', { name: 'Loading questions' })).toBeTruthy();
+});
+
+it('shows an empty state with a Home button when there is no game', () => {
+  const router = createMemoryRouter(routes, { initialEntries: ['/GameScreen'] });
+  render(<RouterProvider router={router} />);
+  expect(screen.getByRole('heading', { name: 'No game in progress' })).toBeTruthy();
   expect(screen.getByRole('button', { name: 'Home' })).toBeTruthy();
 });
 
@@ -41,9 +48,9 @@ it('shows the question, options, timer and asks before locking an option', () =>
   const router = createMemoryRouter(routes, { initialEntries: ['/GameScreen'] });
   render(<RouterProvider router={router} />);
 
-  expect(screen.getByText('1.Capital of India')).toBeTruthy();
+  expect(screen.getByRole('heading', { name: 'Capital of India' })).toBeTruthy();
   expect(screen.getByRole('timer', { name: '45 seconds left' })).toBeTruthy();
-  expect(screen.getByText('Total: ₹ 0')).toBeTruthy();
+  expect(screen.getByLabelText('Total: ₹ 0')).toBeTruthy();
 
   fireEvent.click(screen.getByRole('button', { name: 'B : Mumbai' }));
   expect(screen.getByRole('heading', { name: 'Lock Option B?' })).toBeTruthy();

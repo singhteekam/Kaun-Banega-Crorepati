@@ -1,0 +1,110 @@
+rules_version = '2';
+
+// Brain Quiz security rules. The admin panel is protected here, not by the UI: every admin write needs the
+// "admin" custom claim on the caller's ID token, which only the setUserRole Cloud Function (or
+// functions/scripts/grant-admin.js) can set. Users.Role is a mirror for display and is never writable by clients.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.token.admin == true;
+    }
+
+    function isAccount(email) {
+      return signedIn() && request.auth.token.email == email;
+    }
+
+    function changes(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function isQuestionBank(bank) {
+      return bank == 'KBC' || bank.matches('KBC-Category-[A-Za-z0-9]+');
+    }
+
+    // Player profiles, keyed by e-mail.
+    match /Users/{email} {
+      allow read: if isAccount(email) || isAdmin();
+      allow create: if (isAccount(email)
+                        && request.resource.data.keys().hasOnly(['Name', 'Email', 'PhotoURL', 'Uid', 'SignIn time'])
+                        && request.resource.data.Email == email
+                        && request.resource.data.Uid == request.auth.uid)
+                    || (isAdmin()
+                        && request.resource.data.keys().hasOnly(['Name', 'Email', 'Role'])
+                        && request.resource.data.Email == email
+                        && request.resource.data.Role == 'user');
+      allow update: if (isAccount(email)
+                        && changes(['Name', 'PhotoURL', 'Uid', 'SignIn time'])
+                        && request.resource.data.Uid == request.auth.uid)
+                    || (isAdmin() && changes(['Name']));
+      allow delete: if isAdmin();
+
+      // Push devices: the FCM token is stored encrypted (src/lib/crypto.ts); only Cloud Functions can decrypt it.
+      match /devices/{deviceId} {
+        allow read: if isAdmin();
+        allow create, update: if isAccount(email)
+                              && request.resource.data.keys().hasOnly(['token', 'userAgent', 'updatedAt'])
+                              && request.resource.data.token.alg == 'RSA-OAEP-256+A256GCM'
+                              && request.resource.data.token.keys().hasOnly(['v', 'alg', 'key', 'iv', 'data']);
+        allow delete: if isAccount(email) || isAdmin();
+      }
+    }
+
+    // Finished games: the leaderboard and player stats.
+    match /KBCResults/{resultId} {
+      allow read: if true;
+      allow create: if signedIn()
+                    && (isAdmin() || request.resource.data.Email == request.auth.token.email)
+                    && request.resource.data.Amount is number
+                    && request.resource.data.Amount >= 0
+                    && request.resource.data.Amount <= 500000000
+                    && request.resource.data.keys().hasOnly(['Name', 'Amount', 'Time', 'Date', 'Email', 'PhotoURL', 'Created', 'Category']);
+      allow update, delete: if isAdmin();
+    }
+
+    // Question banks: "KBC" (mixed) and one "KBC-Category-…" collection per category.
+    match /{bank}/{questionId} {
+      allow read: if isQuestionBank(bank);
+      allow write: if isQuestionBank(bank) && isAdmin();
+    }
+
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin() && categoryId.matches('KBC-Category-[A-Za-z0-9]+');
+    }
+
+    match /quizzes/{quizId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if isAdmin() && settingId == 'app';
+    }
+
+    // Admins queue a push; the sendNotification function delivers it and records the outcome.
+    match /notifications/{notificationId} {
+      allow read, delete: if isAdmin();
+      allow create: if isAdmin()
+                    && request.resource.data.status == 'queued'
+                    && request.resource.data.createdBy == request.auth.token.email
+                    && request.resource.data.title is string && request.resource.data.title.size() <= 60
+                    && request.resource.data.body is string && request.resource.data.body.size() <= 180;
+    }
+
+    // Anyone (guests too) can send feedback; only admins read and triage it.
+    match /Feedback/{feedbackId} {
+      allow create: if request.resource.data.Feedback is string
+                    && request.resource.data.Feedback.size() > 0
+                    && request.resource.data.Feedback.size() <= 2000
+                    && request.resource.data.Status == 'new';
+      allow read, delete: if isAdmin();
+      allow update: if isAdmin() && changes(['Status']);
+    }
+  }
+}
