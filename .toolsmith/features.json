@@ -3,7 +3,7 @@
     "id": "F-001",
     "title": "Build and integrate Feature F-002",
     "description": "Both fixes are in. Type-check, all 20 tests (including new ones for the URL redirects) and the production build pass. I haven't looked at the screens in a browser, so the new dark theme hasn't been checked by eye yet. **Lowercase URLs** - Every page address is now lowercase with hyphens: | Old | New | |---|---| | `/HomePage` | `/home` | | `/SignInPage` | `/sign-in` | | `/MyAccount` | `/account` | ",
-    "status": "in-progress",
+    "status": "done",
     "files": [
       "debug-e2e/blank.spec.ts",
       "functions/index.js",
@@ -34,6 +34,14 @@
       "src/ui/homepage.tsx",
       "src/ui/sign_in_page.tsx",
       "src/ui/splash_screen.tsx"
-    ]
+    ],
+    "completedAt": "2026-12-08T14:39:34.533Z"
+  },
+  {
+    "id": "F-002",
+    "title": "Add Admin Panel",
+    "description": "Where and access:\n- New route /admin, shown only to users with an admin role (Firebase custom claim or role field); others are redirected home.\n- Sidebar layout under an organized src/features/admin folder (pages, components, hooks, stores).\nSections:\n- Dashboard: animated charts (e.g. Recharts) for users, quizzes played, coins earned and redeemed, activity over time.\n- Users: search, view, edit role, ban/unban, adjust coins.\n- Questions: list, add, edit, delete, filter by category, mode and difficulty; bulk delete existing questions.\n- Modes, levels and unlocks: create and edit modes and unlock rules.\n- Rewards: set coin values, redeem threshold, approve redemptions.\n- Activity log: recent user and admin actions.\n- Content: edit Privacy Policy and Terms (shown in-app, contact singhteekam.in@gmail.com).\nBehaviour:\n- All changes write to Firestore, validated with zod and react-hook-form; confirm before deletes.\nStates:\n- Skeleton loaders, empty messages per table, error toasts with retry.",
+    "status": "planned",
+    "createdAt": "2026-12-08T17:55:27.390Z"
   }
 ]
