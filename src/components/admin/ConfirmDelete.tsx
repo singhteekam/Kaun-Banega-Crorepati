@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Trash2, type LucideIcon } from 'lucide-react';
 import AlertDialog from '@/components/AlertDialog';
 import { Button } from '@/components/ui/button';
 
@@ -8,11 +8,16 @@ export interface PendingDelete {
   what: string;
   consequence: string;
   run: () => Promise<void>;
+  /** The verb on the title and button for other destructive actions ("Ban"). Defaults to "Delete". */
+  verb?: string;
+  icon?: LucideIcon;
 }
 
-/** "Delete …?" confirmation; keeps itself open (with a spinner) until the delete finishes. */
+/** "Delete …?" confirmation; keeps itself open (with a spinner) until the action finishes. */
 export function ConfirmDelete({ pending, onClose }: { pending: PendingDelete | null; onClose: () => void }) {
   const [busy, setBusy] = useState(false);
+  const verb = pending?.verb ?? 'Delete';
+  const Icon = pending?.icon ?? Trash2;
 
   const confirm = async () => {
     if (!pending || busy) return;
@@ -28,8 +33,8 @@ export function ConfirmDelete({ pending, onClose }: { pending: PendingDelete | n
   return (
     <AlertDialog
       open={pending != null}
-      icon={<Trash2 aria-hidden />}
-      title={`Delete ${pending?.what ?? ''}?`}
+      icon={<Icon aria-hidden />}
+      title={`${verb} ${pending?.what ?? ''}?`}
       description={pending?.consequence}
       onDismiss={busy ? () => undefined : onClose}
       actions={
@@ -38,8 +43,8 @@ export function ConfirmDelete({ pending, onClose }: { pending: PendingDelete | n
             Cancel
           </Button>
           <Button variant="danger" loading={busy} onClick={() => void confirm()}>
-            {!busy && <Trash2 aria-hidden />}
-            Delete
+            {!busy && <Icon aria-hidden />}
+            {verb}
           </Button>
         </>
       }

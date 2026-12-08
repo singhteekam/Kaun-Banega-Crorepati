@@ -71,6 +71,53 @@ export const deleteUserAccount = onCall(async (request) => {
   return { ok: true };
 });
 
+/** Bans (disables the sign-in account and signs it out everywhere) or unbans a player; mirrors it to Users/{email}.Banned. */
+export const setUserBanned = onCall(async (request) => {
+  const callerEmail = requireAdmin(request);
+  const email = requireEmail(request.data?.email);
+  const banned = request.data?.banned;
+  if (typeof banned !== 'boolean') throw new HttpsError('invalid-argument', 'Say whether to ban or unban the player.');
+  if (email === callerEmail) throw new HttpsError('failed-precondition', 'You can’t ban your own account.');
+
+  const user = await authUserByEmail(email);
+  if (user) {
+    await getAuth().updateUser(user.uid, { disabled: banned });
+    if (banned) await getAuth().revokeRefreshTokens(user.uid);
+  }
+  await db.collection('Users').doc(email).set({ Banned: banned }, { merge: true });
+  logger.info(banned ? 'User banned' : 'User unbanned', { email, by: callerEmail });
+  return { ok: true };
+});
+
+// Prize ladder of the game (src/utils/data.ts) and the reward defaults (src/lib/types.ts → DEFAULT_REWARD_SETTINGS).
+const PRIZES = [1000, 2000, 5000, 10000, 20000, 40000, 80000, 160000, 320000, 640000, 1250000, 2500000, 5000000, 10000000, 100000000, 500000000];
+const DEFAULT_REWARDS = { coinsPerGame: 10, coinsPerCorrectAnswer: 5 };
+const wholeOr = (value, fallback) => (Number.isInteger(value) && value >= 0 ? value : fallback);
+
+/** Gives coins for every finished game of a signed-in, not-banned player, using the values in settings/rewards. */
+export const awardCoins = onDocumentCreated('KBCResults/{resultId}', async (event) => {
+  const snapshot = event.data;
+  if (!snapshot) return;
+  const { Email: email, Amount: amount } = snapshot.data();
+  if (typeof email !== 'string' || typeof amount !== 'number') return;
+
+  const userRef = db.collection('Users').doc(email);
+  const [profile, settings] = await Promise.all([userRef.get(), db.collection('settings').doc('rewards').get()]);
+  if (!profile.exists || profile.get('Banned') === true) return;
+
+  const rewards = settings.data() ?? {};
+  const correctAnswers = PRIZES.filter((prize) => prize <= amount).length;
+  const coins =
+    wholeOr(rewards.coinsPerGame, DEFAULT_REWARDS.coinsPerGame) +
+    correctAnswers * wholeOr(rewards.coinsPerCorrectAnswer, DEFAULT_REWARDS.coinsPerCorrectAnswer);
+  if (coins <= 0) return;
+
+  const batch = db.batch();
+  batch.update(userRef, { Coins: FieldValue.increment(coins), CoinsEarned: FieldValue.increment(coins) });
+  batch.update(snapshot.ref, { Coins: coins });
+  await batch.commit();
+});
+
 /** Delivers a notification queued by an admin to every opted-in device (or one player's devices). */
 export const sendNotification = onDocumentCreated(
   { document: 'notifications/{notificationId}', secrets: [ENCRYPTION_PRIVATE_KEY] },

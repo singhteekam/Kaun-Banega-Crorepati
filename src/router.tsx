@@ -1,7 +1,9 @@
 import { Navigate, type RouteObject } from 'react-router';
 import App from './App';
 import AppShell from '@/components/layout/AppShell';
+import { adminRoute } from '@/features/admin/routes';
 import { LEGACY_REDIRECTS, ROUTES } from '@/lib/navigation';
+import LegalPage from '@/ui/Home/legal';
 import About from '@/ui/Home/about';
 import MyAccount from '@/ui/Home/account';
 import ChooseCategory from '@/ui/Home/choose_category';
@@ -41,8 +43,9 @@ export const routes: RouteObject[] = [
           { path: ROUTES.myResults, Component: MyResults },
           { path: ROUTES.leaderboard, Component: Results },
           { path: ROUTES.settings, Component: Settings },
-          // Loaded on demand so players never download the admin code. Access is enforced by Firestore rules.
-          { path: ROUTES.admin, lazy: async () => ({ Component: (await import('@/ui/admin/AdminPage')).default }) },
+          { path: ROUTES.privacy, element: <LegalPage kind="privacy" /> },
+          { path: ROUTES.terms, element: <LegalPage kind="terms" /> },
+          adminRoute,
           ...legacyRoutes,
           { path: '*', element: <Navigate to={ROUTES.home} replace /> },
         ],

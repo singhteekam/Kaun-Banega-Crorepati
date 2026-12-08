@@ -11,14 +11,15 @@ import {
   questionToForm,
   type QuestionForm,
 } from '@/lib/question-form';
-import type { Question } from '@/lib/types';
+import { DIFFICULTIES, type Mode, type Question } from '@/lib/types';
 
 const OPTION_CHOICES = OPTION_KEYS.map((key, i) => ({ value: key, label: `Option ${OPTION_LETTERS[i]}` }));
 
-export function QuestionDialog({ open, editing, categoryName, onClose, onSave }: {
+export function QuestionDialog({ open, editing, categoryName, modes, onClose, onSave }: {
   open: boolean;
   editing: Question | null;
   categoryName: string;
+  modes: Mode[];
   onClose: () => void;
   onSave: (values: QuestionForm) => Promise<boolean>;
 }) {
@@ -55,6 +56,21 @@ export function QuestionDialog({ open, editing, categoryName, onClose, onSave }:
       <div className="grid gap-4 sm:grid-cols-2">
         <SelectField label="Correct answer" options={OPTION_CHOICES} error={errors.correct?.message} {...register('correct')} />
         <SelectField label="Wrong option kept by 50:50" options={OPTION_CHOICES} error={errors.keep?.message} {...register('keep')} />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <SelectField
+          label="Mode"
+          options={[{ value: '', label: 'Any mode' }, ...modes.map((m) => ({ value: m.id, label: m.name }))]}
+          hint={modes.length === 0 ? 'Create modes in Modes & unlocks to tag questions.' : undefined}
+          error={errors.mode?.message}
+          {...register('mode')}
+        />
+        <SelectField
+          label="Difficulty"
+          options={[{ value: '', label: 'Not rated' }, ...DIFFICULTIES.map((d) => ({ value: d, label: d }))]}
+          error={errors.difficulty?.message}
+          {...register('difficulty')}
+        />
       </div>
       <fieldset className="flex flex-col gap-3">
         <legend className="text-sm font-medium">Audience poll (%)</legend>

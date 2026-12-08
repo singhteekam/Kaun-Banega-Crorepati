@@ -1,8 +1,9 @@
 import { z } from 'zod';
-import type { Question, QuestionDoc } from '@/lib/types';
+import { DIFFICULTIES, type Question, type QuestionDoc } from '@/lib/types';
 
 // The admin question form, and its conversion to and from the stored question document
 // (option1-4, answer = the correct option's text, ff1-4 = options left after 50:50, ap1-4 = audience poll %).
+// Mode (a mode id) and difficulty are optional tags: "" means "not set" and is not stored.
 
 export const OPTION_KEYS = ['1', '2', '3', '4'] as const;
 export const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
@@ -19,6 +20,8 @@ export const questionFormSchema = z
     option4: option,
     correct: z.enum(OPTION_KEYS),
     keep: z.enum(OPTION_KEYS),
+    mode: z.string(),
+    difficulty: z.enum(['', ...DIFFICULTIES]),
     ap1: percent,
     ap2: percent,
     ap3: percent,
@@ -43,6 +46,8 @@ export const EMPTY_QUESTION_FORM: QuestionForm = {
   option4: '',
   correct: '1',
   keep: '2',
+  mode: '',
+  difficulty: '',
   ap1: 55,
   ap2: 20,
   ap3: 15,
@@ -63,6 +68,8 @@ export function questionToForm(q: Question): QuestionForm {
     option4: q.option4,
     correct: OPTION_KEYS[correctIndex],
     keep: OPTION_KEYS[keepIndex],
+    mode: q.mode ?? '',
+    difficulty: q.difficulty ?? '',
     ap1: q.ap1,
     ap2: q.ap2,
     ap3: q.ap3,
@@ -89,5 +96,7 @@ export function formToQuestion(form: QuestionForm): QuestionDoc {
     ap2: form.ap2,
     ap3: form.ap3,
     ap4: form.ap4,
+    ...(form.mode ? { mode: form.mode } : {}),
+    ...(form.difficulty ? { difficulty: form.difficulty } : {}),
   };
 }

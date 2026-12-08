@@ -3,35 +3,52 @@ import {
   collection,
   deleteDoc,
   doc,
+  getCountFromServer,
+  getDoc,
   getDocs,
   limit,
   orderBy,
   query,
+  runTransaction,
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
   writeBatch,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
-import { COLLECTIONS, fetchRecentResults, parseDocs, SETTINGS_DOC_ID } from '@/lib/api';
+import { COLLECTIONS, CONTENT_DOC_ID, fetchRecentResults, parseDocs, REWARDS_DOC_ID, SETTINGS_DOC_ID } from '@/lib/api';
 import { CATEGORY_PREFIX, DEFAULT_CATEGORIES } from '@/lib/categories';
-import { db, functions } from '@/lib/firebase';
+import { auth, db, functions } from '@/lib/firebase';
+import { STARTER_MODES } from '@/lib/modes';
 import { localDate, localTime } from '@/lib/stats';
 import {
+  adminActivitySchema,
   categorySchema,
+  DEFAULT_REWARD_SETTINGS,
   feedbackSchema,
+  gameResultSchema,
+  modeSchema,
   notificationSchema,
   questionDocSchema,
   quizSchema,
+  redemptionSchema,
+  rewardSettingsSchema,
   userProfileSchema,
+  type AdminActivity,
   type AppSettings,
   type Category,
   type Feedback,
   type GameResult,
+  type LegalContent,
+  type Mode,
   type PushNotification,
   type Question,
   type QuestionDoc,
   type Quiz,
+  type Redemption,
+  type RedemptionStatus,
+  type RewardSettings,
   type Role,
   type UserProfile,
 } from '@/lib/types';
@@ -192,4 +209,129 @@ export async function deleteFeedback(id: string): Promise<void> {
 
 export async function saveAppSettings(settings: AppSettings): Promise<void> {
   await setDoc(doc(db, COLLECTIONS.settings, SETTINGS_DOC_ID), settings);
+}
+
+/* Activity log: one entry per successful admin write (see useAdminResource). */
+
+export async function logAdminAction(action: string, detail: string): Promise<void> {
+  await addDoc(collection(db, COLLECTIONS.activity), {
+    actor: auth.currentUser?.email ?? 'unknown',
+    action,
+    detail,
+    createdAt: serverTimestamp(),
+  });
+}
+
+export async function listAdminActivity(max = 200): Promise<AdminActivity[]> {
+  const snapshot = await getDocs(query(collection(db, COLLECTIONS.activity), orderBy('createdAt', 'desc'), limit(max)));
+  return parseDocs(snapshot.docs, adminActivitySchema);
+}
+
+/* Bans and coins */
+
+/** Disables (or re-enables) the sign-in account and mirrors it to Users/{email}.Banned (functions/index.js → setUserBanned). */
+export async function setUserBanned(email: string, banned: boolean): Promise<void> {
+  await httpsCallable<{ email: string; banned: boolean }, { ok: true }>(functions, 'setUserBanned')({ email, banned });
+}
+
+/** Adds (or with a negative change, removes) coins. The balance can't go below zero. */
+export async function adjustUserCoins(email: string, change: number): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const ref = doc(db, COLLECTIONS.users, email);
+    const snapshot = await tx.get(ref);
+    if (!snapshot.exists()) throw new Error(`${email} no longer has a profile.`);
+    const balance = userProfileSchema.parse(snapshot.data()).Coins;
+    if (balance + change < 0) throw new Error(`${email} has only ${balance.toLocaleString('en-IN')} coins, so you can remove at most that many.`);
+    tx.update(ref, { Coins: balance + change });
+  });
+}
+
+/* Questions: bulk delete */
+
+const BATCH_LIMIT = 450;
+
+export async function deleteQuestions(collectionId: string, ids: string[]): Promise<void> {
+  for (let i = 0; i < ids.length; i += BATCH_LIMIT) {
+    const batch = writeBatch(db);
+    for (const id of ids.slice(i, i + BATCH_LIMIT)) batch.delete(doc(db, collectionId, id));
+    await batch.commit();
+  }
+}
+
+/* Modes, levels and unlocks */
+
+export async function listModes(): Promise<Mode[]> {
+  const snapshot = await getDocs(collection(db, COLLECTIONS.modes));
+  return parseDocs(snapshot.docs, modeSchema).sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
+}
+
+export async function saveMode(mode: Omit<Mode, 'id'>, id?: string): Promise<void> {
+  if (id) await setDoc(doc(db, COLLECTIONS.modes, id), mode);
+  else await addDoc(collection(db, COLLECTIONS.modes), mode);
+}
+
+export async function deleteMode(id: string): Promise<void> {
+  await deleteDoc(doc(db, COLLECTIONS.modes, id));
+}
+
+export async function addStarterModes(): Promise<void> {
+  const batch = writeBatch(db);
+  for (const mode of STARTER_MODES) batch.set(doc(collection(db, COLLECTIONS.modes)), mode);
+  await batch.commit();
+}
+
+/* Rewards and redemptions */
+
+export async function fetchRewardSettings(): Promise<RewardSettings> {
+  const snapshot = await getDoc(doc(db, COLLECTIONS.settings, REWARDS_DOC_ID));
+  return snapshot.exists() ? rewardSettingsSchema.parse(snapshot.data()) : DEFAULT_REWARD_SETTINGS;
+}
+
+export async function saveRewardSettings(settings: RewardSettings): Promise<void> {
+  await setDoc(doc(db, COLLECTIONS.settings, REWARDS_DOC_ID), settings);
+}
+
+export async function listRedemptions(max = 500): Promise<Redemption[]> {
+  const snapshot = await getDocs(query(collection(db, COLLECTIONS.redemptions), orderBy('createdAt', 'desc'), limit(max)));
+  return parseDocs(snapshot.docs, redemptionSchema);
+}
+
+/** Approving takes the coins from the player's balance in the same transaction; rejecting leaves the balance alone. */
+export async function reviewRedemption(redemption: Redemption, status: Exclude<RedemptionStatus, 'pending'>): Promise<void> {
+  await runTransaction(db, async (tx) => {
+    const ref = doc(db, COLLECTIONS.redemptions, redemption.id);
+    const current = await tx.get(ref);
+    if (!current.exists() || current.get('status') !== 'pending') throw new Error('Another admin already reviewed this request.');
+    const review = { status, reviewedAt: serverTimestamp(), reviewedBy: auth.currentUser?.email ?? 'unknown' };
+    if (status === 'approved') {
+      const userRef = doc(db, COLLECTIONS.users, redemption.email);
+      const userSnapshot = await tx.get(userRef);
+      if (!userSnapshot.exists()) throw new Error(`${redemption.email} no longer has a profile.`);
+      const user = userProfileSchema.parse(userSnapshot.data());
+      if (user.Coins < redemption.coins) {
+        throw new Error(`${user.Name ?? redemption.email} has ${user.Coins.toLocaleString('en-IN')} coins but asked for ${redemption.coins.toLocaleString('en-IN')}. Reject it instead.`);
+      }
+      tx.update(userRef, { Coins: user.Coins - redemption.coins, CoinsRedeemed: user.CoinsRedeemed + redemption.coins });
+    }
+    tx.update(ref, review);
+  });
+}
+
+/* Content: Privacy Policy and Terms */
+
+export async function saveLegalContent(content: Omit<LegalContent, 'updatedAt'>): Promise<void> {
+  await setDoc(doc(db, COLLECTIONS.settings, CONTENT_DOC_ID), { ...content, updatedAt: serverTimestamp() });
+}
+
+/* Dashboard */
+
+export async function countResults(): Promise<number> {
+  const snapshot = await getCountFromServer(collection(db, COLLECTIONS.results));
+  return snapshot.data().count;
+}
+
+/** Every game since `since` (oldest first), for the activity charts. */
+export async function listResultsSince(since: Date): Promise<GameResult[]> {
+  const snapshot = await getDocs(query(collection(db, COLLECTIONS.results), where('Created', '>=', since), orderBy('Created', 'asc')));
+  return parseDocs(snapshot.docs, gameResultSchema);
 }

@@ -1,8 +1,10 @@
-import { Brain, Copyright, ExternalLink, FileText, Mail, ShieldCheck } from 'lucide-react';
+import { Brain, ChevronRight, Copyright, FileText, Mail, ShieldCheck } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { Link } from 'react-router';
 import { Card } from '@/components/ui/card';
 import { PageHeader } from '@/components/ui/page-header';
 import { ASSETS } from '@/lib/assets';
+import { ROUTES } from '@/lib/navigation';
 
 function InfoRow({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
@@ -16,14 +18,14 @@ function InfoRow({ icon, title, children }: { icon: ReactNode; title: string; ch
   );
 }
 
-function LinkCard({ href, title, icon }: { href: string; title: string; icon: ReactNode }) {
+function LinkCard({ to, title, icon }: { to: string; title: string; icon: ReactNode }) {
   return (
     <Card interactive>
-      <a href={href} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center gap-3 rounded-2xl px-5 py-4 font-medium [&_svg]:size-5">
+      <Link to={to} className="flex min-h-14 items-center gap-3 rounded-2xl px-5 py-4 font-medium [&_svg]:size-5">
         <span className="text-primary">{icon}</span>
         <span className="flex-1">{title}</span>
-        <ExternalLink aria-hidden className="text-muted-foreground" />
-      </a>
+        <ChevronRight aria-hidden className="text-muted-foreground" />
+      </Link>
     </Card>
   );
 }
@@ -55,8 +57,8 @@ export default function About() {
       </Card>
       <h2 className="mt-10 mb-3 text-lg font-semibold">Legal</h2>
       <div className="flex flex-col gap-3">
-        <LinkCard href="http://brainquiz.singhteekam.in/privacypolicy" title="Privacy Policy" icon={<ShieldCheck aria-hidden />} />
-        <LinkCard href="http://brainquiz.singhteekam.in/termsandconditions" title="Terms and Conditions" icon={<FileText aria-hidden />} />
+        <LinkCard to={ROUTES.privacy} title="Privacy Policy" icon={<ShieldCheck aria-hidden />} />
+        <LinkCard to={ROUTES.terms} title="Terms and Conditions" icon={<FileText aria-hidden />} />
       </div>
     </div>
   );

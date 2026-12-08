@@ -16,6 +16,7 @@ import {
 } from 'firebase/firestore';
 import type { z } from 'zod';
 import { DEFAULT_CATEGORIES } from '@/lib/categories';
+import { DEFAULT_LEGAL_CONTENT } from '@/lib/legal';
 import { db } from '@/lib/firebase';
 import { localDate, localTime } from '@/lib/stats';
 import {
@@ -23,11 +24,13 @@ import {
   categorySchema,
   DEFAULT_APP_SETTINGS,
   gameResultSchema,
+  legalContentSchema,
   questionDocSchema,
   quizSchema,
   type AppSettings,
   type Category,
   type GameResult,
+  type LegalContent,
   type Question,
   type Quiz,
 } from '@/lib/types';
@@ -45,9 +48,14 @@ export const COLLECTIONS = {
   quizzes: 'quizzes',
   notifications: 'notifications',
   settings: 'settings',
+  modes: 'modes',
+  redemptions: 'redemptions',
+  activity: 'activity',
 } as const;
 
 export const SETTINGS_DOC_ID = 'app';
+export const REWARDS_DOC_ID = 'rewards';
+export const CONTENT_DOC_ID = 'content';
 
 /** Parses each document with the schema and skips (instead of crashing on) malformed ones. */
 export function parseDocs<S extends z.ZodType>(docs: QueryDocumentSnapshot[], schema: S): (z.infer<S> & { id: string })[] {
@@ -80,6 +88,14 @@ export async function fetchAppSettings(): Promise<AppSettings> {
   if (!snapshot.exists()) return DEFAULT_APP_SETTINGS;
   const parsed = appSettingsSchema.safeParse(snapshot.data());
   return parsed.success ? parsed.data : DEFAULT_APP_SETTINGS;
+}
+
+/** Privacy Policy, Terms and contact e-mail; the built-in text until an admin saves their own. */
+export async function fetchLegalContent(): Promise<LegalContent> {
+  const snapshot = await getDoc(doc(db, COLLECTIONS.settings, CONTENT_DOC_ID));
+  if (!snapshot.exists()) return DEFAULT_LEGAL_CONTENT;
+  const parsed = legalContentSchema.safeParse(snapshot.data());
+  return parsed.success ? parsed.data : DEFAULT_LEGAL_CONTENT;
 }
 
 /** The latest games of every player (newest first). */

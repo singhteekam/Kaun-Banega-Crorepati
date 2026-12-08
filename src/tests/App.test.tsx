@@ -20,9 +20,9 @@ it('renders the About page', () => {
   render(<RouterProvider router={router} />);
   expect(screen.getByRole('heading', { name: 'About' })).toBeTruthy();
   expect(screen.getByText('imteekam@gmail.com')).toBeTruthy();
-  expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe(
-    'http://brainquiz.singhteekam.in/privacypolicy'
-  );
+  // The Privacy Policy and Terms are shown in-app (edited in Admin → Content).
+  expect(screen.getByRole('link', { name: 'Privacy Policy' }).getAttribute('href')).toBe('/privacy');
+  expect(screen.getByRole('link', { name: 'Terms and Conditions' }).getAttribute('href')).toBe('/terms');
 });
 
 it.each([

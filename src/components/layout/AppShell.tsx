@@ -47,7 +47,8 @@ export default function AppShell() {
       <AnimatePresence mode="wait" initial={false}>
         <motion.main
           id="main"
-          key={location.pathname}
+          // Keyed by the first path segment: pages fade in, while admin sections (/admin/…) animate inside their own layout.
+          key={location.pathname.split('/')[1]}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}

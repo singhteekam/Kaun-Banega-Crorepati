@@ -1,4 +1,4 @@
-import { ChartColumn, Gamepad2, House, Info, MessageSquare, Settings, ShieldCheck, Trophy, User, type LucideIcon } from 'lucide-react';
+import { ChartColumn, FileText, Gamepad2, House, Info, MessageSquare, Settings, ShieldCheck, Trophy, User, type LucideIcon } from 'lucide-react';
 
 /** Every page path in the app: lowercase and hyphenated. Links, redirects and the router all use these. */
 export const ROUTES = {
@@ -14,6 +14,8 @@ export const ROUTES = {
   leaderboard: '/leaderboard',
   settings: '/settings',
   admin: '/admin',
+  privacy: '/privacy',
+  terms: '/terms',
 } as const;
 
 /** Old mixed-case paths (from the original app and earlier links) mapped to their new path. */
@@ -52,6 +54,8 @@ export const FOOTER_LINKS: NavItem[] = [
   { to: ROUTES.account, label: 'Account', icon: User },
   { to: ROUTES.about, label: 'About', icon: Info },
   { to: ROUTES.feedback, label: 'Feedback', icon: MessageSquare },
+  { to: ROUTES.privacy, label: 'Privacy', icon: ShieldCheck },
+  { to: ROUTES.terms, label: 'Terms', icon: FileText },
 ];
 
 export const visibleNavItems = (isAdmin: boolean) => NAV_ITEMS.filter((item) => !item.adminOnly || isAdmin);

@@ -37,10 +37,14 @@ service cloud.firestore {
                         && request.resource.data.keys().hasOnly(['Name', 'Email', 'Role'])
                         && request.resource.data.Email == email
                         && request.resource.data.Role == 'user');
+      // Admins rename players and adjust coins; Role and Banned are written only by Cloud Functions.
       allow update: if (isAccount(email)
                         && changes(['Name', 'PhotoURL', 'Uid', 'SignIn time'])
                         && request.resource.data.Uid == request.auth.uid)
-                    || (isAdmin() && changes(['Name']));
+                    || (isAdmin()
+                        && changes(['Name', 'Coins', 'CoinsRedeemed'])
+                        && request.resource.data.get('Coins', 0) is int
+                        && request.resource.data.get('Coins', 0) >= 0);
       allow delete: if isAdmin();
 
       // Push devices: the FCM token is stored encrypted (src/lib/crypto.ts); only Cloud Functions can decrypt it.
@@ -82,9 +86,40 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // "app" (announcement, daily challenge), "rewards" (coin values) and "content" (Privacy Policy and Terms).
     match /settings/{settingId} {
       allow read: if true;
-      allow write: if isAdmin() && settingId == 'app';
+      allow write: if isAdmin() && settingId in ['app', 'rewards', 'content'];
+    }
+
+    // Ways to play, their levels and unlock rules.
+    match /modes/{modeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Players ask to cash in coins; admins approve or reject once (the coins move in the same transaction).
+    match /redemptions/{redemptionId} {
+      allow read: if isAdmin() || (signedIn() && resource.data.email == request.auth.token.email);
+      allow create: if signedIn()
+                    && request.resource.data.keys().hasOnly(['email', 'name', 'coins', 'reward', 'status', 'createdAt'])
+                    && request.resource.data.email == request.auth.token.email
+                    && request.resource.data.status == 'pending'
+                    && request.resource.data.coins is int
+                    && request.resource.data.coins > 0;
+      allow update: if isAdmin()
+                    && resource.data.status == 'pending'
+                    && request.resource.data.status in ['approved', 'rejected']
+                    && changes(['status', 'reviewedAt', 'reviewedBy'])
+                    && request.resource.data.reviewedBy == request.auth.token.email;
+    }
+
+    // The admin activity log: append-only, written by the admin who made the change.
+    match /activity/{entryId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin()
+                    && request.resource.data.keys().hasOnly(['actor', 'action', 'detail', 'createdAt'])
+                    && request.resource.data.actor == request.auth.token.email;
     }
 
     // Admins queue a push; the sendNotification function delivers it and records the outcome.
