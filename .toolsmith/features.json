@@ -3,7 +3,7 @@
     "id": "F-001",
     "title": "Build and integrate Feature F-002",
     "description": "I added a way to sign in to the admin panel and replaced the README, which still had the old Flutter starter text, with full documentation. Type-check, build and all 24 tests pass. I haven't tried the sign-in in a browser. **Signing in to the admin panel** - Admins sign in with Google like any player. What makes an account an admin is the `admin` role on it, not a separate password. - If you're si",
-    "status": "in-progress",
+    "status": "done",
     "files": [
       "README.md",
       "src/components/admin/AdminTable.tsx",
@@ -33,6 +33,14 @@
       "src/ui/Home/account.tsx",
       "src/ui/Home/game_screen.tsx",
       "src/ui/sign_in_page.tsx"
-    ]
+    ],
+    "completedAt": "2026-12-08T19:11:19.594Z"
+  },
+  {
+    "id": "F-002",
+    "title": "Email and password sign up with OTP",
+    "description": "Where it appears:\n- New Sign Up page reachable from the Login page via a \"Sign up with email\" link.\n\nWhat it shows:\n- Fields: Email, Password, Confirm password; button \"Send OTP\".\n- Step 2: 6-digit OTP input, buttons \"Verify & Create Account\" and \"Resend OTP\" (60s cooldown).\n\nBehaviour and rules:\n- Validate with zod and react-hook-form; invalid email shows toast \"Invalid email address\".\n- Password at least 8 characters and must match confirm.\n- OTP sent to the registered email id, expires in 10 minutes, max 5 attempts.\n- On success create Firebase Auth user and redirect to home.\n\nAdmin configuration:\n- Sender email and SMTP credentials set by admin via Firebase Functions environment config, never exposed to the client.\n\nData/API:\n- Cloud Functions sendOtp and verifyOtp; OTP hashes stored in Firestore.\n\nStates:\n- Loading spinners on buttons; error toasts for expired, wrong OTP, email already in use, send failure.\n\nGuides:\n- Add setup steps for sender email and deployment to README.md and in the reply.",
+    "status": "planned",
+    "createdAt": "2026-12-09T19:38:58.554Z"
   }
 ]
