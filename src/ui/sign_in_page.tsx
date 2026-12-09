@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
-import { Gamepad2, ShieldCheck, Trophy, Zap } from 'lucide-react';
-import { useNavigate } from 'react-router';
+import { Gamepad2, Mail, ShieldCheck, Trophy, Zap } from 'lucide-react';
+import { Link, useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { GoogleLogo } from '@/components/ui/google-logo';
@@ -45,6 +45,16 @@ export default function SignInPage() {
               <Gamepad2 aria-hidden />
               Play as Guest
             </Button>
+            <p className="flex flex-wrap items-center justify-center gap-x-1 text-sm text-muted-foreground">
+              New here?
+              <Link
+                to={ROUTES.signUp}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-1 font-semibold text-primary underline-offset-4 transition-colors duration-150 hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              >
+                <Mail aria-hidden className="size-4" />
+                Sign up with email
+              </Link>
+            </p>
             <ul className="mt-4 flex flex-col gap-3">
               {PERKS.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-3 text-sm text-muted-foreground">

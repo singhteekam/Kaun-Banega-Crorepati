@@ -15,6 +15,7 @@ import Results from '@/ui/Home/results';
 import Settings from '@/ui/Home/settings';
 import HomePage from '@/ui/homepage';
 import SignInPage from '@/ui/sign_in_page';
+import SignUpPage from '@/ui/sign_up_page';
 import FirstScreen from '@/ui/splash_screen';
 
 // App lowercases any mixed-case URL first, then the old page names redirect to their new path.
@@ -34,6 +35,7 @@ export const routes: RouteObject[] = [
         children: [
           { path: ROUTES.home, Component: HomePage },
           { path: ROUTES.signIn, Component: SignInPage },
+          { path: ROUTES.signUp, Component: SignUpPage },
           { path: ROUTES.about, Component: About },
           { path: ROUTES.account, Component: MyAccount },
           { path: ROUTES.chooseCategory, Component: ChooseCategory },

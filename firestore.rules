@@ -132,6 +132,11 @@ service cloud.firestore {
                     && request.resource.data.body is string && request.resource.data.body.size() <= 180;
     }
 
+    // Hashed sign-up codes: only the sendOtp / verifyOtp Cloud Functions read and write them.
+    match /emailOtps/{email} {
+      allow read, write: if false;
+    }
+
     // Anyone (guests too) can send feedback; only admins read and triage it.
     match /Feedback/{feedbackId} {
       allow create: if request.resource.data.Feedback is string

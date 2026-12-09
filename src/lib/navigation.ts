@@ -4,6 +4,7 @@ import { ChartColumn, FileText, Gamepad2, House, Info, MessageSquare, Settings, 
 export const ROUTES = {
   home: '/home',
   signIn: '/sign-in',
+  signUp: '/sign-up',
   about: '/about',
   account: '/account',
   chooseCategory: '/choose-category',

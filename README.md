@@ -1,6 +1,6 @@
 # Brain Quiz
 
-A quiz game for the browser: pick a category, answer questions against the clock, win coins and climb the leaderboard. Players sign in with Google to keep their results; guests can play without an account. Admins manage players, questions, modes, rewards and in-app content from the admin panel at `/admin`.
+A quiz game for the browser: pick a category, answer questions against the clock, win coins and climb the leaderboard. Players sign in with Google (or sign up with email and a one-time code) to keep their results; guests can play without an account. Admins manage players, questions, modes, rewards and in-app content from the admin panel at `/admin`.
 
 Built with React + Vite, TypeScript, Tailwind CSS, Zustand, Zod, React Hook Form, Recharts, Motion and Firebase (Auth, Firestore, Cloud Functions, Cloud Messaging, Hosting).
 
@@ -8,6 +8,7 @@ Built with React + Vite, TypeScript, Tailwind CSS, Zustand, Zod, React Hook Form
 
 - [Quick start](#quick-start)
 - [Firebase setup](#firebase-setup)
+- [Email sign up (OTP)](#email-sign-up-otp)
 - [Signing in to the admin panel](#signing-in-to-the-admin-panel)
 - [What the admin panel does](#what-the-admin-panel-does)
 - [Scripts](#scripts)
@@ -48,7 +49,7 @@ Push notifications stay switched off until the last two are set; everything else
 ## Firebase setup
 
 1. Create a project in the [Firebase console](https://console.firebase.google.com) and add a **Web app**. Copy its config into `.env.local`.
-2. **Authentication → Sign-in method:** enable **Google**.
+2. **Authentication → Sign-in method:** enable **Google** and **Email/Password** (needed for [email sign up](#email-sign-up-otp)).
 3. **Authentication → Settings → Authorized domains:** make sure `localhost` and `127.0.0.1` are listed for local development, plus your hosting domain.
 4. **Firestore Database:** create a database.
 5. Install the [Firebase CLI](https://firebase.google.com/docs/cli) (`npm install -g firebase-tools`), run `firebase login` and `firebase use --add` to pick your project.
@@ -60,7 +61,56 @@ Push notifications stay switched off until the last two are set; everything else
    npm run deploy        # firebase deploy --only functions,firestore:rules
    ```
 
-The Cloud Functions handle the work the browser is not trusted to do: setting admin roles (`setUserRole`), banning players (`setUserBanned`), deleting accounts (`deleteUserAccount`), awarding coins after a game (`awardCoins`) and sending push notifications (`sendNotification`).
+The Cloud Functions handle the work the browser is not trusted to do: setting admin roles (`setUserRole`), banning players (`setUserBanned`), deleting accounts (`deleteUserAccount`), awarding coins after a game (`awardCoins`), sending push notifications (`sendNotification`) and email sign up (`sendOtp`, `verifyOtp`).
+
+## Email sign up (OTP)
+
+The **Sign up with email** link on the sign-in page opens `/sign-up`. The player enters an email and a password, gets a 6-digit code by email, and enters it to create the account. Then they are signed in and sent to the home page.
+
+How it works:
+
+- `sendOtp` checks the email is not already registered, then emails a new code. Only a salted SHA-256 hash of the code is stored, in the Firestore `emailOtps/{email}` document. Browsers cannot read or write that collection.
+- A code expires after **10 minutes** and allows **5 wrong tries**. A new code can be sent once every **60 seconds**.
+- `verifyOtp` checks the code, then creates the Firebase Auth account (email marked as verified) with the chosen password.
+
+The sender address and SMTP login are set only in the Cloud Functions configuration. They are never sent to the browser.
+
+### Set up the sender email (one time)
+
+1. Pick the mailbox that sends the codes, and get its SMTP details. Gmail example: host `smtp.gmail.com`, port `465`, user `quiz.sender@gmail.com`, and an **App password** (Google Account → Security → 2-Step Verification → App passwords). Your normal Gmail password will not work.
+2. Create `functions/.env` with the non-secret values. Git already ignores this file.
+
+   ```bash
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_USER=quiz.sender@gmail.com
+   OTP_SENDER_EMAIL=quiz.sender@gmail.com
+   ```
+
+   Use port `465` for SSL. Port `587` (STARTTLS) also works. `OTP_SENDER_EMAIL` is the From address and is usually the same as `SMTP_USER`.
+
+3. Store the SMTP password as a Cloud Secret. It is never written to a file:
+
+   ```bash
+   cd functions
+   firebase functions:secrets:set SMTP_PASSWORD
+   ```
+
+   Paste the App password when asked.
+
+4. Turn on **Email/Password** in Authentication → Sign-in method, if you have not already.
+
+### Deploy
+
+```bash
+cd functions
+npm install            # installs nodemailer
+npm run deploy         # functions + Firestore rules (rules block browser access to emailOtps)
+```
+
+To change the sender later, edit `functions/.env` (or run `firebase functions:secrets:set SMTP_PASSWORD` again), then deploy again.
+
+Optional: in the Firestore console, add a **TTL policy** on collection `emailOtps`, field `expiresAt`. Firestore then deletes codes nobody used.
 
 ### Optional: push notifications
 
@@ -222,6 +272,8 @@ Hosting serves `dist/` and sends every path to `index.html`, so links such as `/
 
 - **"Admins only" after you were granted the role:** your sign-in still carries the old token. Reload the page, or sign out and in again.
 - **`grant-admin` says there is no user record:** sign in to the app once with that e-mail first, and check `GOOGLE_CLOUD_PROJECT` points to the right project.
+- **Sign up says "Code not sent":** check the values in `functions/.env` and the `SMTP_PASSWORD` secret. Gmail needs an App password. Then look at the `sendOtp` logs in the Firebase console (Functions → Logs).
+- **Sign up says "Email sign up is not available right now":** `sendOtp` / `verifyOtp` have not been deployed yet. Deploy them as shown in [Email sign up (OTP)](#email-sign-up-otp).
 - **"Sign-in window blocked":** allow pop-ups for the site, then try again.
 - **`auth/unauthorized-domain`:** add the domain you are using to Authentication → Settings → Authorized domains.
 - **Admin saves fail with "permission denied":** deploy the latest `firestore.rules`, and make sure the account has the admin claim.

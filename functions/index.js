@@ -9,6 +9,8 @@ import { onDocumentCreated } from 'firebase-functions/v2/firestore';
 import { decryptSensitive } from './crypto.js';
 
 initializeApp();
+
+export { sendOtp, verifyOtp } from './otp.js';
 const db = getFirestore();
 
 // PEM private key matching VITE_ENCRYPTION_PUBLIC_KEY (see scripts/generate-encryption-keys.js).

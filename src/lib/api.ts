@@ -14,10 +14,11 @@ import {
   where,
   type QueryDocumentSnapshot,
 } from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
 import type { z } from 'zod';
 import { DEFAULT_CATEGORIES } from '@/lib/categories';
 import { DEFAULT_LEGAL_CONTENT } from '@/lib/legal';
-import { db } from '@/lib/firebase';
+import { db, functions } from '@/lib/firebase';
 import { localDate, localTime } from '@/lib/stats';
 import {
   appSettingsSchema,
@@ -146,6 +147,23 @@ export async function saveUserProfile(user: User): Promise<void> {
     },
     { merge: true }
   );
+}
+
+export interface SendOtpResult {
+  ok: true;
+  expiresInSeconds: number;
+  resendInSeconds: number;
+}
+
+/** Email sign up, step 1: the sendOtp Cloud Function emails a 6-digit code (valid 10 minutes). */
+export async function sendSignUpOtp(email: string): Promise<SendOtpResult> {
+  const result = await httpsCallable<{ email: string }, SendOtpResult>(functions, 'sendOtp')({ email });
+  return result.data;
+}
+
+/** Email sign up, step 2: verifyOtp checks the code and creates the Firebase Auth account. */
+export async function verifySignUpOtp(email: string, otp: string, password: string): Promise<void> {
+  await httpsCallable<{ email: string; otp: string; password: string }, { ok: true }>(functions, 'verifyOtp')({ email, otp, password });
 }
 
 export async function sendFeedback(user: User | null, feedback: string, recommendation: string): Promise<void> {

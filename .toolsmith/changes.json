@@ -506,5 +506,32 @@
       "src/ui/Home/game_screen.tsx",
       "src/ui/sign_in_page.tsx"
     ]
+  },
+  {
+    "id": "CR-024",
+    "title": "Built: Build and integrate Feature F-002: Email and password sign up with OTP",
+    "description": "I've added email sign-up with a one-time code. Type-check, build and all 38 tests pass, including 7 new ones for sign-up. I couldn't send a real code from here, because that needs the new Cloud Functions deployed with your mail settings.\n\n## What was done\n- The Login page now has a \"New here? **Sign up with email**\" link under \"Play as Guest\".\n- There is a new Sign Up page in the same card style as the sign-in page. Step 1 has Email, Password and Confirm password fields and a **Send OTP** button. Step 2 has six code boxes, **Verify & Create Account**, **Resend OTP** with a 60-second countdown,",
+    "status": "done",
+    "lifecycle": "applied",
+    "createdAt": "2026-12-09T19:46:20.754Z",
+    "affectedFiles": [
+      "firestore.rules",
+      "functions/index.js",
+      "functions/otp.js",
+      "functions/package.json",
+      "README.md",
+      "src/components/auth/OtpInput.tsx",
+      "src/components/auth/OtpVerifyForm.tsx",
+      "src/components/auth/SignUpDetailsForm.tsx",
+      "src/hooks/useEmailSignUp.ts",
+      "src/lib/api.ts",
+      "src/lib/navigation.ts",
+      "src/lib/signup.ts",
+      "src/router.tsx",
+      "src/services/auth_controller.ts",
+      "src/tests/signup.test.tsx",
+      "src/ui/sign_in_page.tsx",
+      "src/ui/sign_up_page.tsx"
+    ]
   }
 ]

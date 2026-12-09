@@ -1,5 +1,5 @@
 import { FirebaseError } from 'firebase/app';
-import { GoogleAuthProvider, onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
+import { GoogleAuthProvider, onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup, signOut, type User } from 'firebase/auth';
 import { create } from 'zustand';
 import { auth } from '@/lib/firebase';
 import { showSnackbar } from '@/stores/snackbar';
@@ -33,6 +33,8 @@ interface AuthControllerState {
   setTimerSoundValue: (value: boolean) => void;
   setNewQuesSoundValue: (value: boolean) => void;
   signInWithGoogle: () => Promise<User | null | undefined>;
+  /** Signs in an account made with email sign up. Errors are left to the caller. */
+  signInWithPassword: (email: string, password: string) => Promise<User>;
   signOutGoogle: () => Promise<void>;
 }
 
@@ -101,6 +103,13 @@ export const useAuthController = create<AuthControllerState>((set, get) => ({
       }
     }
     return get().user;
+  },
+
+  signInWithPassword: async (email, password) => {
+    const { user } = await signInWithEmailAndPassword(auth, email, password);
+    set({ user });
+    await get().refreshClaims();
+    return user;
   },
 
   signOutGoogle: async () => {
