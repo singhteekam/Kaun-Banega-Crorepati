@@ -262,9 +262,10 @@ firebase.json      Hosting, rules and functions config
 ## Deploying
 
 ```bash
-npm run build
-firebase deploy --only hosting
+npm run deploy   # builds, then deploys Hosting and Firestore rules (works on the free Spark plan)
 ```
+
+Full steps, including one-time setup and what needs the Blaze plan: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 Hosting serves `dist/` and sends every path to `index.html`, so links such as `/admin/users` work when opened directly. Deploy the rules and functions as described in [Firebase setup](#firebase-setup) whenever they change.
 
