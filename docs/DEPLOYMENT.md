@@ -2,6 +2,8 @@
 
 The app deploys to Firebase Hosting on the free **Spark** plan. The Firebase project is set in `.firebaserc`.
 
+`firebase.json` deploys to the hosting target `app`, and `.firebaserc` maps it to one site. This keeps the deploy off any other sites in the same project. To use a different site, run `firebase target:apply hosting app <your-site-id>`.
+
 Run every command from the project root, on the machine that has `.env.local` (the Firebase web config is baked into the build).
 
 ## One-time setup
@@ -24,7 +26,9 @@ Run every command from the project root, on the machine that has `.env.local` (t
 npm run deploy
 ```
 
-This runs `vite build`, then `firebase deploy --only hosting,firestore:rules`. It does not touch Cloud Functions, so it works on Spark. The live address is printed at the end: `https://<your-project-id>.web.app`.
+This runs `vite build`, then `firebase deploy --only hosting,firestore:rules`. It does not touch Cloud Functions, so it works on Spark. The live address is printed at the end: `https://<your-site-id>.web.app`.
+
+If the site is not the project's default site, add `<your-site-id>.web.app` under Authentication → Settings → Authorized domains, or Google sign-in fails there.
 
 ## Check it
 

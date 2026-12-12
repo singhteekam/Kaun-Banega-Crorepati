@@ -1,5 +1,12 @@
 {
   "projects": {
     "default": "app-0410"
+  },
+  "targets": {
+    "app-0410": {
+      "hosting": {
+        "app": ["brainquiz-web"]
+      }
+    }
   }
 }
